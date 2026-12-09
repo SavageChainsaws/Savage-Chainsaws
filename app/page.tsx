@@ -573,6 +573,12 @@ export default async function Home({
               Invoices
             </Link>
             <Link
+              href="/reorder"
+              className="border border-zinc-600 hover:border-orange-500 text-xs px-3 py-1.5 rounded-lg"
+            >
+              Reorder
+            </Link>
+            <Link
               href="/rentals"
               className="border border-zinc-600 hover:border-orange-500 text-xs px-3 py-1.5 rounded-lg"
             >

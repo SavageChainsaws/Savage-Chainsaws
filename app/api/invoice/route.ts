@@ -5,6 +5,7 @@ import { renderInvoicePdf } from '@/lib/invoicePdf'
 import { computeInvoiceBilling, getDefaultTaxRatePercent, type LaborType } from '@/lib/billing'
 import { toTitleCase } from '@/lib/text'
 import { invoiceNotSavedResponse } from '@/lib/invoiceSaveFailure'
+import { captureOrderHistory, historyLinesFromPartsAndLabor, supabaseOrderHistoryStore } from '@/lib/orderHistory'
 
 // Admin types a free-text Parts line item (e.g. "Replacement chain") with
 // no dropdown tying it to a specific catalog part, so there's no exact key
@@ -65,7 +66,7 @@ export async function POST(request: NextRequest) {
     .map((description, i) => {
       const quantity = Math.max(1, parseInt(partsQuantities[i] || '1', 10) || 1)
       const unitPrice = Number(partsPrices[i]) || 0
-      return { description: description.trim(), amount: unitPrice * quantity, quantity }
+      return { description: description.trim(), amount: unitPrice * quantity, quantity, unitPrice }
     })
     .filter(li => li.description.length > 0)
   // Labor (unlike Parts, which doubles as a SKU-search box and
@@ -255,6 +256,27 @@ export async function POST(request: NextRequest) {
         await supabase.from('units').update({ invoice_url: publicUrl }).eq('id', unitId)
         await supabase.from('invoices').update({ pdf_url: publicUrl }).eq('id', invoiceRow.id)
         savedOk = true
+        try {
+          const captured = await captureOrderHistory(supabaseOrderHistoryStore(supabase), {
+            customerId: unit.customer_id,
+            customerName: customer?.name || 'Customer',
+            orderedAt: now.toISOString(),
+            reference: invoiceNumber,
+            invoiceId: invoiceRow.id,
+            lines: historyLinesFromPartsAndLabor({
+              parts: rawPartsLineItems.map((li, index) => ({
+                description: li.description,
+                quantity: li.quantity,
+                unitPrice: li.unitPrice,
+                partNumber: partsLineItems[index]?.sku ?? null,
+              })),
+              labor: rawLaborLineItems.map(li => ({ description: li.description, amount: li.amount })),
+            }),
+          })
+          if (captured.error) console.error('Order history capture failed (invoice was saved):', captured.error)
+        } catch (err) {
+          console.error('Order history capture failed (invoice was saved):', err)
+        }
       }
     }
   } catch (err) {

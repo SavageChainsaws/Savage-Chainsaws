@@ -4,6 +4,7 @@ import { renderInvoicePdf } from '@/lib/invoicePdf'
 import { toTitleCase, normalizeEmail } from '@/lib/text'
 import { computeInvoiceBilling, getDefaultTaxRatePercent, type LaborType } from '@/lib/billing'
 import { invoiceNotSavedResponse } from '@/lib/invoiceSaveFailure'
+import { captureOrderHistory, historyLinesFromPartsAndLabor, supabaseOrderHistoryStore } from '@/lib/orderHistory'
 
 // Admin-only. Builds a free-form, itemized PDF invoice from whatever the
 // admin submitted - whether those fields came from selecting a customer
@@ -56,16 +57,17 @@ export async function POST(request: NextRequest) {
   // parts_price is always a per-unit amount - quantity multiplies it into
   // the line's actual billed amount and gets appended to the printed
   // description (e.g. "Sleeve x3") - see app/api/invoice/route.ts.
-  const partsLineItems = partsDescriptions
+  const parsedParts = partsDescriptions
     .map((description, i) => {
       const quantity = Math.max(1, parseInt(partsQuantities[i] || '1', 10) || 1)
       const unitPrice = Number(partsPrices[i]) || 0
-      return {
-        description: quantity > 1 ? `${description.trim()} x${quantity}` : description.trim(),
-        amount: unitPrice * quantity,
-      }
+      return { description: description.trim(), quantity, unitPrice, amount: unitPrice * quantity }
     })
     .filter(li => li.description.length > 0)
+  const partsLineItems = parsedParts.map(li => ({
+    description: li.quantity > 1 ? `${li.description} x${li.quantity}` : li.description,
+    amount: li.amount,
+  }))
   // See app/api/invoice/route.ts - Labor descriptions go through
   // liveTitleCase client-side, so they need the same save-time toTitleCase
   // pass every other title-cased field gets.
@@ -196,6 +198,26 @@ export async function POST(request: NextRequest) {
         const { data: { publicUrl } } = supabase.storage.from('invoices').getPublicUrl(fileName)
         await supabase.from('invoices').update({ pdf_url: publicUrl }).eq('id', invoiceRow.id)
         savedOk = true
+        try {
+          const captured = await captureOrderHistory(supabaseOrderHistoryStore(supabase), {
+            customerId,
+            customerName,
+            orderedAt: now.toISOString(),
+            reference: invoiceNumber,
+            invoiceId: invoiceRow.id,
+            lines: historyLinesFromPartsAndLabor({
+              parts: parsedParts.map(li => ({
+                description: li.description,
+                quantity: li.quantity,
+                unitPrice: li.unitPrice,
+              })),
+              labor: rawLaborLineItems.map(li => ({ description: li.description, amount: li.amount })),
+            }),
+          })
+          if (captured.error) console.error('Order history capture failed (invoice was saved):', captured.error)
+        } catch (err) {
+          console.error('Order history capture failed (invoice was saved):', err)
+        }
       }
     }
   } catch (err) {

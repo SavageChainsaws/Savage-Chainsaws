@@ -50,7 +50,7 @@ Optional, defaulted in code if unset: `SQUARE_ENVIRONMENT` (defaults to producti
 
 ## 3. Data model
 
-Supabase project `swoddrotqrdjirminnni` ("Savage CHainsaws"). 34 tables. Grouped by what they're for:
+Supabase project `swoddrotqrdjirminnni` ("Savage CHainsaws"). 34 tables when this section was written; `customer_orders` and `customer_order_lines` below are added by `supabase/migrations/20261209143000_customer_order_history.sql` (not applied until that migration runs). Grouped by what they're for:
 
 **Core shop entities**
 | Table | PK | Key columns | Purpose |
@@ -66,6 +66,8 @@ Supabase project `swoddrotqrdjirminnni` ("Savage CHainsaws"). 34 tables. Grouped
 | Table | PK | Key columns | Purpose |
 |---|---|---|---|
 | `invoices` | `id` (uuid) | `invoice_number`, `unit_id`→units (nullable), `customer_id`→customers (nullable), `amount`, `line_items` (jsonb), `status`, `pdf_url`, `paid_at`, `paid_via`, Stripe/Square link columns | **Source of truth for invoices.** `unit_id` null ⇒ standalone invoice (no tracked unit). |
+| `customer_orders` | `id` (uuid) | `customer_id`→customers, `ordered_at`, `reference` (unique), `supplier`, `invoice_id`→invoices (nullable, `ON DELETE SET NULL`) | Internal repeat-order history. Admin-only. Does not replace `invoices`. |
+| `customer_order_lines` | `id` (uuid) | `order_id`→customer_orders, `product_name`, `part_number`, `quantity`, `unit_price` (nullable), `line_kind` | One purchased line. Part numbers and `supplier` are internal (`/reorder` only). |
 | `invoice_payment_plans` | `id` | `invoice_id`→invoices (**UNIQUE**, 1:1) | Installment plan header. |
 | `invoice_installments` | `id` | `plan_id`→plans, `invoice_id`→invoices, UNIQUE(`plan_id`,`sequence`) | Individual installments. |
 
@@ -183,7 +185,7 @@ Supabase project `swoddrotqrdjirminnni` ("Savage CHainsaws"). 34 tables. Grouped
 | `bot/unit/photos` (GET/POST) | List/add a `unit_photos` row (the file itself already uploaded elsewhere; this records the url) | Unit Bot token |
 | `bot/unit/notes` (GET/POST) | Read/upsert `unit_customer_notes` for one unit; logs before/after | Unit Bot token |
 
-**Server actions** (`app/actions/*.ts`): `auth.ts`, `customerLogins.ts`, `fleetCheckIn.ts`, `invoiceLifecycle.ts` (mark paid/archive/delete), `orderSheet.ts`, `paymentLinks.ts`, `paymentPlans.ts`, `sendInvoiceEmail.ts`, `serviceHistory.ts`, `shopSettings.ts`, `unitParts.ts`, `unitPhotos.ts`, `unitWorkflow.ts`, `zelleClaims.ts` — all admin-gated via `isAdmin` unless the action's own comment says otherwise (e.g. `zelleClaims.ts`'s customer-initiated claim, ownership-checked in code first).
+**Server actions** (`app/actions/*.ts`): `auth.ts`, `customerLogins.ts`, `fleetCheckIn.ts`, `invoiceLifecycle.ts` (mark paid/archive/delete), `orderSheet.ts`, `paymentLinks.ts`, `paymentPlans.ts`, `reorderDraft.ts` (admin-only; saves a new `status: 'draft'` invoice from `/reorder` and does not email, text, upload a PDF, or create a payment link), `sendInvoiceEmail.ts`, `serviceHistory.ts`, `shopSettings.ts`, `unitParts.ts`, `unitPhotos.ts`, `unitWorkflow.ts`, `zelleClaims.ts` — all admin-gated via `isAdmin` unless the action's own comment says otherwise (e.g. `zelleClaims.ts`'s customer-initiated claim, ownership-checked in code first).
 
 **Edge Functions**: none. **Cron jobs**: none exist anywhere in this project.
 
