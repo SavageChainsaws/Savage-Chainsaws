@@ -202,6 +202,12 @@ export default async function InvoicesPage({
               defaultTaxRatePercent={defaultTaxRatePercent}
             />
             <Link
+              href="/reorder"
+              className="border border-zinc-700 hover:border-orange-500 text-sm px-4 py-2 rounded-lg transition whitespace-nowrap"
+            >
+              Reorder
+            </Link>
+            <Link
               href="/"
               className="border border-zinc-700 hover:border-orange-500 text-sm px-4 py-2 rounded-lg transition whitespace-nowrap"
             >

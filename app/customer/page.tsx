@@ -20,6 +20,7 @@ import UnitCard from '../components/UnitCard'
 import MyFleetTable from '../components/MyFleetTable'
 import UnitsSummaryHeader from '../components/UnitsSummaryHeader'
 import InvoiceListPanel from '../components/InvoiceListPanel'
+import { isHiddenUnsentDraft } from '@/lib/orderHistory'
 import PrivateNoteEditor from '../components/PrivateNoteEditor'
 import UnitDetailActions from '../components/UnitDetailActions'
 import DiagnosisDecisionCard from '../components/DiagnosisDecisionCard'
@@ -94,6 +95,8 @@ type InvoiceRow = {
   created_at: string
   unit_id: string | null
   zelle_claim_reference: string | null
+  status: string | null
+  sent_at: string | null
 }
 
 export default function CustomerPortal() {
@@ -264,10 +267,12 @@ export default function CustomerPortal() {
 
     const { data: allInvoices } = await supabase
       .from('invoices')
-      .select('id, invoice_number, amount, paid_at, pdf_url, created_at, unit_id, zelle_claim_reference')
+      .select('id, invoice_number, amount, paid_at, pdf_url, created_at, unit_id, zelle_claim_reference, status, sent_at')
       .eq('customer_id', cust.id)
       .order('created_at', { ascending: false })
-    setInvoices((allInvoices as InvoiceRow[]) || [])
+    // A reorder draft has no PDF and was never sent. Keep it off this portal.
+    // Drafts that already have a PDF (or are paid) stay listed, same as before.
+    setInvoices(((allInvoices as InvoiceRow[]) || []).filter(row => !isHiddenUnsentDraft(row)))
 
     setLoading(false)
   }

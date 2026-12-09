@@ -5,6 +5,7 @@ import { logBotAction } from '@/lib/bot/audit'
 import { renderInvoicePdf } from '@/lib/invoicePdf'
 import { computeInvoiceBilling, getDefaultTaxRatePercent, type LaborType } from '@/lib/billing'
 import { toTitleCase } from '@/lib/text'
+import { captureOrderHistory, historyLinesFromStoredInvoiceItems, supabaseOrderHistoryStore } from '@/lib/orderHistory'
 
 const ENDPOINT = 'POST /api/bot/app/invoices'
 
@@ -184,6 +185,20 @@ export async function POST(request: NextRequest) {
         const { data: { publicUrl } } = admin.storage.from('invoices').getPublicUrl(fileName)
         await admin.from('invoices').update({ pdf_url: publicUrl }).eq('id', invoiceRow.id)
         invoiceRow.pdf_url = publicUrl
+      }
+
+      try {
+        const captured = await captureOrderHistory(supabaseOrderHistoryStore(admin), {
+          customerId,
+          customerName: customer.name,
+          orderedAt: now.toISOString(),
+          reference: invoiceNumber,
+          invoiceId: invoiceRow.id,
+          lines: historyLinesFromStoredInvoiceItems(lineItems),
+        })
+        if (captured.error) console.error('Order history capture failed (draft invoice was saved):', captured.error)
+      } catch (err) {
+        console.error('Order history capture failed (draft invoice was saved):', err)
       }
 
       await logBotAction(admin, { botName, action: 'invoice_create', endpoint: ENDPOINT, targetTable: 'invoices', targetId: invoiceRow.id, outcome: 'success' })

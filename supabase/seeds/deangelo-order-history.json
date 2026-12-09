@@ -1,0 +1,147 @@
+{
+  "customer_email": "anthony@landtree.us",
+  "orders": [
+    {
+      "reference": "SC-0013",
+      "source": "invoice",
+      "supplier": null,
+      "ordered_at": null,
+      "notes": null,
+      "lines": [
+        {"product_name": "PARTS UPGRADE ON PCW4000", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 125, "line_kind": "part"},
+        {"product_name": "TUNE UP KIT", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 30.97, "line_kind": "part"},
+        {"product_name": "INSTALL PARTS UP GRADE", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 90, "line_kind": "labor"},
+        {"product_name": "TUNE UP", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 45, "line_kind": "labor"}
+      ]
+    },
+    {
+      "reference": "SC-0016",
+      "source": "invoice",
+      "supplier": null,
+      "ordered_at": null,
+      "notes": null,
+      "lines": [
+        {"product_name": "Kit spring washer", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 16, "line_kind": "part"},
+        {"product_name": "GASKET", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 3.25, "line_kind": "part"},
+        {"product_name": "VALVE ADJUSTMENT", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 32, "line_kind": "labor"},
+        {"product_name": "DRIVE TUBE REPAIR", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 25, "line_kind": "labor"}
+      ]
+    },
+    {
+      "reference": "SC-0024",
+      "source": "invoice",
+      "supplier": null,
+      "ordered_at": null,
+      "notes": null,
+      "lines": [
+        {"product_name": "Pole Saw Chain", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 29, "line_kind": "part"}
+      ]
+    },
+    {
+      "reference": "SC-0046",
+      "source": "invoice",
+      "supplier": null,
+      "ordered_at": null,
+      "notes": null,
+      "lines": [
+        {"product_name": "Check Unit", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 75.15, "line_kind": "labor"}
+      ]
+    },
+    {
+      "reference": "SC-0047",
+      "source": "invoice",
+      "supplier": null,
+      "ordered_at": null,
+      "notes": null,
+      "lines": [
+        {"product_name": "Check Unit", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 50.1, "line_kind": "labor"}
+      ]
+    },
+    {
+      "reference": "SC-0048",
+      "source": "invoice",
+      "supplier": null,
+      "ordered_at": null,
+      "notes": null,
+      "lines": [
+        {"product_name": "Two Chainsaws Rental", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 140, "line_kind": "labor"},
+        {"product_name": "Service Call", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 75, "line_kind": "labor"}
+      ]
+    },
+    {
+      "reference": "SC-0049",
+      "source": "invoice",
+      "supplier": null,
+      "ordered_at": null,
+      "notes": null,
+      "lines": [
+        {"product_name": "Cylinder W/ Piston", "part_number": "1144 020 1202", "oem_part_number": null, "quantity": 1, "unit_price": 398, "line_kind": "part"},
+        {"product_name": "Set of Gaskets", "part_number": "1144 007 1601", "oem_part_number": null, "quantity": 1, "unit_price": 55, "line_kind": "part"},
+        {"product_name": "Needle Cage MS661CM", "part_number": "9512 003 3286", "oem_part_number": null, "quantity": 1, "unit_price": 15, "line_kind": "part"},
+        {"product_name": "Air Filter", "part_number": "1144 140 4402", "oem_part_number": null, "quantity": 1, "unit_price": 22, "line_kind": "part"},
+        {"product_name": "Pick Up Body", "part_number": "0000 350 3518", "oem_part_number": null, "quantity": 1, "unit_price": 8, "line_kind": "part"},
+        {"product_name": "Spark Plug", "part_number": "BPMR7A", "oem_part_number": null, "quantity": 1, "unit_price": 9, "line_kind": "part"},
+        {"product_name": "Replace Cylinder And Piston", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 100.2, "line_kind": "labor"},
+        {"product_name": "Shop Materials", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 6.99, "line_kind": "labor"}
+      ]
+    },
+    {
+      "reference": "SC-0050",
+      "source": "invoice",
+      "supplier": null,
+      "ordered_at": null,
+      "notes": null,
+      "lines": [
+        {"product_name": "Ms 460 Rebtal", "part_number": null, "oem_part_number": null, "quantity": 1, "unit_price": 90, "line_kind": "labor"}
+      ]
+    },
+    {
+      "reference": "SC-0061",
+      "source": "seed",
+      "supplier": "Rotary",
+      "ordered_at": "2026-12-09T16:00:00Z",
+      "notes": "Customer invoice SC-0061 dated December 9, 2026. Not an invoices-table row (the draft was never created in the app). Rotary order 7321839, PO DE ANGELO, shipments PK4543210 (Georgia) and PK1356996 (Virginia). Prices are the SC-0061 customer prices. Chain 3/8 LP .050 55DL is on the customer invoice but not on these packing lists, so its part number is blank. Dealer catalog 50-8040 shipped on the packing list and is not a customer line. Supplier name and part numbers are internal only.",
+      "lines": [
+        {"product_name": "20\" Bar .325 .050 81DL", "part_number": "35-9722320", "oem_part_number": null, "quantity": 1, "unit_price": 38.99, "line_kind": "part"},
+        {"product_name": "Chain .325 .050 81DL", "part_number": "34-7324081", "oem_part_number": null, "quantity": 2, "unit_price": 22.99, "line_kind": "part"},
+        {"product_name": "Chain 3/8 .050 114DL", "part_number": "34-7424114", "oem_part_number": "33 RS 114", "quantity": 1, "unit_price": 30.56, "line_kind": "part"},
+        {"product_name": "Chain 3/8 LP .050 55DL", "part_number": null, "oem_part_number": null, "quantity": 2, "unit_price": 15.65, "line_kind": "part"},
+        {"product_name": "Notch Wirecore Flipline with Glide Rope Grab", "part_number": "43-17710", "oem_part_number": "99322", "quantity": 1, "unit_price": 219.99, "line_kind": "part"},
+        {"product_name": "Notch Quick Cinch Chainsaw Lanyard", "part_number": "43-17742", "oem_part_number": "NQCCL-17MM", "quantity": 1, "unit_price": 33.99, "line_kind": "part"},
+        {"product_name": "Technora Prusik, 32\"", "part_number": "43-16776", "oem_part_number": null, "quantity": 1, "unit_price": 27.99, "line_kind": "part"},
+        {"product_name": "Throw Line Kit", "part_number": "43-17360", "oem_part_number": "ROT-THROWKIT12", "quantity": 1, "unit_price": 100.99, "line_kind": "part"},
+        {"product_name": "Triple-Locking Carabiner, aluminum", "part_number": "43-16789", "oem_part_number": null, "quantity": 3, "unit_price": 13.99, "line_kind": "part"}
+      ]
+    },
+    {
+      "reference": "Rotary-7315994",
+      "source": "seed",
+      "supplier": "Rotary",
+      "ordered_at": "2026-11-27T16:00:00Z",
+      "notes": "Rotary order 7315994, PO DEANGELOS, order date 2026-11-27. One customer order shipped from two warehouses: PK1356323 (Virginia) and PK4539005 (Georgia). Lines are the quantities those packing lists show as shipped, combined once (a line marked Ship From the other warehouse is the same line, not a second order). Rotary invoices IN29495994 and IN29497472 are the supplier's bills to Savage Chainsaws. Those dealer costs are not customer prices, so unit_price is null. Product names are customer-safe; the supplier name and part numbers stay on this internal record.",
+      "lines": [
+        {"product_name": "3/8 STD .050 20\" Bar", "part_number": "35-9732320", "oem_part_number": null, "quantity": 1, "unit_price": null, "line_kind": "part"},
+        {"product_name": ".325 .063 18\" Bar", "part_number": "35-9724318", "oem_part_number": null, "quantity": 2, "unit_price": null, "line_kind": "part"},
+        {"product_name": "3/8 LP .050 18\" Bar", "part_number": "35-9112118", "oem_part_number": null, "quantity": 1, "unit_price": null, "line_kind": "part"},
+        {"product_name": ".063 .325 74 Link Chain", "part_number": "34-7344074", "oem_part_number": null, "quantity": 2, "unit_price": null, "line_kind": "part"},
+        {"product_name": ".050 3/8 STD 72 Link Chain", "part_number": "34-7424072", "oem_part_number": null, "quantity": 1, "unit_price": null, "line_kind": "part"},
+        {"product_name": ".050 3/8 LP 62 Link Chain", "part_number": "34-7224062", "oem_part_number": null, "quantity": 1, "unit_price": null, "line_kind": "part"},
+        {"product_name": ".050 3/8 STD 84 Link Chain", "part_number": "34-7424084", "oem_part_number": null, "quantity": 1, "unit_price": null, "line_kind": "part"},
+        {"product_name": "Starter Rope with Handle", "part_number": "25-13098", "oem_part_number": "1122 190 3400", "quantity": 1, "unit_price": null, "line_kind": "part"},
+        {"product_name": "Carburetor", "part_number": "22-16471", "oem_part_number": "16100-Z0Y-M42", "quantity": 1, "unit_price": null, "line_kind": "part"},
+        {"product_name": "Intake Gasket", "part_number": "23-10482", "oem_part_number": "16221-883-800", "quantity": 10, "unit_price": null, "line_kind": "part"},
+        {"product_name": "Air Filter", "part_number": "27-15875", "oem_part_number": "4144-124-2800", "quantity": 4, "unit_price": null, "line_kind": "part"},
+        {"product_name": "Air Filter", "part_number": "39-16020", "oem_part_number": "1141-120-1604", "quantity": 2, "unit_price": null, "line_kind": "part"},
+        {"product_name": "Air Filter", "part_number": "39-16828", "oem_part_number": "1144-140-4400", "quantity": 1, "unit_price": null, "line_kind": "part"},
+        {"product_name": "Air Filter", "part_number": "39-12306", "oem_part_number": "1123 120 1612", "quantity": 2, "unit_price": null, "line_kind": "part"},
+        {"product_name": "Air Filter", "part_number": "27-14085", "oem_part_number": "4180-120-1800B", "quantity": 4, "unit_price": null, "line_kind": "part"},
+        {"product_name": "Air Filter", "part_number": "39-17766", "oem_part_number": "1137-120-1604", "quantity": 4, "unit_price": null, "line_kind": "part"},
+        {"product_name": "Air Filter Panel", "part_number": "19-15855", "oem_part_number": "4180 141 0300B", "quantity": 4, "unit_price": null, "line_kind": "part"},
+        {"product_name": "Air Filter", "part_number": "39-16159", "oem_part_number": "1145-140-4400", "quantity": 4, "unit_price": null, "line_kind": "part"},
+        {"product_name": ".050 3/8 LP 55 Link Chain", "part_number": "34-7224055", "oem_part_number": null, "quantity": 2, "unit_price": null, "line_kind": "part"},
+        {"product_name": ".050 3/8 STD 114 Link Chain", "part_number": "34-7424114", "oem_part_number": "33 RS 114", "quantity": 1, "unit_price": null, "line_kind": "part"},
+        {"product_name": "Bar and Chain Oil", "part_number": "33-15091", "oem_part_number": null, "quantity": 4, "unit_price": null, "line_kind": "part"}
+      ]
+    }
+  ]
+}
