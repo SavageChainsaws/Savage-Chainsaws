@@ -45,7 +45,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       // invoice's original full total - both the amount shown in the
       // reminder email and what any refreshed payment link actually
       // charges.
-      const balance = getInvoiceBalance(Number(invoice.amount) || 0, invoice.invoice_payments || [])
+      const balance = getInvoiceBalance(Number(invoice.amount) || 0, invoice.invoice_payments || [], invoice.paid_at)
 
       // Fresh recheck, failing closed - if the provider can't be reached,
       // we do not know the real state, so nothing gets sent. (The previous

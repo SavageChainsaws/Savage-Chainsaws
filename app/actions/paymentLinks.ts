@@ -25,7 +25,7 @@ export async function generatePaymentLink(_prevState: GenerateLinkState, formDat
 
   const { data: invoice } = await supabase
     .from('invoices')
-    .select('id, invoice_number, amount, customer_email, customer_id, square_payment_link_url, stripe_payment_link_url, stripe_checkout_session_id, invoice_payments(amount)')
+    .select('id, invoice_number, amount, customer_email, customer_id, square_payment_link_url, stripe_payment_link_url, stripe_checkout_session_id, paid_at, invoice_payments(amount)')
     .eq('id', invoiceId)
     .maybeSingle()
   if (!invoice) return { success: false, message: 'Invoice not found.' }
@@ -51,7 +51,7 @@ export async function generatePaymentLink(_prevState: GenerateLinkState, formDat
   // bot invoice API), not the invoice's full original total - otherwise a
   // partially-paid invoice's Pay Now link would double-charge whatever was
   // already collected.
-  const balance = getInvoiceBalance(Number(invoice.amount) || 0, invoice.invoice_payments || [])
+  const balance = getInvoiceBalance(Number(invoice.amount) || 0, invoice.invoice_payments || [], invoice.paid_at)
   const amountCents = Math.round(balance * 100)
   if (amountCents <= 0) {
     return { success: false, message: 'This invoice has no remaining balance to charge.' }
@@ -130,7 +130,7 @@ export async function checkPaymentStatus(_prevState: CheckStatusState, formData:
 
   if (invoice.stripe_checkout_session_id && 'open' in result && !result.open) {
     const invoiceNumber = invoice.invoice_number || invoiceId.slice(0, 8)
-    const balance = getInvoiceBalance(Number(invoice.amount) || 0, invoice.invoice_payments || [])
+    const balance = getInvoiceBalance(Number(invoice.amount) || 0, invoice.invoice_payments || [], invoice.paid_at)
     const amountCents = Math.round(balance * 100)
     if (amountCents <= 0) return { success: false, message: 'This invoice has no remaining balance to charge.' }
 

@@ -52,7 +52,7 @@ export async function sendInvoiceEmail(_prevState: SendInvoiceState, formData: F
   // via the bot invoice API) net out of what this email asks for - both the
   // Pay Now button's charge amount and what's shown in the email body.
   const amountPaid = (invoice.invoice_payments || []).reduce((sum, p) => sum + (Number(p.amount) || 0), 0)
-  const balance = getInvoiceBalance(total, invoice.invoice_payments || [])
+  const balance = getInvoiceBalance(total, invoice.invoice_payments || [], invoice.paid_at)
   const greetingName = invoice.customer_name || 'there'
   // Only included if a payment link was already generated (never auto-
   // generated here) and the invoice isn't already marked paid - a real

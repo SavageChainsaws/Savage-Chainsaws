@@ -52,4 +52,24 @@ describe('getInvoiceBalance', () => {
   it('treats a non-numeric/missing amount as 0 rather than throwing', () => {
     expect(getInvoiceBalance(NaN, [{ amount: 50 }])).toBe(-50)
   })
+
+  // The exact bug this was added to prevent: SC-0014..SC-0043 (and every
+  // other invoice paid before invoice_payments existed) have paid_at set
+  // but ZERO invoice_payments rows - without this short-circuit, their
+  // balance would compute as the full original amount, making a paid
+  // invoice look like it's still owed in full everywhere this function
+  // feeds a dashboard, a payment link, or an email.
+  it('returns 0 when paidAt is set, even with no payments on file at all', () => {
+    expect(getInvoiceBalance(1090.12, [], '2026-11-01T00:00:00.000Z')).toBe(0)
+  })
+
+  it('returns 0 when paidAt is set, regardless of what payments WOULD otherwise compute to', () => {
+    expect(getInvoiceBalance(500, [{ amount: 100 }], '2026-11-01T00:00:00.000Z')).toBe(0)
+  })
+
+  it('still computes the real balance when paidAt is null/undefined/omitted', () => {
+    expect(getInvoiceBalance(500, [{ amount: 100 }], null)).toBe(400)
+    expect(getInvoiceBalance(500, [{ amount: 100 }], undefined)).toBe(400)
+    expect(getInvoiceBalance(500, [{ amount: 100 }])).toBe(400)
+  })
 })

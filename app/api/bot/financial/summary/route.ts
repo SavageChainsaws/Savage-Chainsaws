@@ -86,7 +86,7 @@ export async function GET(request: NextRequest) {
       due_date: inv.due_date,
       paid_at: inv.paid_at,
       created_at: inv.created_at,
-      balance: getInvoiceBalance(Number(inv.amount) || 0, (inv.invoice_payments as { amount: number }[] | null) || []),
+      balance: getInvoiceBalance(Number(inv.amount) || 0, (inv.invoice_payments as { amount: number }[] | null) || [], inv.paid_at),
     }))
 
     const now = Date.now()

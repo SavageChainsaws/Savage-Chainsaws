@@ -276,7 +276,7 @@ export default function CustomerPortal() {
     setInvoices(
       ((allInvoices || []) as unknown as (InvoiceRow & { invoice_payments: { amount: number }[] | null })[]).map(inv => ({
         ...inv,
-        balance: getInvoiceBalance(Number(inv.amount) || 0, inv.invoice_payments || []),
+        balance: getInvoiceBalance(Number(inv.amount) || 0, inv.invoice_payments || [], inv.paid_at),
       }))
     )
 

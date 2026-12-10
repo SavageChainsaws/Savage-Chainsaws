@@ -194,7 +194,22 @@ export function hasAtMostTwoDecimals(amount: number): boolean {
 // role-client type mismatch isn't worth fighting for a two-line sum (see
 // lib/bot/invoiceService.ts's getDefaultTaxRatePercentAdmin for the same
 // reasoning).
-export function getInvoiceBalance(amount: number, payments: { amount: number }[]): number {
+//
+// `paidAt` short-circuits straight to 0, before any subtraction - a paid
+// invoice is closed, full stop, regardless of what invoice_payments
+// happens to contain. This matters most for every invoice paid BEFORE
+// invoice_payments existed (e.g. SC-0014..SC-0043, closed out via Stripe/
+// Square/a manual mark-paid): those have paid_at set and zero
+// invoice_payments rows, so without this check their "balance" would
+// compute as the full original amount - i.e. a paid invoice would look
+// like it's still owed in full, everywhere this function feeds a
+// dashboard, a payment link, or an email. Pass the invoice's own `paid_at`
+// (or any other already-known paid signal) every time it's in hand, even
+// when the caller's own query already filtered to unpaid rows only - the
+// cost of passing it is zero, and the alternative is this exact bug
+// reappearing the next time a filter changes.
+export function getInvoiceBalance(amount: number, payments: { amount: number }[], paidAt?: string | null): number {
+  if (paidAt) return 0
   const paid = payments.reduce((sum, p) => sum + (Number(p.amount) || 0), 0)
   return roundToCents((Number(amount) || 0) - paid)
 }

@@ -30,7 +30,7 @@ type InvoiceRow = {
 function toListItem(row: InvoiceRow) {
   const amount = Number(row.amount) || 0
   const payments = (row.invoice_payments || []).map(p => ({ amount: Number(p.amount) || 0, method: p.method, paid_on: p.paid_on, note: p.note }))
-  const balance = getInvoiceBalance(amount, payments)
+  const balance = getInvoiceBalance(amount, payments, row.paid_at)
   return {
     id: row.id,
     invoice_number: row.invoice_number,

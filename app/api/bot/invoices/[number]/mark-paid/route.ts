@@ -35,7 +35,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
     const amount = Number(invoice.amount) || 0
     const payments = (invoice.invoice_payments || []).map(p => ({ amount: Number(p.amount) || 0, method: p.method, paidOn: p.paid_on, note: p.note }))
-    const balanceBefore = getInvoiceBalance(amount, payments)
+    const balanceBefore = getInvoiceBalance(amount, payments, invoice.paid_at)
 
     const paidAt = new Date().toISOString()
     const { error: updateError } = await admin

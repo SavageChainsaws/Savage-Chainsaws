@@ -40,7 +40,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
     const payments = (invoice.invoice_payments || []).map(p => ({ amount: Number(p.amount) || 0, method: p.method, paid_on: p.paid_on, note: p.note }))
     const amount = Number(invoice.amount) || 0
-    const balance = getInvoiceBalance(amount, payments)
+    const balance = getInvoiceBalance(amount, payments, invoice.paid_at)
 
     await logBotAction(admin, { botName: auditLabel(caller), action: 'get_invoice', endpoint: ENDPOINT_GET, targetTable: 'invoices', targetId: invoice.id as string, outcome: 'success' })
 
@@ -124,7 +124,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
     const before = { amount: Number(invoice.amount) || 0, line_items: invoice.line_items }
 
     const payments: InvoicePaymentRecord[] = (invoice.invoice_payments || []).map(p => ({ amount: Number(p.amount) || 0, method: p.method, paidOn: p.paid_on, note: p.note }))
-    const balance = getInvoiceBalance(invoiceTotal, payments)
+    const balance = getInvoiceBalance(invoiceTotal, payments, invoice.paid_at)
     const nowPaid = balance <= 0 && payments.length > 0
 
     // An existing Pay Now link was generated for the OLD amount - never

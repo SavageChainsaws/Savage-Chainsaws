@@ -185,7 +185,7 @@ export default async function InvoicesPage({
   // Cash/Apple Cash payment logged via the bot invoice API), not the full
   // invoiced amount - an invoice with $200 already paid toward a $500
   // total is only really $300 still pending.
-  const pendingTotal = activeRows.reduce((sum, r) => sum + getInvoiceBalance(r.amount, r.payments), 0)
+  const pendingTotal = activeRows.reduce((sum, r) => sum + getInvoiceBalance(r.amount, r.payments, r.paidAt), 0)
   // "Collected" means actually paid, not just archived - a manually
   // archived-but-unpaid invoice sits in the Archived tab too, but its
   // amount was never actually taken in, so it's excluded from this sum.
