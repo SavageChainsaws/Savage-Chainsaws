@@ -1,6 +1,6 @@
 import type { createAdminClient } from '@/lib/supabase/admin'
 import { renderInvoicePdf, type InvoiceLineItem } from '@/lib/invoicePdf'
-import { computeInvoiceBilling, DEFAULT_FL_SALES_TAX_RATE_PERCENT } from '@/lib/billing'
+import { computeInvoiceBilling, DEFAULT_FL_SALES_TAX_RATE_PERCENT, hasAtMostTwoDecimals, roundToCents } from '@/lib/billing'
 import { toTitleCase, normalizeEmail } from '@/lib/text'
 
 type AdminClient = NonNullable<ReturnType<typeof createAdminClient>>
@@ -30,23 +30,79 @@ export async function getDefaultTaxRatePercentAdmin(admin: AdminClient): Promise
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : DEFAULT_FL_SALES_TAX_RATE_PERCENT
 }
 
-// Converts the bot API's flat {description, qty, unit_price} request shape
-// into the same InvoiceLineItem[] shape every other part of this app
-// stores/renders - qty multiplies into the line's actual billed amount and
-// gets appended to the printed description (e.g. "Oil Change x2"), same
-// convention as app/api/invoice/route.ts's parts lines.
-export function buildLineItemsFromBotInput(items: BotLineItemInput[]): InvoiceLineItem[] {
-  return items
-    .map(item => {
-      const qty = Math.max(1, Math.floor(Number(item.qty) || 1))
-      const unitPrice = Number(item.unit_price) || 0
-      const description = (item.description || '').trim()
+export const MAX_LINE_ITEM_DESCRIPTION_LENGTH = 200
+export const MAX_LINE_ITEMS = 100
+
+// Descriptions the system itself generates for tax/fee/discount lines (see
+// classifyStoredLineItems below, and lib/billing.ts's parseInvoiceLineItemsForEdit)
+// - a bot submitting a line item that collides with one of these would
+// either get silently miscategorized on the next PDF re-render (treated as
+// an "other charge" instead of a real line) or, worse, let a bot fake a
+// discount/tax adjustment as if it were a real line item. Checked loosely
+// (case-insensitive substring/prefix) rather than an exact match, since the
+// real ones carry a variable rate/percent in parentheses.
+const RESERVED_LINE_PATTERNS: RegExp[] = [/fl\s*sales\s*tax/i, /card\s*processing\s*fee/i, /referral\s*discount/i, /^priority\s*fee$/i]
+
+export function isReservedLineDescription(description: string): boolean {
+  return RESERVED_LINE_PATTERNS.some(p => p.test(description))
+}
+
+export type LineItemValidationResult = { ok: true; items: InvoiceLineItem[] } | { ok: false; error: string }
+
+// Validates AND converts the bot API's flat {description, qty, unit_price}
+// request shape into the InvoiceLineItem[] shape every other part of this
+// app stores/renders - shared by POST /invoices and PATCH /invoices/:number
+// so the two can never drift (a bot could otherwise create an invoice PATCH
+// couldn't, or vice versa). qty is NOT floored (a bot billing 2.5 hours of
+// labor time is legitimate) but is capped at 2 decimal places same as
+// unit_price, and multiplies into the line's actual billed amount - same
+// convention as app/api/invoice/route.ts's parts lines (and gets appended to
+// the printed description, e.g. "Oil Change x2", when it isn't exactly 1).
+export function validateAndBuildLineItems(items: unknown): LineItemValidationResult {
+  if (!Array.isArray(items) || items.length === 0) {
+    return { ok: false, error: 'line_items must include at least one item' }
+  }
+  if (items.length > MAX_LINE_ITEMS) {
+    return { ok: false, error: `line_items cannot exceed ${MAX_LINE_ITEMS} lines` }
+  }
+
+  const built: InvoiceLineItem[] = []
+  for (let i = 0; i < items.length; i++) {
+    const raw = (items[i] || {}) as Partial<BotLineItemInput>
+    const description = (raw.description || '').trim()
+    if (!description) return { ok: false, error: `line_items[${i}]: description is required` }
+    if (description.length > MAX_LINE_ITEM_DESCRIPTION_LENGTH) {
+      return { ok: false, error: `line_items[${i}]: description cannot exceed ${MAX_LINE_ITEM_DESCRIPTION_LENGTH} characters` }
+    }
+    if (isReservedLineDescription(description)) {
       return {
-        description: qty > 1 ? `${description} x${qty}` : description,
-        amount: Math.round(unitPrice * qty * 100) / 100,
+        ok: false,
+        error: `line_items[${i}]: "${description}" collides with a reserved line description - tax/card fee/discount/priority fee are computed automatically and can't be submitted as a line item`,
       }
+    }
+
+    const unitPrice = Number(raw.unit_price)
+    if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
+      return { ok: false, error: `line_items[${i}]: unit_price must be a positive number` }
+    }
+    if (!hasAtMostTwoDecimals(unitPrice)) {
+      return { ok: false, error: `line_items[${i}]: unit_price can have at most 2 decimal places` }
+    }
+
+    const qty = raw.qty === undefined || raw.qty === null ? 1 : Number(raw.qty)
+    if (!Number.isFinite(qty) || qty <= 0) {
+      return { ok: false, error: `line_items[${i}]: qty must be a positive number` }
+    }
+    if (!hasAtMostTwoDecimals(qty)) {
+      return { ok: false, error: `line_items[${i}]: qty can have at most 2 decimal places` }
+    }
+
+    built.push({
+      description: qty !== 1 ? `${description} x${qty}` : description,
+      amount: roundToCents(unitPrice * qty),
     })
-    .filter(li => li.description.length > 0)
+  }
+  return { ok: true, items: built }
 }
 
 // Splits a previously-saved invoice's flat line_items array back into the
@@ -142,11 +198,6 @@ export async function loadPdfContext(
     },
     unit: invoice.unit_model || invoice.unit_serial ? { model: invoice.unit_model, serialNumber: invoice.unit_serial } : null,
   }
-}
-
-export function computeBalance(amount: number, payments: InvoicePaymentRecord[]): number {
-  const paid = payments.reduce((sum, p) => sum + p.amount, 0)
-  return Math.round((amount - paid) * 100) / 100
 }
 
 // Shared render+upload step every mutation endpoint (create, edit, record a

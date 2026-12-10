@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 import { getSessionInfo } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { getDefaultTaxRatePercent } from '@/lib/billing'
+import { getDefaultTaxRatePercent, getInvoiceBalance } from '@/lib/billing'
 import { unitLabel } from '@/lib/units'
 import CreateInvoiceButton from '../components/CreateInvoiceButton'
 import InvoiceActionButtons from '../components/InvoiceActionButtons'
@@ -180,11 +180,22 @@ export default async function InvoicesPage({
     .filter(r => new Date(r.date) >= monthStart)
     .reduce((sum, r) => sum + r.amount, 0)
   const totalAllTime = rows.reduce((sum, r) => sum + r.amount, 0)
-  const pendingTotal = activeRows.reduce((sum, r) => sum + r.amount, 0)
+  // Pending = the remaining BALANCE on each active invoice (amount minus
+  // anything already recorded in invoice_payments - e.g. a partial Zelle/
+  // Cash/Apple Cash payment logged via the bot invoice API), not the full
+  // invoiced amount - an invoice with $200 already paid toward a $500
+  // total is only really $300 still pending.
+  const pendingTotal = activeRows.reduce((sum, r) => sum + getInvoiceBalance(r.amount, r.payments), 0)
   // "Collected" means actually paid, not just archived - a manually
   // archived-but-unpaid invoice sits in the Archived tab too, but its
   // amount was never actually taken in, so it's excluded from this sum.
-  const collectedTotal = rows.filter(r => r.paidAt).reduce((sum, r) => sum + r.amount, 0)
+  // Includes partial payments already received on invoices that AREN'T
+  // fully paid yet (real cash in hand either way) - once an invoice DOES
+  // reach paid_at, its whole amount counts instead of re-summing its
+  // individual payments, so the same dollars are never counted twice.
+  const collectedTotal =
+    rows.filter(r => r.paidAt).reduce((sum, r) => sum + r.amount, 0) +
+    rows.filter(r => !r.paidAt).reduce((sum, r) => sum + r.payments.reduce((pSum, p) => pSum + p.amount, 0), 0)
 
   return (
     <main className="min-h-screen bg-zinc-950 text-white p-4 sm:p-6 md:p-10">

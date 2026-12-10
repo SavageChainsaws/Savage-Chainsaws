@@ -3,6 +3,7 @@ import { withBotAuth, jsonError } from '@/lib/bot/respond'
 import { withIdempotency, requireIdempotencyKey } from '@/lib/bot/idempotency'
 import { logBotAction } from '@/lib/bot/audit'
 import { canSendReminder, REMINDER_MIN_INTERVAL_DAYS } from '@/lib/bot/rules'
+import { getInvoiceBalance } from '@/lib/billing'
 import { getStripeSessionStatus, createStripeCheckoutSession } from '@/lib/stripe'
 import { getSquareOrderPaidStatus } from '@/lib/square'
 import { sendEmail } from '@/lib/email'
@@ -29,7 +30,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       const { data: invoice } = await admin
         .from('invoices')
         .select(
-          'id, invoice_number, amount, status, sent_at, due_date, paid_at, paid_via, archived_at, zelle_claim_reference, customer_email, customer_id, stripe_checkout_session_id, stripe_payment_link_url, square_order_id, square_payment_link_url'
+          'id, invoice_number, amount, status, sent_at, due_date, paid_at, paid_via, archived_at, zelle_claim_reference, customer_email, customer_id, stripe_checkout_session_id, stripe_payment_link_url, square_order_id, square_payment_link_url, invoice_payments(amount)'
         )
         .eq('id', id)
         .maybeSingle()
@@ -37,6 +38,14 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
       const { data: plan } = await admin.from('invoice_payment_plans').select('status').eq('invoice_id', id).maybeSingle()
       const hasActivePaymentPlan = !!plan && plan.status !== 'Completed'
+
+      // Reminders are about the remaining BALANCE (amount minus anything
+      // already recorded in invoice_payments - e.g. a partial Zelle/Cash/
+      // Apple Cash payment logged via the bot invoice API), not the
+      // invoice's original full total - both the amount shown in the
+      // reminder email and what any refreshed payment link actually
+      // charges.
+      const balance = getInvoiceBalance(Number(invoice.amount) || 0, invoice.invoice_payments || [])
 
       // Fresh recheck, failing closed - if the provider can't be reached,
       // we do not know the real state, so nothing gets sent. (The previous
@@ -55,10 +64,17 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         if (check.paid) {
           // Require a CONFIRMED matching amount, not just "not mismatched" -
           // an unknown amount (null) must fail closed exactly like a
-          // mismatched one, never be treated as "no problem found".
+          // mismatched one, never be treated as "no problem found". Accepts
+          // EITHER the full invoice amount OR the remaining balance - a
+          // payment link generated for this invoice charges the balance
+          // (see above), so that's what the provider will actually report
+          // back for a partially-paid invoice; the full amount is still
+          // accepted too for an invoice with no prior payments at all
+          // (balance === amount in that case anyway).
           const invoiceAmountCents = Math.round(Number(invoice.amount) * 100)
-          if (check.amountTotalCents == null || check.amountTotalCents !== invoiceAmountCents) {
-            await logBotAction(admin, { botName, action: 'invoice_send_reminder', endpoint, targetTable: 'invoices', targetId: id, outcome: 'denied', detail: { reason: check.amountTotalCents == null ? 'amount_unconfirmed' : 'amount_mismatch', invoiceAmountCents, paidAmountCents: check.amountTotalCents } })
+          const balanceCents = Math.round(balance * 100)
+          if (check.amountTotalCents == null || (check.amountTotalCents !== invoiceAmountCents && check.amountTotalCents !== balanceCents)) {
+            await logBotAction(admin, { botName, action: 'invoice_send_reminder', endpoint, targetTable: 'invoices', targetId: id, outcome: 'denied', detail: { reason: check.amountTotalCents == null ? 'amount_unconfirmed' : 'amount_mismatch', invoiceAmountCents, balanceCents, paidAmountCents: check.amountTotalCents } })
             return { status: 409, body: { error: 'Payment provider shows paid, but the amount could not be confirmed against this invoice - nothing sent. Needs manual review.' } }
           }
           paidVia = 'stripe'
@@ -75,9 +91,12 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
           // Same fail-closed-on-unknown-amount rule as above - Square can
           // report paid=true with no tenders (order.state === 'COMPLETED'
           // but tenderCount === 0), which leaves paidAmountCents null.
+          // Accepts the full invoice amount OR the remaining balance - see
+          // the Stripe branch above for why.
           const invoiceAmountCents = Math.round(Number(invoice.amount) * 100)
-          if (check.paidAmountCents == null || check.paidAmountCents !== invoiceAmountCents) {
-            await logBotAction(admin, { botName, action: 'invoice_send_reminder', endpoint, targetTable: 'invoices', targetId: id, outcome: 'denied', detail: { reason: check.paidAmountCents == null ? 'amount_unconfirmed' : 'amount_mismatch', invoiceAmountCents, paidAmountCents: check.paidAmountCents } })
+          const balanceCents = Math.round(balance * 100)
+          if (check.paidAmountCents == null || (check.paidAmountCents !== invoiceAmountCents && check.paidAmountCents !== balanceCents)) {
+            await logBotAction(admin, { botName, action: 'invoice_send_reminder', endpoint, targetTable: 'invoices', targetId: id, outcome: 'denied', detail: { reason: check.paidAmountCents == null ? 'amount_unconfirmed' : 'amount_mismatch', invoiceAmountCents, balanceCents, paidAmountCents: check.paidAmountCents } })
             return { status: 409, body: { error: 'Payment provider shows paid, but the amount could not be confirmed against this invoice - nothing sent. Needs manual review.' } }
           }
           paidVia = 'square'
@@ -106,7 +125,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       // refuses to send rather than mailing a link that can't be paid.
       let paymentLink = invoice.stripe_payment_link_url || invoice.square_payment_link_url
       if (invoice.stripe_checkout_session_id && stripeOpen === false) {
-        const amountCents = Math.round(Number(invoice.amount) * 100)
+        const amountCents = Math.round(balance * 100)
         let buyerEmail = invoice.customer_email
         if (!buyerEmail && invoice.customer_id) {
           const { data: customer } = await admin.from('customers').select('email').eq('id', invoice.customer_id).maybeSingle()
@@ -164,7 +183,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       const emailResult = await sendEmail({
         to: recipient,
         subject: `Reminder: Invoice ${invoice.invoice_number} - Savage Chainsaws`,
-        html: `<p>This is a friendly reminder that invoice <strong>${escapeHtml(invoice.invoice_number)}</strong> for $${Number(invoice.amount).toFixed(2)}, due ${escapeHtml(dueDateLabel)}, is still unpaid.</p><p><a href="${escapeHtml(paymentLink)}">Pay now</a></p><p>Thanks,<br>Savage Chainsaws</p>`,
+        html: `<p>This is a friendly reminder that invoice <strong>${escapeHtml(invoice.invoice_number)}</strong> for $${balance.toFixed(2)}, due ${escapeHtml(dueDateLabel)}, is still unpaid.</p><p><a href="${escapeHtml(paymentLink)}">Pay now</a></p><p>Thanks,<br>Savage Chainsaws</p>`,
         from: 'Savage Chainsaws <service@savagechainsaws.com>',
       })
       if (!emailResult.ok) {

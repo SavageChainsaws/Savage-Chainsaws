@@ -1,15 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { withInvoiceBotAuth, jsonError } from '@/lib/bot/sharedKeyAuth'
+import { withInvoiceBotAuth, jsonError, deniedError, auditLabel } from '@/lib/bot/sharedKeyAuth'
 import { logBotAction } from '@/lib/bot/audit'
+import { getInvoiceBalance } from '@/lib/billing'
 import {
-  buildLineItemsFromBotInput,
+  validateAndBuildLineItems,
   computeBotInvoiceBilling,
-  computeBalance,
   normalizeCustomerEmail,
   renderAndUploadInvoicePdf,
-  type BotLineItemInput,
 } from '@/lib/bot/invoiceService'
 import type { InvoiceLineItem } from '@/lib/invoicePdf'
+
+const ENDPOINT_GET = 'GET /api/bot/invoices'
+const ENDPOINT_POST = 'POST /api/bot/invoices'
 
 type InvoiceRow = {
   id: string
@@ -27,13 +29,8 @@ type InvoiceRow = {
 
 function toListItem(row: InvoiceRow) {
   const amount = Number(row.amount) || 0
-  const payments = (row.invoice_payments || []).map(p => ({
-    amount: Number(p.amount) || 0,
-    method: p.method,
-    paid_on: p.paid_on,
-    note: p.note,
-  }))
-  const balance = computeBalance(amount, payments.map(p => ({ amount: p.amount, method: p.method, paidOn: p.paid_on, note: p.note })))
+  const payments = (row.invoice_payments || []).map(p => ({ amount: Number(p.amount) || 0, method: p.method, paid_on: p.paid_on, note: p.note }))
+  const balance = getInvoiceBalance(amount, payments)
   return {
     id: row.id,
     invoice_number: row.invoice_number,
@@ -55,7 +52,7 @@ function toListItem(row: InvoiceRow) {
 // paid status, and the running balance (amount minus everything recorded
 // in invoice_payments). See POST below for creation.
 export async function GET(request: NextRequest) {
-  return withInvoiceBotAuth(request, 'GET /api/bot/invoices', async ({ admin }) => {
+  return withInvoiceBotAuth(request, ENDPOINT_GET, async ({ admin, caller }) => {
     const params = new URL(request.url).searchParams
     const customerId = params.get('customer_id')
     const status = params.get('status')
@@ -71,6 +68,8 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
     if (error) return jsonError(500, error.message)
 
+    await logBotAction(admin, { botName: auditLabel(caller), action: 'list_invoices', endpoint: ENDPOINT_GET, outcome: 'success', detail: { count: (data || []).length } })
+
     return NextResponse.json({ invoices: (data || []).map(row => toListItem(row as unknown as InvoiceRow)) })
   })
 }
@@ -83,26 +82,34 @@ export async function GET(request: NextRequest) {
 // FL sales-tax rate, the 3% card-fee toggle, and a rendered+uploaded PDF -
 // just with a flat line_items body instead of a Parts/Labor form.
 export async function POST(request: NextRequest) {
-  return withInvoiceBotAuth(request, 'POST /api/bot/invoices', async ({ admin, caller }) => {
+  return withInvoiceBotAuth(request, ENDPOINT_POST, async ({ admin, caller }) => {
     const body = await request.json().catch(() => null)
-    if (!body || typeof body !== 'object') return jsonError(400, 'Invalid JSON body')
+    if (!body || typeof body !== 'object') {
+      return deniedError(admin, caller, { action: 'create_invoice', endpoint: ENDPOINT_POST, status: 400, error: 'Invalid JSON body', reason: 'invalid_body' })
+    }
 
     const customerId = (body.customer_id || '').trim()
-    const rawLineItems = Array.isArray(body.line_items) ? (body.line_items as BotLineItemInput[]) : []
     const applyCardFee = body.apply_card_fee !== false
     const taxable = body.taxable !== false
     const notes = typeof body.notes === 'string' && body.notes.trim() ? body.notes.trim() : null
 
-    if (!customerId) return jsonError(400, 'Missing customer_id')
-    const lineItems = buildLineItemsFromBotInput(rawLineItems)
-    if (lineItems.length === 0) return jsonError(400, 'line_items must include at least one item with a description and unit_price')
+    if (!customerId) {
+      return deniedError(admin, caller, { action: 'create_invoice', endpoint: ENDPOINT_POST, status: 400, error: 'Missing customer_id', reason: 'missing_customer_id' })
+    }
+    const validated = validateAndBuildLineItems(body.line_items)
+    if (!validated.ok) {
+      return deniedError(admin, caller, { action: 'create_invoice', endpoint: ENDPOINT_POST, status: 400, error: validated.error, reason: 'invalid_line_items' })
+    }
+    const lineItems = validated.items
 
     const { data: customer } = await admin
       .from('customers')
       .select('name, email, phone, logo_url, brand_color')
       .eq('id', customerId)
       .maybeSingle()
-    if (!customer) return jsonError(404, 'Customer not found')
+    if (!customer) {
+      return deniedError(admin, caller, { action: 'create_invoice', endpoint: ENDPOINT_POST, status: 404, error: 'Customer not found', reason: 'customer_not_found', detail: { customer_id: customerId } })
+    }
 
     const { data: invoiceNumber, error: numberError } = await admin.rpc('next_invoice_number')
     if (numberError || !invoiceNumber) return jsonError(500, 'Could not generate an invoice number. Try again.')
@@ -159,9 +166,9 @@ export async function POST(request: NextRequest) {
     })
 
     await logBotAction(admin, {
-      botName: caller,
+      botName: auditLabel(caller),
       action: 'create_invoice',
-      endpoint: 'POST /api/bot/invoices',
+      endpoint: ENDPOINT_POST,
       targetTable: 'invoices',
       targetId: invoiceRow.id as string,
       outcome: 'success',

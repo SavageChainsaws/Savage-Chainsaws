@@ -68,13 +68,25 @@ grant all on invoice_payments to service_role;
 -- untouched (it's a truthful historical document of exactly what was
 -- communicated to the customer at each point) - only the DB record, which
 -- is what the admin list/balance calculations and any future edit rely on.
+-- insert ... select ... where not exists, not a plain VALUES + ON CONFLICT
+-- DO NOTHING - invoice_payments has no unique constraint this could even
+-- conflict on (two genuinely separate $200 Zelle payments on the same date
+-- are a real, legitimate thing elsewhere in this app), so the only way to
+-- make re-running this file a no-op is to check "has this exact backfill
+-- already run" directly, by `created_by`, before inserting anything.
 insert into invoice_payments (invoice_id, amount, method, paid_on, note, created_by)
-values
-  ('b952724b-f4cb-4f79-9e30-3436c94edcff', 319.14, 'Apple Cash', '2026-10-28', '1/2 of parts', 'backfill_sc0055'),
-  ('b952724b-f4cb-4f79-9e30-3436c94edcff', 319.14, 'Apple Cash', '2026-11-04', 'Other 1/2 of parts', 'backfill_sc0055'),
-  ('b952724b-f4cb-4f79-9e30-3436c94edcff', 200.00, 'Apple Cash', '2026-11-21', null, 'backfill_sc0055'),
-  ('b952724b-f4cb-4f79-9e30-3436c94edcff', 400.00, 'Apple Cash', '2026-12-04', null, 'backfill_sc0055')
-on conflict do nothing;
+select v.invoice_id, v.amount, v.method, v.paid_on, v.note, v.created_by
+from (
+  values
+    ('b952724b-f4cb-4f79-9e30-3436c94edcff'::uuid, 319.14::numeric, 'Apple Cash', '2026-10-28'::date, '1/2 of parts', 'backfill_sc0055'),
+    ('b952724b-f4cb-4f79-9e30-3436c94edcff'::uuid, 319.14::numeric, 'Apple Cash', '2026-11-04'::date, 'Other 1/2 of parts', 'backfill_sc0055'),
+    ('b952724b-f4cb-4f79-9e30-3436c94edcff'::uuid, 200.00::numeric, 'Apple Cash', '2026-11-21'::date, null, 'backfill_sc0055'),
+    ('b952724b-f4cb-4f79-9e30-3436c94edcff'::uuid, 400.00::numeric, 'Apple Cash', '2026-12-04'::date, null, 'backfill_sc0055')
+) as v(invoice_id, amount, method, paid_on, note, created_by)
+where not exists (
+  select 1 from invoice_payments p
+  where p.invoice_id = v.invoice_id and p.created_by = 'backfill_sc0055' and p.paid_on = v.paid_on and p.amount = v.amount
+);
 
 update invoices
 set
@@ -84,4 +96,5 @@ set
     from jsonb_array_elements(line_items) as item
     where not (item->>'description' like 'Paid %- Apple Cash%')
   )
-where id = 'b952724b-f4cb-4f79-9e30-3436c94edcff'::uuid;
+where id = 'b952724b-f4cb-4f79-9e30-3436c94edcff'::uuid
+  and amount <> 1883.52;

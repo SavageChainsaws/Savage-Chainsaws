@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { getSessionInfo } from '@/lib/supabase/server'
 import { getSquareOrderPaidStatus } from '@/lib/square'
 import { createStripeCheckoutSession, getStripeSessionStatus } from '@/lib/stripe'
+import { getInvoiceBalance } from '@/lib/billing'
 
 type GenerateLinkState = { success: boolean; message: string; url?: string } | null
 type CheckStatusState = { success: boolean; message: string; paid?: boolean; url?: string } | null
@@ -24,7 +25,7 @@ export async function generatePaymentLink(_prevState: GenerateLinkState, formDat
 
   const { data: invoice } = await supabase
     .from('invoices')
-    .select('id, invoice_number, amount, customer_email, customer_id, square_payment_link_url, stripe_payment_link_url, stripe_checkout_session_id')
+    .select('id, invoice_number, amount, customer_email, customer_id, square_payment_link_url, stripe_payment_link_url, stripe_checkout_session_id, invoice_payments(amount)')
     .eq('id', invoiceId)
     .maybeSingle()
   if (!invoice) return { success: false, message: 'Invoice not found.' }
@@ -45,9 +46,15 @@ export async function generatePaymentLink(_prevState: GenerateLinkState, formDat
   }
 
   const invoiceNumber = invoice.invoice_number || invoiceId.slice(0, 8)
-  const amountCents = Math.round((Number(invoice.amount) || 0) * 100)
+  // Charges the remaining BALANCE (amount minus any already-recorded
+  // invoice_payments - e.g. a Zelle/Cash/Apple Cash payment logged via the
+  // bot invoice API), not the invoice's full original total - otherwise a
+  // partially-paid invoice's Pay Now link would double-charge whatever was
+  // already collected.
+  const balance = getInvoiceBalance(Number(invoice.amount) || 0, invoice.invoice_payments || [])
+  const amountCents = Math.round(balance * 100)
   if (amountCents <= 0) {
-    return { success: false, message: 'This invoice has no positive total to charge.' }
+    return { success: false, message: 'This invoice has no remaining balance to charge.' }
   }
 
   let buyerEmail = invoice.customer_email
@@ -96,7 +103,7 @@ export async function checkPaymentStatus(_prevState: CheckStatusState, formData:
 
   const { data: invoice } = await supabase
     .from('invoices')
-    .select('id, invoice_number, amount, customer_email, customer_id, square_order_id, stripe_checkout_session_id, paid_at')
+    .select('id, invoice_number, amount, customer_email, customer_id, square_order_id, stripe_checkout_session_id, paid_at, invoice_payments(amount)')
     .eq('id', invoiceId)
     .maybeSingle()
   if (!invoice) return { success: false, message: 'Invoice not found.' }
@@ -123,8 +130,9 @@ export async function checkPaymentStatus(_prevState: CheckStatusState, formData:
 
   if (invoice.stripe_checkout_session_id && 'open' in result && !result.open) {
     const invoiceNumber = invoice.invoice_number || invoiceId.slice(0, 8)
-    const amountCents = Math.round((Number(invoice.amount) || 0) * 100)
-    if (amountCents <= 0) return { success: false, message: 'This invoice has no positive total to charge.' }
+    const balance = getInvoiceBalance(Number(invoice.amount) || 0, invoice.invoice_payments || [])
+    const amountCents = Math.round(balance * 100)
+    if (amountCents <= 0) return { success: false, message: 'This invoice has no remaining balance to charge.' }
 
     let buyerEmail = invoice.customer_email
     if (!buyerEmail && invoice.customer_id) {

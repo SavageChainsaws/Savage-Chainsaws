@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { getInvoiceBalance } from '@/lib/billing'
 import { useRouter } from 'next/navigation'
 import AppNav from '../components/AppNav'
 import { UnitPhoto } from '../components/UnitPhoto'
@@ -94,6 +95,7 @@ type InvoiceRow = {
   created_at: string
   unit_id: string | null
   zelle_claim_reference: string | null
+  balance: number
 }
 
 export default function CustomerPortal() {
@@ -262,12 +264,21 @@ export default function CustomerPortal() {
       setInvoicePdfUrls(pdfUrls)
     }
 
+    // status='draft' is excluded - a draft created via the bot invoice API
+    // (see docs/bot-api.md) hasn't been reviewed/sent by Jesse yet and
+    // should never show up as something the customer owes.
     const { data: allInvoices } = await supabase
       .from('invoices')
-      .select('id, invoice_number, amount, paid_at, pdf_url, created_at, unit_id, zelle_claim_reference')
+      .select('id, invoice_number, amount, paid_at, pdf_url, created_at, unit_id, zelle_claim_reference, invoice_payments(amount)')
       .eq('customer_id', cust.id)
+      .neq('status', 'draft')
       .order('created_at', { ascending: false })
-    setInvoices((allInvoices as InvoiceRow[]) || [])
+    setInvoices(
+      ((allInvoices || []) as unknown as (InvoiceRow & { invoice_payments: { amount: number }[] | null })[]).map(inv => ({
+        ...inv,
+        balance: getInvoiceBalance(Number(inv.amount) || 0, inv.invoice_payments || []),
+      }))
+    )
 
     setLoading(false)
   }
