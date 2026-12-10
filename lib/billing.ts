@@ -167,6 +167,53 @@ export const LABOR_RATE_PER_MINUTE = 1.67
 // this is exactly the "easy for Jesse to change later" lever for jobs
 // outside Seminole County, and every form field that reads it also lets
 // him override it per-invoice on top of whatever this returns.
+// Rounds to the nearest cent - every money value in this app is stored/
+// compared in dollars (numeric), not integer cents, so repeated arithmetic
+// (summing line items, subtracting payments) can drift by floating-point
+// noise (e.g. 10.1 + 0.2 landing on 10.299999999999999) well before it ever
+// reaches a dollar sign on screen. Call this at the end of any money
+// computation, not after every intermediate step.
+export function roundToCents(amount: number): number {
+  return Math.round(amount * 100) / 100
+}
+
+// True only if `amount`, once multiplied into cents, lands within floating-
+// point noise of a whole number - i.e. it has at most 2 decimal places.
+// Used to REJECT a bad input (e.g. 10.999), not to silently round it away -
+// rounding happens separately, only after this already passed.
+export function hasAtMostTwoDecimals(amount: number): boolean {
+  return Math.abs(amount * 100 - Math.round(amount * 100)) < 1e-6
+}
+
+// The one place "how much is still owed on this invoice" is computed -
+// amount minus every real invoice_payments row, never re-derived from
+// line_items (the abandoned "negative line item" convention - see
+// CHANGELOG.md 2026-12-09). Deliberately a pure function, not DB-coupled:
+// every caller (admin actions, bot routes, dashboard totals) already has
+// both pieces in hand from its own query, and a plain client-vs-service-
+// role-client type mismatch isn't worth fighting for a two-line sum (see
+// lib/bot/invoiceService.ts's getDefaultTaxRatePercentAdmin for the same
+// reasoning).
+//
+// `paidAt` short-circuits straight to 0, before any subtraction - a paid
+// invoice is closed, full stop, regardless of what invoice_payments
+// happens to contain. This matters most for every invoice paid BEFORE
+// invoice_payments existed (e.g. SC-0014..SC-0043, closed out via Stripe/
+// Square/a manual mark-paid): those have paid_at set and zero
+// invoice_payments rows, so without this check their "balance" would
+// compute as the full original amount - i.e. a paid invoice would look
+// like it's still owed in full, everywhere this function feeds a
+// dashboard, a payment link, or an email. Pass the invoice's own `paid_at`
+// (or any other already-known paid signal) every time it's in hand, even
+// when the caller's own query already filtered to unpaid rows only - the
+// cost of passing it is zero, and the alternative is this exact bug
+// reappearing the next time a filter changes.
+export function getInvoiceBalance(amount: number, payments: { amount: number }[], paidAt?: string | null): number {
+  if (paidAt) return 0
+  const paid = payments.reduce((sum, p) => sum + (Number(p.amount) || 0), 0)
+  return roundToCents((Number(amount) || 0) - paid)
+}
+
 export async function getDefaultTaxRatePercent(
   supabase: Awaited<ReturnType<typeof createClient>>
 ): Promise<number> {
