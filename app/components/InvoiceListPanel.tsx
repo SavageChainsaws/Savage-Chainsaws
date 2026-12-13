@@ -5,6 +5,12 @@ type PanelInvoice = {
   id: string
   invoice_number: string | null
   amount: number
+  // Amount minus anything already recorded in invoice_payments (e.g. a
+  // partial Zelle/Cash/Apple Cash payment logged via the bot invoice API) -
+  // optional/undefined on an older caller that hasn't fetched payments,
+  // in which case this just falls back to showing the full amount as
+  // before.
+  balance?: number
   paid_at: string | null
   pdf_url: string | null
   created_at: string
@@ -74,7 +80,14 @@ export default function InvoiceListPanel({
                   {label && <span className="text-gray-500"> - {label}</span>}
                 </div>
                 <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">
-                  <span className="font-medium">${Number(inv.amount).toFixed(2)}</span>
+                  {inv.balance != null && inv.balance < Number(inv.amount) && inv.balance > 0 && !inv.paid_at ? (
+                    <span className="font-medium text-right">
+                      <span className="block text-xs text-gray-500 line-through">${Number(inv.amount).toFixed(2)}</span>
+                      ${inv.balance.toFixed(2)} due
+                    </span>
+                  ) : (
+                    <span className="font-medium">${Number(inv.amount).toFixed(2)}</span>
+                  )}
                   {inv.paid_at ? (
                     <span className="text-xs px-1.5 py-0.5 rounded-full font-medium bg-green-500/20 text-green-400">Paid</span>
                   ) : inv.zelle_claim_reference ? (

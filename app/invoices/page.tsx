@@ -2,11 +2,12 @@ import { Fragment } from 'react'
 import { getSessionInfo } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { getDefaultTaxRatePercent } from '@/lib/billing'
+import { getDefaultTaxRatePercent, getInvoiceBalance } from '@/lib/billing'
 import { unitLabel } from '@/lib/units'
 import CreateInvoiceButton from '../components/CreateInvoiceButton'
 import InvoiceActionButtons from '../components/InvoiceActionButtons'
 import PaymentPlanSection from '../components/PaymentPlanSection'
+import PaymentsSection from '../components/PaymentsSection'
 import DueDateForm from '../components/DueDateForm'
 import { setInvoiceDueDate } from '../actions/invoiceDueDate'
 import {
@@ -43,7 +44,7 @@ export default async function InvoicesPage({
   const { data: invoices } = await supabase
     .from('invoices')
     .select(
-      'id, customer_id, customer_name, customer_email, invoice_number, amount, description, status, due_date, pdf_url, created_at, sent_at, sent_to, square_payment_link_url, stripe_payment_link_url, paid_at, paid_via, archived_at, unit_id, unit_model, unit_serial, line_items, sales_tax_rate, card_surcharge_amount, labor_type, payment_plan_offered, notes, zelle_claim_reference, units(invoice_url, status, model, equipment_type, serial_number, nickname, customers(name, email)), customers(name, email, payment_plans_enabled), invoice_payment_plans(id, installment_count, frequency, status, invoice_installments(id, sequence, amount, due_date, paid_at, paid_via, square_payment_link_url, stripe_payment_link_url))'
+      'id, customer_id, customer_name, customer_email, invoice_number, amount, description, status, due_date, pdf_url, created_at, sent_at, sent_to, square_payment_link_url, stripe_payment_link_url, paid_at, paid_via, archived_at, unit_id, unit_model, unit_serial, line_items, sales_tax_rate, card_surcharge_amount, labor_type, payment_plan_offered, notes, zelle_claim_reference, units(invoice_url, status, model, equipment_type, serial_number, nickname, customers(name, email)), customers(name, email, payment_plans_enabled), invoice_payment_plans(id, installment_count, frequency, status, invoice_installments(id, sequence, amount, due_date, paid_at, paid_via, square_payment_link_url, stripe_payment_link_url)), invoice_payments(amount, method, paid_on, note)'
     )
     .order('created_at', { ascending: false })
 
@@ -82,6 +83,12 @@ export default async function InvoicesPage({
     // customer was billed as, falling back to the record for older
     // invoices generated before customer_email existed.
     const defaultEmail = inv.customer_email || directCustomer?.email || unitCustomer?.email || ''
+    const payments = ((inv.invoice_payments as unknown as { amount: number; method: string; paid_on: string; note: string | null }[]) || []).map(p => ({
+      amount: Number(p.amount) || 0,
+      method: p.method,
+      paidOn: p.paid_on,
+      note: p.note,
+    }))
     const pdfUrl = inv.pdf_url || unit?.invoice_url || null
     const paidAt = inv.paid_at as string | null
     const archivedAt = inv.archived_at as string | null
@@ -120,6 +127,7 @@ export default async function InvoicesPage({
       cardSurchargeAmount: Number(inv.card_surcharge_amount) || 0,
       laborType: (inv.labor_type as 'STLA' | 'NTSTLA' | null) || null,
       notes: inv.notes as string | null,
+      payments,
       // Paid invoices archive automatically the moment paid_at is set - no
       // separate "move to archive" step needed, the view filter below is
       // the whole mechanism. archived_at lets the admin also archive an
@@ -172,11 +180,22 @@ export default async function InvoicesPage({
     .filter(r => new Date(r.date) >= monthStart)
     .reduce((sum, r) => sum + r.amount, 0)
   const totalAllTime = rows.reduce((sum, r) => sum + r.amount, 0)
-  const pendingTotal = activeRows.reduce((sum, r) => sum + r.amount, 0)
+  // Pending = the remaining BALANCE on each active invoice (amount minus
+  // anything already recorded in invoice_payments - e.g. a partial Zelle/
+  // Cash/Apple Cash payment logged via the bot invoice API), not the full
+  // invoiced amount - an invoice with $200 already paid toward a $500
+  // total is only really $300 still pending.
+  const pendingTotal = activeRows.reduce((sum, r) => sum + getInvoiceBalance(r.amount, r.payments, r.paidAt), 0)
   // "Collected" means actually paid, not just archived - a manually
   // archived-but-unpaid invoice sits in the Archived tab too, but its
   // amount was never actually taken in, so it's excluded from this sum.
-  const collectedTotal = rows.filter(r => r.paidAt).reduce((sum, r) => sum + r.amount, 0)
+  // Includes partial payments already received on invoices that AREN'T
+  // fully paid yet (real cash in hand either way) - once an invoice DOES
+  // reach paid_at, its whole amount counts instead of re-summing its
+  // individual payments, so the same dollars are never counted twice.
+  const collectedTotal =
+    rows.filter(r => r.paidAt).reduce((sum, r) => sum + r.amount, 0) +
+    rows.filter(r => !r.paidAt).reduce((sum, r) => sum + r.payments.reduce((pSum, p) => pSum + p.amount, 0), 0)
 
   return (
     <main className="min-h-screen bg-zinc-950 text-white p-4 sm:p-6 md:p-10">
@@ -413,6 +432,13 @@ export default async function InvoicesPage({
                       </td>
                     </tr>
                   )}
+                  {r.payments.length > 0 && (
+                    <tr className="bg-zinc-900/40">
+                      <td colSpan={9} className="px-3 sm:px-4 pb-2.5">
+                        <PaymentsSection amount={r.amount} payments={r.payments} isPaid={!!r.paidAt} />
+                      </td>
+                    </tr>
+                  )}
                   </Fragment>
                 ))}
                 {visibleRows.length === 0 && (
@@ -526,6 +552,7 @@ export default async function InvoicesPage({
                     toggleManualPaidAction={toggleInstallmentManualPaid}
                   />
                 )}
+                {r.payments.length > 0 && <PaymentsSection amount={r.amount} payments={r.payments} isPaid={!!r.paidAt} />}
               </div>
               </Fragment>
             ))}
