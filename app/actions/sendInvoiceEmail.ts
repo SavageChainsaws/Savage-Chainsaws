@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { getSessionInfo } from '@/lib/supabase/server'
 import { sendEmail } from '@/lib/email'
-import { CARD_SURCHARGE_DISCLOSURE } from '@/lib/billing'
+import { CARD_SURCHARGE_DISCLOSURE, getInvoiceBalance } from '@/lib/billing'
 import { sendPushToCustomer } from '@/lib/push'
 import { createStripeCheckoutSession, getStripeSessionStatus } from '@/lib/stripe'
 
@@ -38,7 +38,7 @@ export async function sendInvoiceEmail(_prevState: SendInvoiceState, formData: F
 
   const { data: invoice } = await supabase
     .from('invoices')
-    .select('id, invoice_number, amount, pdf_url, customer_name, customer_id, customer_email, square_payment_link_url, stripe_payment_link_url, stripe_checkout_session_id, paid_at, payment_plan_offered, invoice_payment_plans(id)')
+    .select('id, invoice_number, amount, pdf_url, customer_name, customer_id, customer_email, square_payment_link_url, stripe_payment_link_url, stripe_checkout_session_id, paid_at, payment_plan_offered, invoice_payment_plans(id), invoice_payments(amount)')
     .eq('id', invoiceId)
     .maybeSingle()
   if (!invoice) return { success: false, message: 'Invoice not found.' }
@@ -48,6 +48,11 @@ export async function sendInvoiceEmail(_prevState: SendInvoiceState, formData: F
 
   const invoiceNumber = invoice.invoice_number || 'your invoice'
   const total = Number(invoice.amount) || 0
+  // Already-recorded payments (e.g. a Zelle/Cash/Apple Cash payment logged
+  // via the bot invoice API) net out of what this email asks for - both the
+  // Pay Now button's charge amount and what's shown in the email body.
+  const amountPaid = (invoice.invoice_payments || []).reduce((sum, p) => sum + (Number(p.amount) || 0), 0)
+  const balance = getInvoiceBalance(total, invoice.invoice_payments || [], invoice.paid_at)
   const greetingName = invoice.customer_name || 'there'
   // Only included if a payment link was already generated (never auto-
   // generated here) and the invoice isn't already marked paid - a real
@@ -65,7 +70,7 @@ export async function sendInvoiceEmail(_prevState: SendInvoiceState, formData: F
   if (invoice.stripe_payment_link_url && invoice.stripe_checkout_session_id && !invoice.paid_at) {
     const status = await getStripeSessionStatus(invoice.stripe_checkout_session_id)
     if (!status.ok || !status.open) {
-      const amountCents = Math.round(total * 100)
+      const amountCents = Math.round(balance * 100)
       let buyerEmail = invoice.customer_email
       if (!buyerEmail && invoice.customer_id) {
         const { data: customer } = await supabase.from('customers').select('email').eq('id', invoice.customer_id).maybeSingle()
@@ -95,7 +100,7 @@ export async function sendInvoiceEmail(_prevState: SendInvoiceState, formData: F
   }
   const paymentLinkUrl = invoice.square_payment_link_url || stripePaymentLinkUrl
   const payNowButton = paymentLinkUrl && !invoice.paid_at
-    ? `<p style="margin: 20px 0;"><a href="${paymentLinkUrl}" style="background-color:#ea580c;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block;">Pay Now - $${total.toFixed(2)}</a></p>
+    ? `<p style="margin: 20px 0;"><a href="${paymentLinkUrl}" style="background-color:#ea580c;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block;">Pay Now - $${balance.toFixed(2)}</a></p>
        <p style="margin: 0 0 20px; font-size: 12px; color: #666666;">${CARD_SURCHARGE_DISCLOSURE}</p>`
     : ''
 
@@ -115,10 +120,21 @@ export async function sendInvoiceEmail(_prevState: SendInvoiceState, formData: F
        </p>`
     : ''
 
+  // Total/Paid/Balance due only when there's actually a payment on file
+  // already - the common case (nothing paid yet) keeps the original single
+  // "Total due" line rather than a 0-dollar "Paid" row that would just be
+  // noise.
+  const totalsBlock = amountPaid > 0
+    ? `<p><strong>Invoice ${invoiceNumber}</strong><br/>
+         Total: $${total.toFixed(2)}<br/>
+         Paid: $${amountPaid.toFixed(2)}<br/>
+         <strong>Balance due: $${balance.toFixed(2)}</strong></p>`
+    : `<p><strong>Invoice ${invoiceNumber}</strong><br/>Total due: <strong>$${total.toFixed(2)}</strong></p>`
+
   const html = `
     <p>Hi ${greetingName},</p>
     <p>Please find your invoice attached from Savage Chainsaws.</p>
-    <p><strong>Invoice ${invoiceNumber}</strong><br/>Total due: <strong>$${total.toFixed(2)}</strong></p>
+    ${totalsBlock}
     ${payNowButton}
     ${planOfferBlock}
     <p>If you have any questions, just reply to this email.</p>
@@ -162,7 +178,7 @@ export async function sendInvoiceEmail(_prevState: SendInvoiceState, formData: F
   if (invoice.customer_id && !invoice.paid_at) {
     await sendPushToCustomer(invoice.customer_id, {
       title: 'New invoice from Savage Chainsaws',
-      body: `Invoice ${invoiceNumber} - $${total.toFixed(2)} due`,
+      body: `Invoice ${invoiceNumber} - $${balance.toFixed(2)} due`,
       url: '/customer',
       tag: `invoice-${invoiceId}`,
     })

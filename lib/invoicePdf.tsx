@@ -166,6 +166,23 @@ const styles = StyleSheet.create({
   },
   notesText: { fontSize: 9.5, color: '#333333', lineHeight: 1.4 },
 
+  // Payments list - same boxed treatment as Notes, printed just above the
+  // totals block so "what's been paid" reads right next to "what's still
+  // owed" rather than being buried elsewhere on the page.
+  paymentsRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 2 },
+  paymentsLeft: { fontSize: 9.5, color: '#333333' },
+  paymentsNote: { fontSize: 8, color: BRAND.muted },
+  paymentsAmount: { fontSize: 9.5, fontWeight: 700, color: BRAND.dark },
+
+  // Amount Paid/Balance Due, appended under Grand Total inside the same
+  // totals block when payments exist - a plain top rule separates them from
+  // Grand Total rather than a second boxed block, so the eye reads Grand
+  // Total first and these two as a breakdown of it, not a competing total.
+  totalsSubRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 6, paddingTop: 6, borderTop: `1 solid ${BRAND.orange}` },
+  totalsSubLabel: { fontSize: 9, color: BRAND.dark },
+  totalsSubValue: { fontSize: 9, fontWeight: 700, color: BRAND.dark },
+  balanceDueValue: { fontSize: 11, fontWeight: 700, color: BRAND.orange },
+
   footer: {
     position: 'absolute',
     bottom: 0,
@@ -239,6 +256,19 @@ export type InvoicePdfInput = {
   // about at the time of service. Printed as its own section when present,
   // omitted entirely otherwise.
   notes?: string | null
+  // Payments recorded against this invoice (see invoice_payments / the bot
+  // invoice-management API, docs/bot-api.md) - omitted/empty for an invoice
+  // with no payments on file yet, in which case the totals block looks
+  // exactly as it always has (just Grand Total, no Amount Paid/Balance Due
+  // rows). Never derived from line_items - that was the old, abandoned
+  // convention of recording a payment as a negative line item, which made
+  // the invoice's own total silently mean "what's left to pay" instead of
+  // what the itemized work actually billed.
+  payments?: { amount: number; method: string; paidOn: string; note?: string | null }[]
+  // Grand total minus payments, computed by the caller (not re-derived
+  // here) so this stays a pure rendering concern. null/undefined when there
+  // are no payments to net out.
+  balanceDue?: number | null
 }
 
 // Description/Amount pairs for one group (Parts, Labor, or the trailing
@@ -288,8 +318,12 @@ function InvoiceDocument({
   laborOnlyNote,
   showCardSurchargeDisclosure,
   notes,
+  payments,
+  balanceDue,
 }: InvoicePdfInput) {
   const grandTotal = [...partsLineItems, ...laborLineItems, ...otherLineItems].reduce((sum, li) => sum + li.amount, 0)
+  const amountPaid = (payments || []).reduce((sum, p) => sum + p.amount, 0)
+  const hasPayments = (payments || []).length > 0
   const hasUnit = !!unit && (unit.model || unit.serialNumber || unit.equipmentType || unit.nickname || unit.thumbnailUrl)
   const customerAccent = customer.brandColor || DEFAULT_ACCENT
 
@@ -388,12 +422,41 @@ function InvoiceDocument({
           {laborOnlyNote && <Text style={styles.laborOnlyNote}>{LABOR_ONLY_NOTE}</Text>}
           {showCardSurchargeDisclosure && <Text style={styles.noteLine}>{CARD_SURCHARGE_DISCLOSURE}</Text>}
 
+          {hasPayments && (
+            <View style={styles.notesBox} wrap={false}>
+              <Text style={styles.boxTitle}>Payments Received</Text>
+              {payments!.map((p, i) => (
+                <View key={i} style={styles.paymentsRow}>
+                  <View>
+                    <Text style={styles.paymentsLeft}>
+                      {new Date(p.paidOn + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} - {p.method}
+                    </Text>
+                    {p.note && <Text style={styles.paymentsNote}>{p.note}</Text>}
+                  </View>
+                  <Text style={styles.paymentsAmount}>{money(p.amount)}</Text>
+                </View>
+              ))}
+            </View>
+          )}
+
           <View style={styles.totalsRow}>
             <View style={styles.totalsBlock}>
               <View style={styles.grandTotalRow}>
                 <Text style={styles.grandTotalLabel}>Grand Total</Text>
                 <Text style={styles.grandTotalValue}>{money(grandTotal)}</Text>
               </View>
+              {hasPayments && (
+                <>
+                  <View style={styles.totalsSubRow}>
+                    <Text style={styles.totalsSubLabel}>Amount Paid</Text>
+                    <Text style={styles.totalsSubValue}>{money(amountPaid)}</Text>
+                  </View>
+                  <View style={styles.paymentsRow}>
+                    <Text style={styles.totalsSubLabel}>Balance Due</Text>
+                    <Text style={styles.balanceDueValue}>{money(balanceDue ?? grandTotal - amountPaid)}</Text>
+                  </View>
+                </>
+              )}
             </View>
           </View>
 
