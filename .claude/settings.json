@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__github__pull_request_read",
+      "Bash(npx vitest run *)",
+      "mcp__Vercel__get_deployment",
+      "mcp__Supabase__query_logs",
+      "Bash(npx tsc --noEmit *)",
+      "Bash(npx eslint *)",
+      "Bash(pdftotext *)"
+    ]
+  }
+}
