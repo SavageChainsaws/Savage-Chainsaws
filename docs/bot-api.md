@@ -289,9 +289,12 @@ Claude to act on - code changes, data fixes, questions, or status reports -
 instead of Jesse relaying every message between a bot and Claude by hand.
 Jesse approves in the admin UI (`/bot-requests`) with one tap; **nothing
 here is ever acted on by Claude without that tap.** Schema:
-`supabase/migrations/20261215000000_bot_request_inbox.sql` - **not yet
-applied to production**, same discipline as every schema change in this
-app (`docs/HANDOFF.md` §7).
+`supabase/migrations/20261215173147_bot_request_inbox.sql` (plus the
+same-day `20261215180000_fix_bot_requests_trigger_search_path.sql`
+search-path cleanup) - **applied to production 2026-12-15**, after
+live-testing the full lifecycle via SQL (create, every blocked
+transition, approve, claim, a second claim on the same row returning
+nothing, finish, comment-refused-once-closed) ahead of merging PR #137.
 
 ## Auth approach - and why this one, not the shared `BOT_API_KEY`
 
@@ -650,23 +653,30 @@ told to follow; this is belt-and-suspenders, not the only defense.
    Jesse's explicit go-ahead in chat.
 10. When unsure, `needs_info` and ask - never guess.
 
-## Manual RLS verification (run once, after the migration is applied)
+## Manual RLS verification - run and confirmed 2026-12-15, after the migration was applied
 
 RLS on `bot_requests`/`bot_request_comments`/`bot_request_events` is
 defense in depth (every real access path is the service-role client after
 its own token/session check, same as every other bot table in this app) -
-not something a vitest mock can meaningfully prove. Verify directly once
-live, same as every other RLS claim in this app:
+not something a vitest mock can meaningfully prove. Verified directly
+against the live database right after applying the migration, before PR
+#137 was merged:
 
 ```sql
--- As the anon role (no session) - expect 0 rows and a permission error on write.
+-- anon (no session at all) - stronger than an RLS denial: anon was never
+-- GRANTed anything on this table (only `authenticated` was, same as
+-- bot_tokens/bot_audit_log), so this fails at the GRANT layer outright -
+-- `ERROR 42501: permission denied for table bot_requests`, confirmed live.
 set role anon;
-select count(*) from bot_requests;              -- expect 0
-insert into bot_requests (from_bot, title, body, category) values ('stem', 'x', 'x', 'question'); -- expect to fail
-reset role;
+select count(*) from bot_requests;
 
--- As a real customer's own authenticated session (not an admin) - same expectation.
--- (run via the Supabase SQL editor's "Run as user" against a real customer auth.uid(), or
--- confirm from the customer portal's own session that GET /bot-requests redirects to /login
--- and that a direct supabase-js call against bot_requests from that session returns [])
+-- A non-admin authenticated session (a customer, standing in for its own
+-- auth.uid()) - has the SELECT grant, so this one actually exercises RLS
+-- (is_admin() correctly evaluates false) rather than failing earlier at
+-- the grant layer - confirmed live: `count: 0`.
+reset role;
+set role authenticated;
+set request.jwt.claims = '{"sub":"00000000-0000-0000-0000-000000000000","role":"authenticated"}';
+select count(*) from bot_requests;
+reset role;
 ```
