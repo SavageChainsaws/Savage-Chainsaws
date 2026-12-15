@@ -545,9 +545,9 @@ Two honest facts about what's actually possible here, not glossed over:
    alive - if that session ends, any self-scheduled loop ends with it.
 2. A Vercel Cron **can** legitimately do the "detect and notify" half the
    spec allows (push to Jesse's phone that N approved requests are
-   waiting) - **not built in this PR**, flagged here as an optional
-   follow-up rather than scope-crept into this one, since nothing in the
-   spec requires it and this PR is already large.
+   waiting) - flagged here as an optional follow-up in the original PR,
+   **since built as its own separate request/PR, see "Backstop notifier"
+   below.**
 
 Given that, the actual mechanism:
 
@@ -584,6 +584,110 @@ Given that, the actual mechanism:
 > anything approved. Claim and work through each one per the inbox spec's
 > per-request procedure, then schedule your next check-in in 30-60 minutes
 > (or at the start of my next session with you, whichever comes first).
+
+## Backstop notifier
+
+A Vercel Cron (`vercel.json`, every 20 minutes - `*/20 * * * *`) that calls
+`GET /api/cron/bot-requests-backstop`. It is **notify-only** - it never
+executes anything, never changes a `bot_requests` row, and never calls any
+of Claude's `claude_*` functions. Its entire job is to tell Jesse when the
+inbox has been waiting on someone - Claude's own self-scheduled check-ins
+above, or Jesse's own tap - longer than expected, independent of whether
+any Claude session is currently running.
+
+**Auth**: `Authorization: Bearer <CRON_SECRET>`, compared with
+`crypto.timingSafeEqual` on a SHA-256 digest of each side (same pattern as
+`lib/bot/sharedKeyAuth.ts`). Vercel sends this header automatically on
+every cron-triggered request once the `CRON_SECRET` env var is set in
+Vercel (Production) - **Jesse needs to add this env var himself**; nothing
+here can do that for him. If `CRON_SECRET` is unset, every call gets a
+flat `401` - this fails closed, never open. The secret is never logged or
+echoed back in any response.
+
+**What it detects** (every other `bot_requests.status` is ignored
+entirely):
+- `status = 'approved'` rows waiting longer than
+  `shop_settings.bot_backstop_approved_wait_minutes` (default 30) since
+  `jess_approved_at` (falls back to `updated_at` if that's ever null).
+- `status = 'pending_approval'` rows waiting longer than
+  `shop_settings.bot_backstop_pending_wait_minutes` (default 15) since
+  `created_at`.
+- The spec's third kind, flagged customer orders once the (separate,
+  not-yet-built) customer order page exists - **deliberately not
+  implemented here**, per that request's own instruction to skip it until
+  `order_requests` exists; the dedupe table's `kind` CHECK constraint only
+  admits `approved_waiting`/`pending_waiting` today, since
+  `bot_request_notifications.request_id` references `bot_requests`
+  specifically, and an order isn't a `bot_requests` row - a follow-up
+  migration should add its own column/table for that kind rather than
+  overloading this one once that feature lands.
+
+**Dedupe**: each `(request, kind)` pair may notify at most once per
+`shop_settings.bot_backstop_renotify_hours` (default 4), tracked in a new
+`bot_request_notifications` table and claimed atomically by the
+`claim_bot_request_notification()` Postgres function - an
+`INSERT ... ON CONFLICT DO UPDATE ... WHERE <due> RETURNING` where the
+`WHERE` clause on the `DO UPDATE` is what makes it atomic (ordinary,
+documented Postgres behavior: the update - and therefore `RETURNING` for
+that row - only happens when the clause is true), so two overlapping cron
+runs can never both notify for the same thing. This function, and the
+table it writes, are the **only** write this route is allowed to make
+anywhere - enforced by what the route code simply never imports (no
+`claude_*` function, no bot API route, no LLM call), the same "enforced by
+what the code doesn't do" pattern this app already uses for e.g. "Unit Bot
+has no `DELETE` route," and checked directly in
+`app/api/cron/bot-requests-backstop/route.test.ts`.
+
+**Notification**: one combined message per run, never one per request -
+e.g. "2 approved requests waiting for Claude (oldest 47 min). 1 request
+waiting for your approval." - bot name and title for up to 5 of the
+oldest-waiting requests (capped, with a "+N more" line past that), same
+"bot name + title only, never the request body" rule the inbox's own push
+already follows. Sent on two independent channels so one failing doesn't
+silently lose the notification: web push (`sendPushToAdmins`, the same
+helper the inbox's own routes use) and email (`sendEmail`, to
+`shop_settings.bot_backstop_email`, default `jesse@savagechainsaws.com` -
+**not verified that this mailbox actually receives app mail**, kept
+configurable for exactly that reason). Email can be turned off on its own
+(`bot_backstop_email_enabled`, default `true`); a single kill switch
+(`bot_backstop_enabled`, default `true`) turns the entire feature off
+(including detection itself) with no deploy.
+
+**Vercel plan / cron frequency - not fully verified.** Vercel's Hobby plan
+has historically limited Cron Jobs to a maximum frequency of once per day;
+Pro/Enterprise allow arbitrary schedules. This session's tooling could not
+read this project's actual billing plan directly (the billing-charges API
+returned "costs not found" rather than a plan tier, which is consistent
+with - but doesn't prove - a Hobby plan). This PR ships the requested
+`*/20 * * * *` schedule as-is rather than silently downgrading to once a
+day: Vercel validates a cron's frequency against the plan **at deploy
+time** with an explicit error, so if the plan doesn't allow it, the
+deploy itself will fail loudly and safely (this PR is branch+PR only, so
+nothing reaches that deploy step without Jesse's own go-ahead anyway). If
+that happens, the fallback is a once-daily schedule instead (e.g.
+`0 13 * * *`, a mid-day check) - Jesse's call once he sees whether the
+20-minute schedule actually deploys.
+
+**Report back, per the request's own ask:**
+1. PR URL/branch: see the PR this section's own CHANGELOG entry links to;
+   branched off `main` (PR #137 had already merged by the time this was
+   built, so no dependency on it).
+2. Route: `GET /api/cron/bot-requests-backstop`. Schedule: `*/20 * * * *`
+   in `vercel.json`. Jesse must add `CRON_SECRET` in Vercel (Production)
+   and confirm the plan allows a 20-minute schedule (see above) - neither
+   can be done from here.
+3. `shop_settings` keys/defaults: all listed above.
+   `bot_request_notifications` (a real table) is the dedupe storage,
+   chosen over a JSON blob in `shop_settings` so the atomic
+   claim-with-a-WHERE-clause above has something to key a unique
+   constraint off.
+4. Migration: `supabase/migrations/20261215190000_bot_request_notifications.sql`
+   - **NOT applied to production, awaiting Jesse's go-ahead.**
+5. Safety tests: see `app/api/cron/bot-requests-backstop/route.test.ts` -
+   auth (missing/wrong/unset-secret), detection thresholds, the kill
+   switch, dedupe behavior, and a direct assertion that no write ever
+   reaches `bot_requests`/`bot_request_comments`/`bot_request_events` and
+   no `claude_*` RPC is ever called.
 
 ## Secret filter
 
