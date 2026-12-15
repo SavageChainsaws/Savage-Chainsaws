@@ -18,6 +18,7 @@ export default function GenerateBotTokenForm({
           <option value="app_bot">App Bot</option>
           <option value="financial_bot">Financial Bot</option>
           <option value="unit_bot">Unit Bot</option>
+          <option value="stem">Stem</option>
         </select>
         <input
           name="label"

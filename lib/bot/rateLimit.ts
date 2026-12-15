@@ -38,3 +38,25 @@ export async function checkRateLimit(admin: AdminClient, botName: BotName): Prom
     .gte('created_at', since)
   return isRateLimited(count ?? 0)
 }
+
+// A second, tighter, dedicated limit on POST /api/bot/requests specifically
+// (Bot Request Inbox, docs/bot-api.md) - the normal 120/min check above
+// already applies to every call on that route (it shares withAnyBotAuth's
+// per-bot-token identity with every other bot route), but creating a new
+// request is the one action that lands directly in Jesse's queue and
+// pushes his phone, so it gets its own low ceiling independent of how
+// busy that bot's other, unrelated bot_audit_log traffic is. Counted
+// against bot_requests itself (not bot_audit_log) since a create is the
+// thing being limited, not calls in general.
+export const CREATE_RATE_LIMIT_WINDOW_HOURS = 1
+export const CREATE_RATE_LIMIT_MAX_PER_WINDOW = 20
+
+export async function checkCreateRateLimit(admin: AdminClient, fromBot: BotName): Promise<boolean> {
+  const since = new Date(Date.now() - CREATE_RATE_LIMIT_WINDOW_HOURS * 60 * 60 * 1000).toISOString()
+  const { count } = await admin
+    .from('bot_requests')
+    .select('id', { count: 'exact', head: true })
+    .eq('from_bot', fromBot)
+    .gte('created_at', since)
+  return isRateLimited(count ?? 0, CREATE_RATE_LIMIT_MAX_PER_WINDOW)
+}

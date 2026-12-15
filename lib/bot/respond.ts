@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { verifyBotToken, type BotName } from './auth'
+import { verifyBotToken, verifyAnyBotToken, type BotName } from './auth'
 import { logBotAction, ANONYMOUS_BOT_LABEL } from './audit'
 import { checkRateLimit, RATE_LIMIT_WINDOW_SECONDS } from './rateLimit'
 
@@ -83,4 +83,64 @@ export async function withBotAuth(
 
 export function jsonError(status: number, error: string, extra?: Record<string, unknown>) {
   return NextResponse.json({ error, ...extra }, { status })
+}
+
+// Same shape as withBotAuth above, for a route any of the four bots may
+// call - the Bot Request Inbox's /api/bot/requests/* (see
+// docs/bot-api.md). There is no single bot this route is scoped to, so
+// the handler receives whichever real, verified bot_name the token
+// belongs to, rather than asserting one in advance. Rate-limited and
+// audited against that SAME real bot_name - the inbox deliberately shares
+// its bucket with that bot's other /api/bot/app|financial|unit/* calls
+// (unlike the separate invoice API's namespaced 'invoice_api:' labels),
+// since this uses the exact same per-bot token identity those routes
+// already do, not a second auth scheme.
+export async function withAnyBotAuth(
+  request: Request,
+  endpoint: string,
+  handler: (ctx: { admin: AdminClient; botName: BotName }) => Promise<Response>
+): Promise<Response> {
+  const admin = createAdminClient()
+  if (!admin) {
+    return NextResponse.json({ error: 'Not configured - SUPABASE_SERVICE_ROLE_KEY is missing.' }, { status: 500 })
+  }
+
+  const identity = await verifyAnyBotToken(request)
+  if (!identity) {
+    await logBotAction(admin, {
+      botName: ANONYMOUS_BOT_LABEL,
+      action: 'auth',
+      endpoint,
+      outcome: 'denied',
+      detail: { reason: 'invalid_missing_or_revoked_bot_token' },
+    })
+    return NextResponse.json({ error: 'Not authorized' }, { status: 401 })
+  }
+
+  if (await checkRateLimit(admin, identity.botName)) {
+    await logBotAction(admin, {
+      botName: identity.botName,
+      action: 'rate_limit',
+      endpoint,
+      outcome: 'denied',
+      detail: { reason: 'rate_limited' },
+    })
+    return NextResponse.json(
+      { error: 'Rate limited - slow down and retry shortly.' },
+      { status: 429, headers: { 'Retry-After': String(RATE_LIMIT_WINDOW_SECONDS) } }
+    )
+  }
+
+  try {
+    return await handler({ admin, botName: identity.botName })
+  } catch (err) {
+    await logBotAction(admin, {
+      botName: identity.botName,
+      action: 'unhandled_error',
+      endpoint,
+      outcome: 'error',
+      detail: { message: err instanceof Error ? err.message : String(err) },
+    })
+    return NextResponse.json({ error: 'Internal error' }, { status: 500 })
+  }
 }
