@@ -587,8 +587,10 @@ Given that, the actual mechanism:
 
 ## Backstop notifier
 
-A Vercel Cron (`vercel.json`, every 20 minutes - `*/20 * * * *`) that calls
-`GET /api/cron/bot-requests-backstop`. It is **notify-only** - it never
+A Vercel Cron (`vercel.json`, once daily - `0 12 * * *`, see "Vercel plan
+/ cron frequency" below for why it's daily rather than the originally
+requested 20 minutes) that calls `GET /api/cron/bot-requests-backstop`.
+It is **notify-only** - it never
 executes anything, never changes a `bot_requests` row, and never calls any
 of Claude's `claude_*` functions. Its entire job is to tell Jesse when the
 inbox has been waiting on someone - Claude's own self-scheduled check-ins
@@ -653,29 +655,36 @@ configurable for exactly that reason). Email can be turned off on its own
 (`bot_backstop_enabled`, default `true`) turns the entire feature off
 (including detection itself) with no deploy.
 
-**Vercel plan / cron frequency - not fully verified.** Vercel's Hobby plan
-has historically limited Cron Jobs to a maximum frequency of once per day;
-Pro/Enterprise allow arbitrary schedules. This session's tooling could not
-read this project's actual billing plan directly (the billing-charges API
-returned "costs not found" rather than a plan tier, which is consistent
-with - but doesn't prove - a Hobby plan). This PR ships the requested
-`*/20 * * * *` schedule as-is rather than silently downgrading to once a
-day: Vercel validates a cron's frequency against the plan **at deploy
-time** with an explicit error, so if the plan doesn't allow it, the
-deploy itself will fail loudly and safely (this PR is branch+PR only, so
-nothing reaches that deploy step without Jesse's own go-ahead anyway). If
-that happens, the fallback is a once-daily schedule instead (e.g.
-`0 13 * * *`, a mid-day check) - Jesse's call once he sees whether the
-20-minute schedule actually deploys.
+**Vercel plan / cron frequency - confirmed, not just suspected.** Vercel's
+Hobby plan limits Cron Jobs to once per day; the original `*/20 * * * *`
+schedule was shipped anyway on the theory that Vercel validates a cron's
+frequency against the plan at deploy time with a loud, safe failure rather
+than a silent downgrade - and that's exactly what happened: the preview
+deployment for this branch failed with `readyState: "ERROR"` and
+`errorMessage: "Hobby accounts are limited to daily cron jobs. This cron
+expression (*/20 * * * *) would run more than once per day. Upgrade to
+the Pro plan to unlock all Cron Jobs features on Vercel."` (confirmed live
+via the Vercel API against deployment `dpl_5gZsNtBinZCDGrPwjYPZbVLvhN4B`).
+Fixed by switching `vercel.json` to `0 12 * * *` (once daily, ~7-8am
+Eastern depending on DST) so the deployment actually succeeds - this is a
+real behavior change from the requested 20-minute cadence, not a cosmetic
+one, so it's flagged plainly rather than silently shipped: **the backstop
+now only checks once a day**, not every 20 minutes. If Jesse wants the
+original near-real-time cadence back, the only way to get it on this
+Vercel project is upgrading to the Pro plan - nothing about the code
+needs to change if he does; `0 12 * * *` can simply be edited back to
+`*/20 * * * *` at that point.
 
 **Report back, per the request's own ask:**
 1. PR URL/branch: see the PR this section's own CHANGELOG entry links to;
    branched off `main` (PR #137 had already merged by the time this was
    built, so no dependency on it).
-2. Route: `GET /api/cron/bot-requests-backstop`. Schedule: `*/20 * * * *`
-   in `vercel.json`. Jesse must add `CRON_SECRET` in Vercel (Production)
-   and confirm the plan allows a 20-minute schedule (see above) - neither
-   can be done from here.
+2. Route: `GET /api/cron/bot-requests-backstop`. Schedule: `0 12 * * *`
+   (once daily - see "Vercel plan / cron frequency" above; the originally
+   requested `*/20 * * * *` failed to deploy on this project's Hobby
+   plan). Jesse must add `CRON_SECRET` in Vercel (Production); decide
+   whether once-daily is acceptable or whether to upgrade to Pro for the
+   original 20-minute cadence.
 3. `shop_settings` keys/defaults: all listed above.
    `bot_request_notifications` (a real table) is the dedupe storage,
    chosen over a JSON blob in `shop_settings` so the atomic
