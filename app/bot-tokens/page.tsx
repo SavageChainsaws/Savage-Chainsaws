@@ -14,7 +14,8 @@ export default async function BotTokensPage() {
     .select('id, bot_name, label, created_at, revoked_at, last_used_at')
     .order('created_at', { ascending: false })
 
-  const botLabel = (botName: string) => (botName === 'app_bot' ? 'App Bot' : botName === 'financial_bot' ? 'Financial Bot' : 'Unit Bot')
+  const botLabel = (botName: string) =>
+    botName === 'app_bot' ? 'App Bot' : botName === 'financial_bot' ? 'Financial Bot' : botName === 'unit_bot' ? 'Unit Bot' : 'Stem'
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white p-4 sm:p-8 max-w-3xl mx-auto">

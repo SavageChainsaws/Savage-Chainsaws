@@ -157,6 +157,15 @@ export default async function Home({
   const openUnitId = params.open || null
 
   const { data: customers } = await supabase.from('customers').select('*').order('name')
+  // Badge count for the Bot Requests nav link - pending_approval plus a
+  // needs_info a bot has already answered back into pending_approval
+  // would just be pending_approval by then, so this is exactly "waiting
+  // on me" (needs_info itself is waiting on a BOT's answer, not Jesse's,
+  // so it's deliberately excluded here - see docs/bot-api.md).
+  const { count: botRequestBadgeCount } = await supabase
+    .from('bot_requests')
+    .select('id', { count: 'exact', head: true })
+    .eq('status', 'pending_approval')
   const defaultTaxRatePercent = await getDefaultTaxRatePercent(supabase)
   const ownerSignatureUrl = await getOwnerSignatureUrl(supabase)
   const { data: instantSignupSetting } = await supabase
@@ -589,6 +598,17 @@ export default async function Home({
               className="border border-zinc-600 hover:border-orange-500 text-xs px-3 py-1.5 rounded-lg"
             >
               Bot Tokens
+            </Link>
+            <Link
+              href="/bot-requests"
+              className="relative border border-zinc-600 hover:border-orange-500 text-xs px-3 py-1.5 rounded-lg"
+            >
+              Bot Requests
+              {!!botRequestBadgeCount && (
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[0.65rem] leading-none rounded-full min-w-[1.1rem] h-[1.1rem] flex items-center justify-center px-1">
+                  {botRequestBadgeCount}
+                </span>
+              )}
             </Link>
             <ContactLinksBar />
             <PushToggle label="Push" />

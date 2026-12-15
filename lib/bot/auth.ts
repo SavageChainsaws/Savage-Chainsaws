@@ -1,7 +1,12 @@
 import { createHash, randomBytes } from 'crypto'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-export type BotName = 'app_bot' | 'financial_bot' | 'unit_bot'
+// 'stem' added for the Bot Request Inbox (20261215000000_bot_request_inbox.sql)
+// - Stem gets its own individually-revocable token like the other three,
+// so a request in that inbox is attributed to a real, verified identity,
+// not a self-reported header (contrast lib/bot/sharedKeyAuth.ts's
+// X-Bot-Caller, which is explicitly NOT a security boundary).
+export type BotName = 'app_bot' | 'financial_bot' | 'unit_bot' | 'stem'
 
 export type BotIdentity = { botName: BotName; tokenId: string }
 
@@ -21,7 +26,8 @@ function hashToken(token: string): string {
 // a glance if it ever shows up somewhere it shouldn't (e.g. truncated in a
 // third-party tool's own logs) - the prefix carries no security weight.
 export function generateBotToken(botName: BotName): { token: string; tokenHash: string } {
-  const prefix = botName === 'app_bot' ? 'appbot' : botName === 'financial_bot' ? 'finbot' : 'unitbot'
+  const prefix =
+    botName === 'app_bot' ? 'appbot' : botName === 'financial_bot' ? 'finbot' : botName === 'unit_bot' ? 'unitbot' : 'stem'
   const secret = randomBytes(32).toString('base64url')
   const token = `${prefix}_${secret}`
   return { token, tokenHash: hashToken(token) }
@@ -55,6 +61,37 @@ export async function verifyBotToken(request: Request, requiredBot: BotName): Pr
 
   // Best-effort freshness marker for the admin token-management UI - never
   // blocks or slows the actual request if this update fails.
+  void admin.from('bot_tokens').update({ last_used_at: new Date().toISOString() }).eq('id', row.id)
+
+  return { botName: row.bot_name as BotName, tokenId: row.id as string }
+}
+
+// Same token lookup as verifyBotToken, but for routes any of the four
+// bots may call (the Bot Request Inbox's /api/bot/requests/* - see
+// lib/bot/respond.ts's withAnyBotAuth) - there is no single "required
+// bot" to check a token against here, so the verified token's own
+// bot_name IS the caller's identity, not something the route asserts in
+// advance. Still returns null on any failure (missing/unknown/revoked
+// token) - the caller must still return 401 itself.
+export async function verifyAnyBotToken(request: Request): Promise<BotIdentity | null> {
+  const auth = request.headers.get('authorization') || ''
+  const match = auth.match(/^Bearer\s+(.+)$/i)
+  if (!match) return null
+  const token = match[1].trim()
+  if (!token) return null
+
+  const admin = createAdminClient()
+  if (!admin) return null
+
+  const tokenHash = hashToken(token)
+  const { data: row } = await admin
+    .from('bot_tokens')
+    .select('id, bot_name, revoked_at')
+    .eq('token_hash', tokenHash)
+    .is('revoked_at', null)
+    .maybeSingle()
+  if (!row) return null
+
   void admin.from('bot_tokens').update({ last_used_at: new Date().toISOString() }).eq('id', row.id)
 
   return { botName: row.bot_name as BotName, tokenId: row.id as string }

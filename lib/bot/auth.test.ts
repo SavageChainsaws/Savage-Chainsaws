@@ -6,6 +6,7 @@ describe('generateBotToken', () => {
     expect(generateBotToken('app_bot').token.startsWith('appbot_')).toBe(true)
     expect(generateBotToken('financial_bot').token.startsWith('finbot_')).toBe(true)
     expect(generateBotToken('unit_bot').token.startsWith('unitbot_')).toBe(true)
+    expect(generateBotToken('stem').token.startsWith('stem_')).toBe(true)
   })
 
   it('never returns the hash as the token or vice versa', () => {
@@ -111,5 +112,57 @@ describe('verifyBotToken', () => {
     const verifyBotToken = await setup({ bot_name: 'unit_bot', revoked_at: null })
     const result = await verifyBotToken(new Request('http://x', { headers: { authorization: 'Bearer unitbot_x' } }), 'unit_bot')
     expect(result?.botName).toBe('unit_bot')
+  })
+
+  it('accepts a valid Stem token for a Stem route', async () => {
+    const verifyBotToken = await setup({ bot_name: 'stem', revoked_at: null })
+    const result = await verifyBotToken(new Request('http://x', { headers: { authorization: 'Bearer stem_x' } }), 'stem')
+    expect(result?.botName).toBe('stem')
+  })
+})
+
+// verifyAnyBotToken (the Bot Request Inbox's auth - see lib/bot/respond.ts's
+// withAnyBotAuth) deliberately has no "required bot" to check against -
+// any of the four bots' own valid, unrevoked tokens should authenticate,
+// each as its own real identity.
+describe('verifyAnyBotToken', () => {
+  beforeEach(() => {
+    vi.resetModules()
+  })
+
+  async function setup(row: { bot_name: string; revoked_at: string | null } | null) {
+    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const maybeSingle = vi.fn().mockResolvedValue({ data: row && row.revoked_at === null ? row : null })
+    const is = vi.fn().mockReturnValue({ maybeSingle })
+    const eq = vi.fn().mockReturnValue({ is })
+    const select = vi.fn().mockReturnValue({ eq })
+    const from = vi.fn().mockReturnValue({ select, update: vi.fn().mockReturnValue({ eq: vi.fn().mockResolvedValue({}) }) })
+    ;(createAdminClient as ReturnType<typeof vi.fn>).mockReturnValue({ from })
+    const { verifyAnyBotToken } = await import('./auth')
+    return verifyAnyBotToken
+  }
+
+  it('rejects a request with no Authorization header', async () => {
+    const verifyAnyBotToken = await setup(null)
+    const result = await verifyAnyBotToken(new Request('http://x'))
+    expect(result).toBeNull()
+  })
+
+  it('rejects an unknown token', async () => {
+    const verifyAnyBotToken = await setup(null)
+    const result = await verifyAnyBotToken(new Request('http://x', { headers: { authorization: 'Bearer bogus' } }))
+    expect(result).toBeNull()
+  })
+
+  it('rejects a revoked token', async () => {
+    const verifyAnyBotToken = await setup({ bot_name: 'stem', revoked_at: '2026-01-01T00:00:00Z' })
+    const result = await verifyAnyBotToken(new Request('http://x', { headers: { authorization: 'Bearer stem_x' } }))
+    expect(result).toBeNull()
+  })
+
+  it.each(['app_bot', 'financial_bot', 'unit_bot', 'stem'] as const)('accepts a valid %s token, identified as itself', async botName => {
+    const verifyAnyBotToken = await setup({ bot_name: botName, revoked_at: null })
+    const result = await verifyAnyBotToken(new Request('http://x', { headers: { authorization: 'Bearer some-token' } }))
+    expect(result?.botName).toBe(botName)
   })
 })
