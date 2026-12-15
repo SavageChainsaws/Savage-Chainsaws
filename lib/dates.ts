@@ -16,6 +16,20 @@ export function formatShortDate(dateString: string | null) {
   })
 }
 
+// Explicit America/New_York formatting for the order-requests inbox (spec
+// 7: "submitted time (America/New_York)") - unlike formatDate above,
+// which renders in whatever timezone the runtime defaults to (fine for
+// client-rendered admin pages, but this app's server components render
+// on Vercel's own UTC runtime, so an explicit timeZone is needed here to
+// actually show America/New_York rather than UTC).
+export function formatEasternTime(dateString: string | null): string {
+  if (!dateString) return '-'
+  return new Date(dateString).toLocaleString('en-US', {
+    timeZone: 'America/New_York',
+    month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit',
+  })
+}
+
 // Short relative age ("3m ago", "5h ago", "2d ago") - the Bot Request
 // Inbox's card list sorts urgent/high work to the top, so age (how long
 // something's been sitting) matters more there than an exact timestamp.

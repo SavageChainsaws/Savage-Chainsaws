@@ -55,6 +55,16 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next({ request })
   }
 
+  // The order page and everything under it is meant to be reached only
+  // via a link or a sign-in, never crawled, indexed, or leaked through a
+  // Referer header to some third-party resource a customer's browser also
+  // loads (spec 3.1) - set on every /order* response, success or the
+  // generic failure page alike, not just the happy path.
+  if (request.nextUrl.pathname.startsWith('/order')) {
+    response.headers.set('Referrer-Policy', 'no-referrer')
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  }
+
   return response
 }
 
