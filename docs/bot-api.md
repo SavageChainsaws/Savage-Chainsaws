@@ -797,3 +797,219 @@ set request.jwt.claims = '{"sub":"00000000-0000-0000-0000-000000000000","role":"
 select count(*) from bot_requests;
 reset role;
 ```
+
+## Customer order page: catalog bot API (Stem loads items)
+
+> **Deployment note**: these endpoints need the tables created by
+> `supabase/migrations/20261216001018_customer_order_page.sql` (renamed
+> from `20261215210000_...` to match the version Supabase actually
+> recorded, same reconciliation every migration in this app needs) -
+> **applied to production 2026-12-16**, with Jesse's go-ahead. One real
+> bug was caught at apply time and fixed before it landed:
+> `customer_order_users`'s case-insensitive per-customer email uniqueness
+> was originally written as a table-level `unique (customer_id,
+> lower(email))` constraint, which Postgres rejects outright (a plain
+> `UNIQUE` constraint can't take an expression) - fixed to a
+> `create unique index ... (customer_id, lower(email))` instead, which is
+> what actually enforces it.
+
+For the Customer Order Page feature (separate from the Bot Request Inbox
+above - see `docs/HANDOFF.md`), Stem loads the per-customer catalog -
+roughly 443 climbing/arborist items for D'Angelo's first, then other
+customers - through these endpoints rather than a seed migration, since
+there's no seed CSV for this data.
+
+**Auth - deliberately narrower than the inbox above:** all five endpoints
+use `withBotAuth(request, 'stem', ...)`, not `withAnyBotAuth`. Only Stem
+has any reason to load or reprice catalog data; App Bot, Financial Bot and
+Unit Bot have no business here, and the inbox's own hard safety rule #6
+("never escalate a bot's permissions beyond what its job needs") argues
+for the narrowest grant, not the broadest one these routes could have
+used. This is a deliberate choice, flagged here because the spec itself
+left it open ("use `withBotAuth` (or `withAnyBotAuth`)") - if another bot
+ever needs catalog write access, that's a new decision for Jesse to make
+explicitly, not something to default into.
+
+Every `POST` requires `Idempotency-Key`, same as every other mutating bot
+route. Credential: Stem's own token from `/bot-tokens` (bot name `stem`).
+
+**No endpoint here ever deletes a row.** Removing an item for every
+customer is `active: false` on the master item; removing it for one
+customer is `active: false` on that customer's own row. There is no
+`DELETE` route on any of these five endpoints.
+
+**No cost, dealer, margin or supplier field can ever be stored.** Every
+request body is checked field-by-field against a pattern matching
+`cost`/`dealer`/`margin`/`supplier` (case-insensitive, substring match, so
+`dealerCost`, `supplier_sku`, `COST_PRICE` are all caught); any match is a
+`400`-level per-item error, never silently dropped or stored. See
+`lib/orderPage/catalogValidation.ts`.
+
+### `POST /api/bot/app/catalog-items`
+
+Bulk upsert of **master** items, keyed on `sku`. Max **200 items** per
+request.
+
+```bash
+curl -X POST https://app.savagechainsaws.com/api/bot/app/catalog-items \
+  -H "Authorization: Bearer $STEM_TOKEN" \
+  -H "Idempotency-Key: a-key-you-generate-per-attempt" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "items": [
+      {
+        "sku": "CR-001",
+        "name": "1/2in 12-strand climbing rope, 150ft",
+        "category": "rope-climbing",
+        "subcategory": "Climbing rope",
+        "specs": "Strength: not published, verify before use",
+        "notes": null,
+        "active": true,
+        "assign": [
+          { "customer_id": "5999b799-ddca-450c-9d2e-97ce31285bbd", "price": 189.99, "active": true }
+        ]
+      }
+    ]
+  }'
+```
+
+- `sku` - required, letters/digits/dashes only, 1-40 characters. Savage's
+  own internal item code, never a supplier part number.
+- `name` - required, 1-200 characters.
+- `category` - required, must be an existing `catalog_categories.slug`
+  (see the categories endpoint below) - an unknown slug is a **per-item**
+  error, never a new category created on the fly.
+- `subcategory`, `specs` (<= 300 chars), `notes` - optional strings.
+- `active` - optional, default `true`. `false` hides the item for **every**
+  customer (use this for the ~14 discontinued items in the first load).
+- `image_url` - optional string (see the image-hosting note in
+  `docs/HANDOFF.md` - supplier/foreign URLs are never exposed to a
+  customer; re-hosting happens separately).
+- `sort_order` - optional integer.
+- `assign` - optional array, each entry `{ customer_id, price, active? }`.
+  Upserts that item's `customer_catalog_items` row for that customer in
+  the *same* call - the usual path when loading a brand-new item. An
+  unknown `customer_id` here is also a per-item error (the whole item is
+  rejected, not partially applied).
+
+Response (`200` - always, even with some per-item errors):
+
+```json
+{
+  "results": [
+    { "sku": "CR-001", "outcome": "created", "assigned": [{ "customer_id": "...", "outcome": "created" }] },
+    { "sku": "CR-002", "outcome": "error", "error": "unknown category \"ropeclimbing\"" }
+  ],
+  "totals": { "created": 1, "updated": 0, "unchanged": 0, "errors": 1 }
+}
+```
+
+One bad item never fails the whole batch. `outcome` per item/assignment is
+`created`, `updated`, `unchanged`, or `error`. Replays (same
+`Idempotency-Key`) return the exact original result without re-running any
+upsert.
+
+### `GET /api/bot/app/catalog-items?category=&active=&search=`
+
+Read-only master list, so Stem can verify what's loaded. `category`
+filters by slug, `active` is `true`/`false`, `search` is a case-insensitive
+substring match on `name`. Response: `{ "items": [{ "sku", "name",
+"category", "subcategory", "specs", "notes", "active", "image_url",
+"sort_order", "created_at", "updated_at" }] }`.
+
+### `POST /api/bot/app/customer-catalog-items`
+
+Bulk assign or reprice items for **one** customer - how Stem gives a new
+customer (e.g. Reliable Lawn Services) its own item list and prices
+without touching anyone else's. Max **500 items** per request. Items are
+referenced by `sku` and must already exist in `catalog_items` - an unknown
+`sku` is a per-item error.
+
+```bash
+curl -X POST https://app.savagechainsaws.com/api/bot/app/customer-catalog-items \
+  -H "Authorization: Bearer $STEM_TOKEN" \
+  -H "Idempotency-Key: a-key-you-generate-per-attempt" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "customer_id": "fe42b438-a45c-4a6f-8119-01ca744f406e",
+    "items": [
+      { "sku": "CR-001", "price": 199.99, "active": true },
+      { "sku": "CH-014", "price": 24.99, "active": false }
+    ]
+  }'
+```
+
+- `customer_id` - required, must be an existing customer - `404` (whole
+  request, not per-item, since every item in the batch is for this one
+  customer) if not.
+- `price` - required, non-negative number, **at most 2 decimal places**
+  (rejected, never rounded - `10.999` is a `400`-level per-item error, the
+  same rule as the invoice API's `unit_price`).
+- `active` - optional, default `true`. `false` removes the item from
+  *this* customer's catalog only, without touching the master item or any
+  other customer's row.
+
+Response shape and replay behavior are the same as `catalog-items` above.
+`{ "results": [{ "sku", "outcome", "error"? }], "totals": {...} }`.
+
+### `GET /api/bot/app/customer-catalog-items?customer_id=<uuid>&category=&active=&search=`
+
+Read-only: what that one customer currently sees and pays, so Stem can
+verify a load. `customer_id` is required. Response: `{ "items": [{ "sku",
+"name", "category", "subcategory", "specs", "notes", "price", "active",
+"image_url", "updated_at" }] }` - note there is no cost/dealer/margin/
+supplier key anywhere in this response; those fields do not exist in any
+table this route reads.
+
+### `GET /api/bot/app/catalog-categories`
+
+Read-only list of the 8 seeded categories (and any an admin has since
+added), with item counts, so Stem can pick a valid slug before loading
+items. Response: `{ "categories": [{ "slug", "name", "active",
+"sort_order", "item_count" }] }`.
+
+### `POST /api/bot/app/catalog-image`
+
+Re-hosts a supplier/external image into the `catalog-images` Storage
+bucket under a random UUID filename, so a customer's browser never loads
+(or can discover, via a hotlinked `src`) a supplier's own domain. This is
+the **only** place in this app that ever fetches a URL Stem supplies, and
+it is SSRF-guarded at every step (see `lib/orderPage/ssrfGuard.ts`): https
+only, no `localhost`/literal private IP as the host, the hostname's DNS
+resolution is re-checked against the same private/reserved ranges before
+fetching, redirects are followed manually (never blindly) with each hop
+re-validated the same way (max 2 hops), the response's `Content-Type` must
+be `image/jpeg`, `image/png` or `image/webp`, and the body is
+streamed with a hard 5MB cap enforced byte-by-byte (a lying or missing
+`Content-Length` header is never trusted alone).
+
+```bash
+curl -X POST https://app.savagechainsaws.com/api/bot/app/catalog-image \
+  -H "Authorization: Bearer $STEM_TOKEN" \
+  -H "Idempotency-Key: a-key-you-generate-per-attempt" \
+  -H "Content-Type: application/json" \
+  -d '{ "sku": "CR-001", "image_url": "https://supplier-cdn.example.com/photos/rope-150ft.jpg" }'
+```
+
+- `sku` - required, must already exist in `catalog_items`.
+- `image_url` - required, the external image to fetch and re-host.
+
+Response (`200`): `{ "sku": "CR-001", "image_url": "https://.../catalog-images/<uuid>.jpg" }` -
+also updates that item's `catalog_items.image_url` to the new, internal
+URL. A `422` means the SSRF guard or a content check rejected the URL
+(reason in `error`, never the fetched bytes or any internal detail).
+
+**Known limitation, disclosed rather than hidden:** the DNS check happens
+once, before the fetch - a hostname whose DNS record changes between that
+check and the actual connection (DNS rebinding) is not re-verified at the
+TCP level, since Node's `fetch` doesn't expose a way to pin the
+already-resolved address for the request that follows. Acceptable for
+this app's actual threat model (an admin-controlled bot typing a supplier
+URL it already trusts, not a public attack surface), but worth
+revisiting if this endpoint's trust boundary ever widens.
+
+There is deliberately **no bot-writable categories endpoint** in this PR.
+The spec allows one "if you judge that safe," but with the 8-category
+template already seeded and no concrete need yet, there's nothing to build
+until a real request for it shows up - categories stay admin-editable in
+the app in the meantime (no deploy needed to add one there either).

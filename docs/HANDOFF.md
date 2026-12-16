@@ -229,6 +229,43 @@ to production 2026-12-15 - the whole lifecycle was live-tested via SQL
 done, comment-refused-once-closed) before PR #137 merged.** Stem's token
 generated at `/bot-tokens` the same day.
 
+## Customer order page (added 2026-12-15, migration applied 2026-12-16)
+
+A per-customer catalog a customer (or Jesse, on their behalf) can order
+from without a phone call: a shareable link (`/order/<slug>-<code>`, the
+code is what grants access, not the slug), order-only logins for
+customers with no other app access, and the existing full-customer
+portal gets an "Order parts" button too. Stem loads every catalog item
+through a new bot API (`docs/bot-api.md`'s "Customer order page: catalog
+bot API" section) - there is no seed data, no supplier/cost column
+anywhere, and the customer-facing path can never show cost, dealer price,
+margin, or a supplier's name. Submitted orders land in Jesse's existing
+`/bot-requests` page as a new "Orders" tab (one combined badge count,
+`/order-requests/<id>` for the full detail + status controls + "Convert
+to draft invoice") - **hard-separated** from the Bot Request Inbox
+tables: no FK/trigger/view/union between `order_requests` and
+`bot_requests`, and none of the four `claude_*` functions or any bot API
+route can ever read an order (regression-tested,
+`lib/orderPage/hardSeparation.test.ts`). A pure, explainable anomaly
+checker (no ML) flags an unusually large order for Jesse to double-check
+before it ships - it never blocks anything.
+
+**Migration (`supabase/migrations/20261216001018_customer_order_page.sql`,
+renamed from `20261215210000_...` to match the version Supabase actually
+recorded) applied to production 2026-12-16**, with Jesse's go-ahead - the
+8-category template seed was verified live immediately after. One real
+bug was caught and fixed before it landed: `customer_order_users`'s
+case-insensitive per-customer email uniqueness was written as an invalid
+table-level `unique (customer_id, lower(email))` constraint (Postgres
+rejects an expression in a plain `UNIQUE` constraint); fixed to a
+`create unique index` instead, which is what actually enforces it. Before
+this migration applied, every new page/route built for this feature
+failed gracefully (a missing-table error, not a crash) rather than
+breaking anything that already worked - `getSessionInfo()`'s new
+`orderUser` lookup and `app/page.tsx`'s new combined badge count both
+degraded to their old behavior until the table existed; that safety net
+is no longer the active path now that it's live.
+
 ## 7. Work rules so we don't clash
 
 - **Schema changes always through migrations, applied properly, never ad hoc in the Supabase dashboard.**
@@ -253,6 +290,8 @@ generated at `/bot-tokens` the same day.
 **Finished**: unit repair tracking, invoicing (Stripe-primary/Square-legacy), rentals (per-unit flow), customer/referrer portals, push notifications, the Specs & Guides reference tab (12 reference documents, admin-only), **App Bot and Financial Bot access** (merged + migration applied + deployed 2026-11-09, including the `service_role` grant hotfix - see §2 - tokens generated and delivered), **the bot invoice-management API** (`/api/bot/customers`, `/api/bot/invoices/*` - migration applied, `BOT_API_KEY` set in Vercel, deployed 2026-12-09 - see §2/§5/§6, `docs/bot-api.md`), **the Bot Request Inbox** (`/api/bot/requests/*`, admin `/bot-requests` - migration applied, PR #137 merged, Stem's token generated, 2026-12-15 - see "How bots and Claude communicate now" above, `docs/bot-api.md`).
 
 **Built, pending Stem's review (2026-11-09) - not yet applied/deployed**: Unit Bot access — see §2, §6, §7. The migration (`supabase/migrations/20261109070000_unit_bot_access.sql`) has **not** been applied to the live database and the routes have **not** been deployed; needs Stem's review, then Jesse's explicit go-ahead, same rollout discipline as the first round. Unlike that first round, this migration needs **no new `service_role` GRANTs** - the 2026-11-09 hotfix already covers every table it touches.
+
+**Migration applied, PR not yet merged (2026-12-16)**: the customer order page — see "Customer order page" above, `docs/bot-api.md`. Migration `20261216001018_customer_order_page.sql` is **applied to production**; PR #139 is still open awaiting merge.
 
 **Rollout order for Unit Bot**: (1) Stem's review, land any resulting fixes, (2) re-run a live-data duplicate check for anything the migration's constraints could collide with, (3) apply the migration in one transaction, (4) confirm `/` (units) and the admin dashboard still load against the now-migrated schema, (5) merge the PR, (6) generate and deliver the Unit Bot token at `/bot-tokens` privately (never in chat, never committed) only after that deploy is live.
 

@@ -3,8 +3,9 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import BotRequestCard, { type BotRequestRow } from '../components/BotRequestCard'
 import { CATEGORY_VALUES, PRIORITY_VALUES, STATUS_VALUES, FROM_BOT_VALUES, botRequestFromBotLabel } from '@/lib/bot/requestRules'
+import { formatEasternTime } from '@/lib/dates'
 
-type SearchParams = { status?: string; bot?: string; category?: string; priority?: string; open?: string }
+type SearchParams = { status?: string; bot?: string; category?: string; priority?: string; open?: string; tab?: string }
 
 const REQUEST_COLUMNS =
   'id, created_at, updated_at, from_bot, title, body, category, priority, touches, status, claude_response, pr_url, commit_sha, links'
@@ -20,6 +21,31 @@ export default async function BotRequestsPage({ searchParams }: { searchParams: 
   if (!user || !isAdmin) redirect('/login')
 
   const params = await searchParams
+  const activeTab = params.tab === 'orders' ? 'orders' : 'requests'
+
+  // UI-level merge only (spec 7.1) - a second, completely separate query
+  // against order_requests, never a join/view/union with bot_requests.
+  // Nothing here ever reads bot_requests from an order, or vice versa.
+  let orderRows: {
+    id: string
+    request_number: string
+    submitted_at: string
+    status: string
+    flagged: boolean
+    est_total: number
+    link_label: string | null
+    submitter_name: string | null
+    customers: { name: string } | { name: string }[] | null
+  }[] = []
+  if (activeTab === 'orders') {
+    const { data } = await supabase
+      .from('order_requests')
+      .select('id, request_number, submitted_at, status, flagged, est_total, link_label, submitter_name, customers(name)')
+      .order('flagged', { ascending: false })
+      .order('submitted_at', { ascending: false })
+      .limit(200)
+    orderRows = data || []
+  }
 
   let query = supabase.from('bot_requests').select(REQUEST_COLUMNS).order('created_at', { ascending: false }).limit(200)
   if (params.status) query = query.eq('status', params.status)
@@ -64,7 +90,50 @@ export default async function BotRequestsPage({ searchParams }: { searchParams: 
         chips on each card are exactly what that approval covers.
       </p>
 
-      <form method="get" className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
+      <div className="flex gap-2 mb-5">
+        <Link
+          href="/bot-requests"
+          className={`text-sm px-3 py-1.5 rounded-lg border ${activeTab === 'requests' ? 'bg-orange-600 border-orange-600 text-white' : 'border-zinc-700 text-gray-300'}`}
+        >
+          Bot Requests
+        </Link>
+        <Link
+          href="/bot-requests?tab=orders"
+          className={`text-sm px-3 py-1.5 rounded-lg border ${activeTab === 'orders' ? 'bg-orange-600 border-orange-600 text-white' : 'border-zinc-700 text-gray-300'}`}
+        >
+          Orders
+        </Link>
+      </div>
+
+      {activeTab === 'orders' ? (
+        <div className="space-y-2">
+          {orderRows.length === 0 && <p className="text-sm text-gray-500">No order requests yet.</p>}
+          {orderRows.map((o) => {
+            const customer = Array.isArray(o.customers) ? o.customers[0] : o.customers
+            const submittedBy = o.link_label || o.submitter_name || 'Customer'
+            return (
+              <Link
+                key={o.id}
+                href={`/order-requests/${o.id}`}
+                className={`block border rounded-lg p-3 hover:border-orange-500/60 transition ${o.flagged ? 'border-amber-500/50 bg-amber-500/5' : 'border-zinc-800 bg-zinc-900'}`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-sm font-medium">
+                    {o.request_number} - {customer?.name || 'Unknown customer'}
+                    {o.flagged && <span className="ml-2 text-xs text-amber-400">Double-check</span>}
+                  </p>
+                  <span className="text-xs text-gray-500 shrink-0">{o.status}</span>
+                </div>
+                <p className="text-xs text-gray-500 mt-0.5">
+                  {submittedBy} &middot; {formatEasternTime(o.submitted_at)} &middot; ${Number(o.est_total).toFixed(2)}
+                </p>
+              </Link>
+            )
+          })}
+        </div>
+      ) : (
+        <>
+          <form method="get" className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
         <select name="status" defaultValue={params.status || ''} className="bg-zinc-800 border border-zinc-700 rounded-lg px-2 py-1.5 text-xs">
           <option value="">All statuses</option>
           {STATUS_VALUES.map(s => (
@@ -102,12 +171,14 @@ export default async function BotRequestsPage({ searchParams }: { searchParams: 
         </button>
       </form>
 
-      <div className="space-y-3">
-        {rows.length === 0 && <p className="text-sm text-gray-500">No requests match these filters.</p>}
-        {rows.map(r => (
-          <BotRequestCard key={r.id} request={r} expanded={params.open === r.id} comments={params.open === r.id ? openComments : undefined} />
-        ))}
-      </div>
+          <div className="space-y-3">
+            {rows.length === 0 && <p className="text-sm text-gray-500">No requests match these filters.</p>}
+            {rows.map(r => (
+              <BotRequestCard key={r.id} request={r} expanded={params.open === r.id} comments={params.open === r.id ? openComments : undefined} />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   )
 }
