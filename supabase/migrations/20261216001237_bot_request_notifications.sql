@@ -1,6 +1,5 @@
 -- Backstop notifier for the Bot Request Inbox (follow-up to PR #137).
--- NOT YET APPLIED TO PRODUCTION - needs Jesse's go-ahead first, same
--- discipline as every other schema change in this app. See the
+-- Applied to production 2026-12-16, with Jesse's go-ahead. See the
 -- "Backstop notifier" section of docs/bot-api.md for the full spec.
 --
 -- This table is the ONLY thing the backstop cron is ever allowed to

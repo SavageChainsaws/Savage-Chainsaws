@@ -690,8 +690,12 @@ needs to change if he does; `0 12 * * *` can simply be edited back to
    chosen over a JSON blob in `shop_settings` so the atomic
    claim-with-a-WHERE-clause above has something to key a unique
    constraint off.
-4. Migration: `supabase/migrations/20261215190000_bot_request_notifications.sql`
-   - **NOT applied to production, awaiting Jesse's go-ahead.**
+4. Migration: `supabase/migrations/20261216001237_bot_request_notifications.sql`
+   - **applied to production 2026-12-16** (renamed from
+   `20261215190000_...` to match the version Supabase actually recorded).
+   `CRON_SECRET` still needs to be set in Vercel (Production) before the
+   cron route will authenticate - that's Jesse's own step, nothing here
+   can do it for him.
 5. Safety tests: see `app/api/cron/bot-requests-backstop/route.test.ts` -
    auth (missing/wrong/unset-secret), detection thresholds, the kill
    switch, dedupe behavior, and a direct assertion that no write ever
