@@ -229,7 +229,7 @@ to production 2026-12-15 - the whole lifecycle was live-tested via SQL
 done, comment-refused-once-closed) before PR #137 merged.** Stem's token
 generated at `/bot-tokens` the same day.
 
-## Customer order page (added 2026-12-15, NOT yet applied to production)
+## Customer order page (added 2026-12-15, migration applied 2026-12-16)
 
 A per-customer catalog a customer (or Jesse, on their behalf) can order
 from without a phone call: a shareable link (`/order/<slug>-<code>`, the
@@ -250,14 +250,21 @@ route can ever read an order (regression-tested,
 checker (no ML) flags an unusually large order for Jesse to double-check
 before it ships - it never blocks anything.
 
-**Migration (`supabase/migrations/20261215210000_customer_order_page.sql`)
-has NOT been applied to production** - needs Jesse's explicit go-ahead,
-same discipline as every other schema change in this app. Until it is,
-every new page/route built for this feature fails gracefully (a missing-
-table error, not a crash) rather than breaking anything that already
-works - `getSessionInfo()`'s new `orderUser` lookup and `app/page.tsx`'s
-new combined badge count both degrade to their old behavior if the table
-doesn't exist yet.
+**Migration (`supabase/migrations/20261216001018_customer_order_page.sql`,
+renamed from `20261215210000_...` to match the version Supabase actually
+recorded) applied to production 2026-12-16**, with Jesse's go-ahead - the
+8-category template seed was verified live immediately after. One real
+bug was caught and fixed before it landed: `customer_order_users`'s
+case-insensitive per-customer email uniqueness was written as an invalid
+table-level `unique (customer_id, lower(email))` constraint (Postgres
+rejects an expression in a plain `UNIQUE` constraint); fixed to a
+`create unique index` instead, which is what actually enforces it. Before
+this migration applied, every new page/route built for this feature
+failed gracefully (a missing-table error, not a crash) rather than
+breaking anything that already worked - `getSessionInfo()`'s new
+`orderUser` lookup and `app/page.tsx`'s new combined badge count both
+degraded to their old behavior until the table existed; that safety net
+is no longer the active path now that it's live.
 
 ## 7. Work rules so we don't clash
 
@@ -284,7 +291,7 @@ doesn't exist yet.
 
 **Built, pending Stem's review (2026-11-09) - not yet applied/deployed**: Unit Bot access — see §2, §6, §7. The migration (`supabase/migrations/20261109070000_unit_bot_access.sql`) has **not** been applied to the live database and the routes have **not** been deployed; needs Stem's review, then Jesse's explicit go-ahead, same rollout discipline as the first round. Unlike that first round, this migration needs **no new `service_role` GRANTs** - the 2026-11-09 hotfix already covers every table it touches.
 
-**Built, awaiting Jesse's go-ahead (2026-12-15) - not yet applied/deployed**: the customer order page — see "Customer order page" above, `docs/bot-api.md`. Migration `20261215210000_customer_order_page.sql` has **not** been applied to production.
+**Migration applied, PR not yet merged (2026-12-16)**: the customer order page — see "Customer order page" above, `docs/bot-api.md`. Migration `20261216001018_customer_order_page.sql` is **applied to production**; PR #139 is still open awaiting merge.
 
 **Rollout order for Unit Bot**: (1) Stem's review, land any resulting fixes, (2) re-run a live-data duplicate check for anything the migration's constraints could collide with, (3) apply the migration in one transaction, (4) confirm `/` (units) and the admin dashboard still load against the now-migrated schema, (5) merge the PR, (6) generate and deliver the Unit Bot token at `/bot-tokens` privately (never in chat, never committed) only after that deploy is live.
 

@@ -684,11 +684,17 @@ reset role;
 ## Customer order page: catalog bot API (Stem loads items)
 
 > **Deployment note**: these endpoints need the tables created by
-> `supabase/migrations/20261215210000_customer_order_page.sql`, which has
-> **not been applied to production** as of this PR - that needs Jesse's
-> go-ahead first, same discipline as every other schema change here. Until
-> it's applied, every endpoint below fails outright (the tables don't
-> exist).
+> `supabase/migrations/20261216001018_customer_order_page.sql` (renamed
+> from `20261215210000_...` to match the version Supabase actually
+> recorded, same reconciliation every migration in this app needs) -
+> **applied to production 2026-12-16**, with Jesse's go-ahead. One real
+> bug was caught at apply time and fixed before it landed:
+> `customer_order_users`'s case-insensitive per-customer email uniqueness
+> was originally written as a table-level `unique (customer_id,
+> lower(email))` constraint, which Postgres rejects outright (a plain
+> `UNIQUE` constraint can't take an expression) - fixed to a
+> `create unique index ... (customer_id, lower(email))` instead, which is
+> what actually enforces it.
 
 For the Customer Order Page feature (separate from the Bot Request Inbox
 above - see `docs/HANDOFF.md`), Stem loads the per-customer catalog -

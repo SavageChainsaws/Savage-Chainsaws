@@ -12,7 +12,7 @@ const REPO_ROOT = join(__dirname, '..', '..')
 // can never be mistaken for the other.
 describe('hard separation between bot_requests and order_requests', () => {
   const orderPageMigration = readFileSync(
-    join(REPO_ROOT, 'supabase/migrations/20261215210000_customer_order_page.sql'),
+    join(REPO_ROOT, 'supabase/migrations/20261216001018_customer_order_page.sql'),
     'utf8'
   )
   const botInboxMigration = readFileSync(

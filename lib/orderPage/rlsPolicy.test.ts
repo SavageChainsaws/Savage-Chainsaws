@@ -3,7 +3,7 @@ import { readFileSync } from 'fs'
 import { join } from 'path'
 
 const REPO_ROOT = join(__dirname, '..', '..')
-const migration = readFileSync(join(REPO_ROOT, 'supabase/migrations/20261215210000_customer_order_page.sql'), 'utf8')
+const migration = readFileSync(join(REPO_ROOT, 'supabase/migrations/20261216001018_customer_order_page.sql'), 'utf8')
 
 // Static verification of the order page migration's own RLS - the real
 // anon/customer/order-user "zero rows" proof has to be run live against

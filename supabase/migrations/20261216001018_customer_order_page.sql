@@ -156,9 +156,14 @@ create table public.customer_order_users (
   active boolean not null default true,
   created_by uuid references auth.users(id),
   created_at timestamptz not null default now(),
-  last_login_at timestamptz,
-  unique (customer_id, lower(email))
+  last_login_at timestamptz
 );
+
+-- A plain table-level `unique (...)` constraint can't take an expression
+-- like lower(email) - only a unique INDEX can. This is what actually
+-- enforces "unique per customer, case-insensitive" (3.5 of the spec).
+create unique index customer_order_users_customer_id_lower_email_key
+  on public.customer_order_users (customer_id, lower(email));
 
 alter table public.customer_order_users enable row level security;
 create policy "admins full access to customer_order_users" on public.customer_order_users for all using (is_admin());
