@@ -1,0 +1,64 @@
+import { notFound } from 'next/navigation'
+import { headers } from 'next/headers'
+import { createAdminClient } from '@/lib/supabase/admin'
+import { parseOrderPagePath } from '@/lib/orderPage/linkCode'
+import { resolveLinkAccess } from '@/lib/orderPage/orderAccess'
+import { loadCustomerCatalog } from '@/lib/orderPage/catalogForCustomer'
+import {
+  isPublicRateLimited,
+  recordPublicRateLimitHit,
+  FAILED_CODE_LOOKUP_BUCKET,
+  FAILED_CODE_LOOKUP_LIMIT,
+  FAILED_CODE_LOOKUP_WINDOW_MINUTES,
+} from '@/lib/orderPage/publicRateLimit'
+import OrderPageClient, { type OrderPageCategory } from '@/app/components/OrderPageClient'
+
+export const metadata = {
+  title: 'Order - Savage Chainsaws',
+  robots: { index: false, follow: false },
+}
+
+// Public, unauthenticated - spec 3.1. The slug half of the segment is
+// read ONLY for display/redirect purposes elsewhere; it is never consulted
+// here for access at all - only parseOrderPagePath's extracted `code` is
+// ever looked up, so a stale or guessed slug with a still-valid code
+// behaves identically to the canonical slug.
+export default async function OrderLinkPage({ params }: { params: Promise<{ segment: string }> }) {
+  const { segment } = await params
+  const admin = createAdminClient()
+  if (!admin) notFound()
+
+  const headersList = await headers()
+  const ip = (headersList.get('x-forwarded-for') || 'unknown').split(',')[0]!.trim()
+
+  const parsed = parseOrderPagePath(segment)
+  const access = parsed ? await resolveLinkAccess(admin, parsed.code) : null
+  if (!access) {
+    // Rate-limits only FAILED lookups (3.1) - a bookmarked, still-valid
+    // link is never slowed down by this. The response is identical either
+    // way; a limiter that's already tripped just adds a delay before the
+    // same generic page renders, to blunt a code-guessing script without
+    // ever revealing that the limit exists.
+    const limited = await isPublicRateLimited(admin, FAILED_CODE_LOOKUP_BUCKET, ip, FAILED_CODE_LOOKUP_LIMIT, FAILED_CODE_LOOKUP_WINDOW_MINUTES)
+    await recordPublicRateLimitHit(admin, FAILED_CODE_LOOKUP_BUCKET, ip)
+    if (limited) await new Promise((resolve) => setTimeout(resolve, 2000))
+    notFound()
+  }
+
+  const categories = await loadCustomerCatalog(admin, access.customerId)
+  const pageCategories: OrderPageCategory[] = categories.map((c) => ({
+    slug: c.slug,
+    name: c.name,
+    items: c.items.map((i) => ({
+      sku: i.sku,
+      name: i.name,
+      subcategory: i.subcategory,
+      specs: i.specs,
+      notes: i.notes,
+      price: i.price,
+      imageUrl: i.imageUrl,
+    })),
+  }))
+
+  return <OrderPageClient customerName={access.customerName} categories={pageCategories} access={{ kind: 'link', linkId: access.linkId }} />
+}

@@ -38,6 +38,7 @@ import CreateCustomInvoiceForm from './components/CreateCustomInvoiceForm'
 import ShopSettingsForm from './components/ShopSettingsForm'
 import OwnerSignatureSetting from './components/OwnerSignatureSetting'
 import EditCustomerButton from './components/EditCustomerButton'
+import OrderLinksPanel from './components/OrderLinksPanel'
 import TitleCaseInput from './components/TitleCaseInput'
 import { UnitStatusProvider, StatusSelect, DiagnosisNotesField } from './components/UnitStatusFields'
 import { UnitIdentityProvider, UnitDescriptionField, UnitIdentityBox, WarrantyBox } from './components/UnitIdentityFields'
@@ -162,10 +163,21 @@ export default async function Home({
   // would just be pending_approval by then, so this is exactly "waiting
   // on me" (needs_info itself is waiting on a BOT's answer, not Jesse's,
   // so it's deliberately excluded here - see docs/bot-api.md).
-  const { count: botRequestBadgeCount } = await supabase
+  const { count: pendingBotRequestCount } = await supabase
     .from('bot_requests')
     .select('id', { count: 'exact', head: true })
     .eq('status', 'pending_approval')
+  // Best-effort: order_requests doesn't exist until the customer order
+  // page migration is applied, so a missing-table error just counts as 0
+  // new orders rather than breaking this page's own badge count.
+  const { count: newOrderRequestCount } = await supabase
+    .from('order_requests')
+    .select('id', { count: 'exact', head: true })
+    .eq('status', 'new')
+  // Combined badge (spec 7.1: "bot requests awaiting approval plus new
+  // orders") - the Bot Requests nav link is the one unified inbox entry
+  // point; the Orders tab lives inside it (see app/bot-requests/page.tsx).
+  const botRequestBadgeCount = (pendingBotRequestCount || 0) + (newOrderRequestCount || 0)
   const defaultTaxRatePercent = await getDefaultTaxRatePercent(supabase)
   const ownerSignatureUrl = await getOwnerSignatureUrl(supabase)
   const { data: instantSignupSetting } = await supabase
@@ -238,6 +250,13 @@ export default async function Home({
   })()
 
   const currentCustomer = customers?.find(c => c.id === selectedCustomerId)
+  // Best-effort: order_page_links doesn't exist until the customer order
+  // page migration is applied, so a missing-table error here just leaves
+  // orderLinks empty rather than breaking this page - same safety property
+  // as getSessionInfo()'s own customer_order_users lookup.
+  const { data: orderLinks } = currentCustomer
+    ? await supabase.from('order_page_links').select('id, label, code, created_at, last_used_at, revoked_at').eq('customer_id', currentCustomer.id).order('created_at')
+    : { data: null }
   const now = new Date()
   const isSnoozed = (u: any) => u.snoozed_until && new Date(u.snoozed_until) > now
 
@@ -628,17 +647,25 @@ export default async function Home({
                 {currentCustomer.phone ? ` · ${currentCustomer.phone}` : ''}
               </p>
             </div>
-            <EditCustomerButton
-              customer={{
-                id: currentCustomer.id,
-                name: currentCustomer.name,
-                email: currentCustomer.email,
-                secondary_email: currentCustomer.secondary_email,
-                phone: currentCustomer.phone,
-                payment_plans_enabled: currentCustomer.payment_plans_enabled,
-              }}
-              action={updateCustomerDetails}
-            />
+            <div className="flex gap-2">
+              <EditCustomerButton
+                customer={{
+                  id: currentCustomer.id,
+                  name: currentCustomer.name,
+                  email: currentCustomer.email,
+                  secondary_email: currentCustomer.secondary_email,
+                  phone: currentCustomer.phone,
+                  payment_plans_enabled: currentCustomer.payment_plans_enabled,
+                }}
+                action={updateCustomerDetails}
+              />
+              <OrderLinksPanel
+                customerId={currentCustomer.id}
+                customerName={currentCustomer.name}
+                orderSlug={currentCustomer.order_slug ?? null}
+                links={orderLinks || []}
+              />
+            </div>
           </div>
         )}
 
