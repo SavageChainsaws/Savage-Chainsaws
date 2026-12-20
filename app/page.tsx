@@ -596,6 +596,12 @@ export default async function Home({
               Parts
             </Link>
             <Link
+              href="/order"
+              className="bg-emerald-600 hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"
+            >
+              Supplies
+            </Link>
+            <Link
               href="/invoices"
               className="border border-zinc-600 hover:border-orange-500 text-xs px-3 py-1.5 rounded-lg"
             >
@@ -664,6 +670,12 @@ export default async function Home({
                 customerId={currentCustomer.id}
                 email={currentCustomer.email}
               />
+              <Link
+                href={`/order?customer=${currentCustomer.id}`}
+                className="bg-emerald-600 hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition whitespace-nowrap"
+              >
+                Supplies
+              </Link>
               <OrderLinksPanel
                 customerId={currentCustomer.id}
                 customerName={currentCustomer.name}
