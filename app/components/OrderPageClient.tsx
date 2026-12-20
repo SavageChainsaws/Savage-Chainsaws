@@ -28,6 +28,9 @@ export type OrderAccessContext = OrderAccessInput | { kind: 'admin' }
 
 type PricingMode = 'cost-retail' | 'retail-only'
 
+const DELIVERY_NOTE =
+  'Orders of $150+ on qualifying items qualify for next business day delivery.'
+
 export default function OrderPageClient({
   customerName,
   categories,
@@ -216,17 +219,27 @@ export default function OrderPageClient({
     <main className="min-h-screen bg-black text-white pb-24">
       {adminChrome}
       <header className={`${isAdminView ? '' : 'sticky top-0 z-10'} bg-black border-b border-zinc-800`}>
-        <div className="p-4 flex items-center gap-3">
-          <img src="/images/logo.png" alt="Savage Chainsaws" className="h-9 w-9 object-contain" />
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold truncate">Savage Chainsaws</p>
-            <p className="text-xs text-gray-500 truncate">{customerName}</p>
+        <div className="p-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <img src="/images/logo.png" alt="Savage Chainsaws" className="h-9 w-9 object-contain" />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold truncate">Savage Chainsaws</p>
+              <p className="text-xs text-gray-500 truncate">{customerName}</p>
+            </div>
+            {isAdminView && (
+              <Link href="/" className="sm:hidden text-xs text-gray-400 hover:text-white border border-zinc-700 rounded-lg px-2.5 py-1.5 shrink-0">
+                Dashboard
+              </Link>
+            )}
           </div>
-          {isAdminView && (
-            <Link href="/" className="text-xs text-gray-400 hover:text-white border border-zinc-700 rounded-lg px-2.5 py-1.5 shrink-0">
-              Dashboard
-            </Link>
-          )}
+          <div className="flex items-center gap-2 sm:justify-end min-w-0">
+            <DeliveryNote />
+            {isAdminView && (
+              <Link href="/" className="hidden sm:inline-flex text-xs text-gray-400 hover:text-white border border-zinc-700 rounded-lg px-2.5 py-1.5 shrink-0">
+                Dashboard
+              </Link>
+            )}
+          </div>
         </div>
         <nav className="flex gap-2 overflow-x-auto px-4 pb-3 no-scrollbar">
           {categories.map((c) => (
@@ -355,6 +368,14 @@ export default function OrderPageClient({
         />
       )}
     </main>
+  )
+}
+
+function DeliveryNote() {
+  return (
+    <p className="max-w-full rounded-full border border-orange-500/40 bg-orange-500/10 px-2.5 py-1 text-[11px] leading-snug text-amber-300 sm:max-w-md sm:text-right sm:text-xs">
+      {DELIVERY_NOTE}
+    </p>
   )
 }
 
