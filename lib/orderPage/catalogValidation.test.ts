@@ -88,6 +88,17 @@ describe('validateCatalogItemInput', () => {
     expect(result.ok).toBe(false)
   })
 
+  it('accepts an optional retail_price on the master item', () => {
+    const result = validateCatalogItemInput({ sku: 'CR-001', name: 'X', category: 'rope-climbing', retail_price: 24.99 })
+    expect(result.ok).toBe(true)
+    if (result.ok) expect(result.item.retailPrice).toBe(24.99)
+  })
+
+  it('rejects a retail_price with more than 2 decimal places', () => {
+    const result = validateCatalogItemInput({ sku: 'CR-001', name: 'X', category: 'rope-climbing', retail_price: 10.999 })
+    expect(result.ok).toBe(false)
+  })
+
   it.each(['cost', 'dealer_cost', 'dealerCost', 'margin', 'supplier_sku', 'supplierPartNumber'])(
     'rejects a forbidden field name: %s',
     (field) => {

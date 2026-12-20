@@ -282,6 +282,18 @@ subcategory tabs are bold high-contrast pills; the catalog grid is 1
 column on mobile, 2 at `sm`, 3 at `md`, and 4 at `lg+`, with slightly
 shorter `object-contain` thumbnails and brighter card typography.
 
+**Public retail catalog (`/catalog`, added 2026-12-20, migration NOT
+applied yet):** a no-login page anyone can open, showing every active
+master item at full retail. `catalog_items` originally stored no price at
+all; `20261220210000_public_retail_catalog.sql` adds `retail_price` and
+backfills it from existing customer assignments. Custom fleet pricing
+still lives only on `customer_catalog_items` and is reached only through
+that customer's `/order/[slug]` link. Public visitors can submit a
+rate-limited parts request (`submitted_via = 'catalog'`, no customer
+profile). Quote-on-request items never display `$0.00`. `/catalog` does
+not show the Chainsaw Upgrades callout, because that banner names a
+supplier.
+
 **Migration (`supabase/migrations/20261216001018_customer_order_page.sql`,
 renamed from `20261215210000_...` to match the version Supabase actually
 recorded) applied to production 2026-12-16**, with Jesse's go-ahead - the

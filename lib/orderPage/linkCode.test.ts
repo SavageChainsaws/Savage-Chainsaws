@@ -54,7 +54,7 @@ describe('isValidSlugFormat', () => {
   })
 
   it('rejects reserved words', () => {
-    for (const reserved of ['login', 'admin', 'api']) {
+    for (const reserved of ['login', 'admin', 'api', 'catalog']) {
       expect(isValidSlugFormat(reserved)).toBe(false)
       expect(isReservedSlug(reserved)).toBe(true)
     }

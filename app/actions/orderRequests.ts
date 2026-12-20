@@ -125,7 +125,7 @@ export async function convertOrderRequestToInvoiceAction(_prevState: ActionState
     .eq('id', orderRequestId)
     .is('converted_invoice_id', null)
     .neq('status', 'converted')
-    .select('id, customer_id, tax_rate, customer_notes')
+    .select('id, customer_id, tax_rate, customer_notes, submitter_name, submitter_email')
     .maybeSingle()
   if (!claimed) {
     const { data: raceCheck } = await supabase.from('order_requests').select('converted_invoice_id').eq('id', orderRequestId).maybeSingle()
@@ -138,11 +138,13 @@ export async function convertOrderRequestToInvoiceAction(_prevState: ActionState
       .from('order_request_items')
       .select('sku, name, specs, qty, unit_price, line_total')
       .eq('order_request_id', orderRequestId)
-    const { data: customer } = await supabase
-      .from('customers')
-      .select('name, email, logo_url, brand_color, referral_source_id, referral_discount_used')
-      .eq('id', claimed.customer_id)
-      .maybeSingle()
+    const { data: customer } = claimed.customer_id
+      ? await supabase
+          .from('customers')
+          .select('name, email, logo_url, brand_color, referral_source_id, referral_discount_used')
+          .eq('id', claimed.customer_id)
+          .maybeSingle()
+      : { data: null }
 
     // Simple descriptions only (spec 7.1): item name (plus specs, when
     // present, to disambiguate the same name at a different size/length -
@@ -187,8 +189,8 @@ export async function convertOrderRequestToInvoiceAction(_prevState: ActionState
       invoiceNumber,
       invoiceDate: now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
       customer: {
-        name: customer?.name || 'Customer',
-        email: customer?.email ?? null,
+        name: customer?.name || claimed.submitter_name || 'Customer',
+        email: customer?.email ?? claimed.submitter_email ?? null,
         phone: null,
         logoUrl: customer?.logo_url ?? null,
         brandColor: customer?.brand_color ?? null,
@@ -207,8 +209,8 @@ export async function convertOrderRequestToInvoiceAction(_prevState: ActionState
       .from('invoices')
       .insert({
         customer_id: claimed.customer_id,
-        customer_name: customer?.name || 'Customer',
-        customer_email: customer?.email ?? null,
+        customer_name: customer?.name || claimed.submitter_name || 'Customer',
+        customer_email: customer?.email ?? claimed.submitter_email ?? null,
         invoice_number: invoiceNumber,
         line_items: allLineItems,
         amount: invoiceTotal,
@@ -223,7 +225,7 @@ export async function convertOrderRequestToInvoiceAction(_prevState: ActionState
       .single()
     if (insertError || !invoiceRow) throw new Error(insertError?.message || 'Could not save the invoice.')
 
-    if (applyReferralDiscount) {
+    if (applyReferralDiscount && claimed.customer_id) {
       await supabase.from('customers').update({ referral_discount_used: true }).eq('id', claimed.customer_id)
     }
 

@@ -4,6 +4,7 @@ import { useMemo, useRef, useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { submitOrderRequestAction, type OrderAccessInput } from '../actions/orderSubmit'
+import { submitPublicCatalogRequestAction } from '../actions/publicCatalogSubmit'
 import UpgradesCalloutBanner from './UpgradesCalloutBanner'
 import MerchNavLink from './MerchNavLink'
 import {
@@ -20,11 +21,12 @@ import {
   formatOrderSubtotal,
   isQuoteOnRequestPrice,
 } from '@/lib/orderPage/pricing'
+import { formatCatalogPrice } from '@/lib/orderPage/quotePrice'
 import RopeClimbingFrame from './RopeClimbingFrame'
 
 export type { OrderPageCategory, OrderPageItem }
 
-export type OrderAccessContext = OrderAccessInput | { kind: 'admin' }
+export type OrderAccessContext = OrderAccessInput | { kind: 'admin' } | { kind: 'catalog' }
 
 type PricingMode = 'cost-retail' | 'retail-only'
 
@@ -40,14 +42,18 @@ export default function OrderPageClient({
   access,
   upgradesHref,
   adminView,
+  banner,
 }: {
   customerName: string
   categories: OrderPageCategory[]
   access: OrderAccessContext
   upgradesHref?: string
   adminView?: AdminOrderView
+  banner?: string
 }) {
-  const isAdminView = !!adminView
+  const isPublicCatalog = access.kind === 'catalog'
+  // Public /catalog never receives adminView, even for an admin session.
+  const isAdminView = !!adminView && !isPublicCatalog
   const isReferenceOnly = access.kind === 'admin'
   const [activeCategory, setActiveCategory] = useState(categories[0]?.slug ?? '')
   const [activeSubcategory, setActiveSubcategory] = useState(ALL_SUBCATEGORY_ID)
@@ -55,6 +61,9 @@ export default function OrderPageClient({
   const [lightboxSku, setLightboxSku] = useState<string | null>(null)
   const [view, setView] = useState<'browse' | 'review' | 'done'>('browse')
   const [notes, setNotes] = useState('')
+  const [contactName, setContactName] = useState('')
+  const [contactPhone, setContactPhone] = useState('')
+  const [contactEmail, setContactEmail] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [requestNumber, setRequestNumber] = useState<string | null>(null)
@@ -98,15 +107,41 @@ export default function OrderPageClient({
 
   async function handleSubmit() {
     if (access.kind === 'admin') return
+    if (isPublicCatalog) {
+      if (!contactName.trim()) {
+        setSubmitError('Please enter your name.')
+        return
+      }
+      if (!contactPhone.trim()) {
+        setSubmitError('Please enter your phone number.')
+        return
+      }
+      if (!contactEmail.trim()) {
+        setSubmitError('Please enter a valid email address.')
+        return
+      }
+    }
     setSubmitting(true)
     setSubmitError('')
-    const result = await submitOrderRequestAction({
-      access,
-      submissionId: submissionIdRef.current,
-      lines: lines.map((l) => ({ sku: l.sku, qty: l.qty })),
-      notes,
-      honeypot: (document.getElementById('order-honeypot') as HTMLInputElement | null)?.value || '',
-    })
+    const honeypot = (document.getElementById('order-honeypot') as HTMLInputElement | null)?.value || ''
+    const payloadLines = lines.map((l) => ({ sku: l.sku, qty: l.qty }))
+    const result = isPublicCatalog
+      ? await submitPublicCatalogRequestAction({
+          submissionId: submissionIdRef.current,
+          lines: payloadLines,
+          notes,
+          name: contactName,
+          phone: contactPhone,
+          email: contactEmail,
+          honeypot,
+        })
+      : await submitOrderRequestAction({
+          access,
+          submissionId: submissionIdRef.current,
+          lines: payloadLines,
+          notes,
+          honeypot,
+        })
     setSubmitting(false)
     if (!result.ok) {
       setSubmitError(result.error)
@@ -130,10 +165,10 @@ export default function OrderPageClient({
       <main className="min-h-screen bg-black text-white flex items-center justify-center p-4">
         <div className="max-w-md text-center space-y-4">
           <img src="/images/logo.png" alt="Savage Chainsaws" className="h-14 w-14 mx-auto object-contain" />
-          <h1 className="text-xl font-bold">Order request received</h1>
+          <h1 className="text-xl font-bold">{isPublicCatalog ? 'Request received' : 'Order request received'}</h1>
           <p className="text-gray-400">
             {requestNumber ? `Reference ${requestNumber}. ` : ''}
-            Savage Chainsaws will review this order and follow up with you directly.
+            Savage Chainsaws will review this {isPublicCatalog ? 'request' : 'order'} and follow up with you directly.
           </p>
         </div>
       </main>
@@ -148,7 +183,7 @@ export default function OrderPageClient({
           <button onClick={() => setView('browse')} className="text-sm text-gray-400 hover:text-white">
             ← Back
           </button>
-          <h1 className="text-sm font-semibold">Review order</h1>
+          <h1 className="text-sm font-semibold">{isPublicCatalog ? 'Review request' : 'Review order'}</h1>
           <span />
         </header>
 
@@ -160,7 +195,7 @@ export default function OrderPageClient({
                 <p className="text-sm font-bold text-white leading-snug">{l.name}</p>
                 {l.specs && <p className="text-xs font-medium text-zinc-200">{l.specs}</p>}
                 {isQuoteOnRequestPrice(l.price) && (
-                  <p className="text-xs font-semibold text-amber-200">{formatCatalogItemPrice(l.price, l.notes)}</p>
+                  <p className="text-xs font-semibold text-amber-200">{isPublicCatalog ? formatCatalogPrice(l.price, l.notes) : formatCatalogItemPrice(l.price, l.notes)}</p>
                 )}
                 {showInternalPricing && (
                   <p className="text-[11px] text-amber-400 mt-1">
@@ -181,6 +216,44 @@ export default function OrderPageClient({
             <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-800 text-sm">
               <span className="text-gray-400">Estimated subtotal</span>
               <span className="font-semibold text-right">{subtotalLabel}</span>
+            </div>
+          )}
+
+          {isPublicCatalog && (
+            <div className="space-y-3 pt-2">
+              <div>
+                <label className="block text-xs text-gray-500 uppercase tracking-wider mb-1.5">Name</label>
+                <input
+                  type="text"
+                  value={contactName}
+                  onChange={(e) => setContactName(e.target.value.slice(0, 200))}
+                  required
+                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm"
+                  placeholder="Your name"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-gray-500 uppercase tracking-wider mb-1.5">Phone</label>
+                <input
+                  type="tel"
+                  value={contactPhone}
+                  onChange={(e) => setContactPhone(e.target.value.slice(0, 40))}
+                  required
+                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm"
+                  placeholder="Phone number"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-gray-500 uppercase tracking-wider mb-1.5">Email</label>
+                <input
+                  type="email"
+                  value={contactEmail}
+                  onChange={(e) => setContactEmail(e.target.value.slice(0, 320))}
+                  required
+                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm"
+                  placeholder="you@email.com"
+                />
+              </div>
             </div>
           )}
 
@@ -211,7 +284,7 @@ export default function OrderPageClient({
             disabled={submitting || lines.length === 0}
             className="w-full bg-orange-600 hover:bg-orange-500 disabled:opacity-50 text-white font-medium py-3 rounded-lg transition"
           >
-            {submitting ? 'Submitting...' : 'Submit order request'}
+            {submitting ? 'Submitting...' : isPublicCatalog ? 'Submit parts request' : 'Submit order request'}
           </button>
         </div>
       </main>
@@ -234,6 +307,9 @@ export default function OrderPageClient({
             </Link>
           )}
         </div>
+        {banner && (
+          <p className="px-4 pb-3 text-xs text-gray-400 leading-relaxed">{banner}</p>
+        )}
         <nav className="flex gap-2 overflow-x-auto px-4 pb-3 no-scrollbar">
           {categories.map((c) => (
             <button
@@ -345,7 +421,7 @@ export default function OrderPageClient({
             onClick={() => setView('review')}
             className="w-full bg-orange-600 hover:bg-orange-500 text-white font-medium py-3 rounded-lg transition flex items-center justify-center gap-2"
           >
-            Review order ({lineCount} {lineCount === 1 ? 'item' : 'items'})
+            {isPublicCatalog ? 'Review request' : 'Review order'} ({lineCount} {lineCount === 1 ? 'item' : 'items'})
           </button>
         </div>
       )}
