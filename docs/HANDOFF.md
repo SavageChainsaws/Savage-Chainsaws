@@ -280,7 +280,9 @@ That section is framed with a hi-vis yellow-lime braided-rope border so
 it stands out from the other catalog categories. Category and
 subcategory tabs are bold high-contrast pills; the catalog grid is 1
 column on mobile, 2 at `sm`, 3 at `md`, and 4 at `lg+`, with slightly
-shorter `object-contain` thumbnails and brighter card typography.
+shorter `object-contain` thumbnails and brighter card typography. The
+order-page header also shows a customer-facing delivery note: orders of
+$150+ on qualifying items qualify for next business day delivery.
 
 **Migration (`supabase/migrations/20261216001018_customer_order_page.sql`,
 renamed from `20261215210000_...` to match the version Supabase actually
