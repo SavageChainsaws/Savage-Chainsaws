@@ -6,6 +6,7 @@ import ReviewOrderRequestButton from '../../components/ReviewOrderRequestButton'
 import ApproveOrderRequestButton from '../../components/ApproveOrderRequestButton'
 import DeclineOrderRequestForm from '../../components/DeclineOrderRequestForm'
 import ConvertOrderRequestButton from '../../components/ConvertOrderRequestButton'
+import { formatCatalogItemPrice, formatOrderLineTotal, formatOrderSubtotal, isQuoteOnRequestPrice } from '@/lib/orderPage/pricing'
 
 type LineFlag = { rule: string; message: string; observed_qty: number; threshold: number; history: number[] }
 
@@ -37,6 +38,15 @@ export default async function OrderRequestDetailPage({ params }: { params: Promi
   const customer = Array.isArray(order.customers) ? order.customers[0] : order.customers
   const submittedBy = order.link_label || order.submitter_name || 'Customer'
   const isTerminal = order.status === 'converted' || order.status === 'declined'
+  const pricedLines = (items || []).map((line) => ({ price: Number(line.unit_price), qty: Number(line.qty) }))
+  const quoteOnly = pricedLines.length > 0 && pricedLines.every((line) => isQuoteOnRequestPrice(line.price))
+  const mixedQuote = pricedLines.some((line) => isQuoteOnRequestPrice(line.price)) && !quoteOnly
+  const subtotalLabel = formatOrderSubtotal(pricedLines)
+  const totalLabel = quoteOnly
+    ? subtotalLabel
+    : mixedQuote
+      ? `$${Number(order.est_total).toFixed(2)} (+ quoted items)`
+      : `$${Number(order.est_total).toFixed(2)}`
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white p-4 sm:p-8 max-w-2xl mx-auto">
@@ -109,16 +119,16 @@ export default async function OrderRequestDetailPage({ params }: { params: Promi
                     ))}
                 </td>
                 <td className="text-right px-3 py-2">{line.qty}</td>
-                <td className="text-right px-3 py-2">${Number(line.unit_price).toFixed(2)}</td>
-                <td className="text-right px-3 py-2">${Number(line.line_total).toFixed(2)}</td>
+                <td className="text-right px-3 py-2">{formatCatalogItemPrice(Number(line.unit_price))}</td>
+                <td className="text-right px-3 py-2">{formatOrderLineTotal(Number(line.unit_price), Number(line.qty))}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <div className="px-3 py-3 border-t border-zinc-800 text-sm text-right space-y-0.5">
-          <p className="text-gray-400">Subtotal: ${Number(order.est_subtotal).toFixed(2)}</p>
-          <p className="text-gray-400">Tax ({order.tax_rate}%): ${Number(order.est_tax).toFixed(2)}</p>
-          <p className="font-semibold">Total: ${Number(order.est_total).toFixed(2)}</p>
+          <p className="text-gray-400">Subtotal: {subtotalLabel}</p>
+          <p className="text-gray-400">Tax ({order.tax_rate}%): {quoteOnly ? 'Quoted on request' : `$${Number(order.est_tax).toFixed(2)}`}</p>
+          <p className="font-semibold">Total: {totalLabel}</p>
         </div>
       </div>
 
