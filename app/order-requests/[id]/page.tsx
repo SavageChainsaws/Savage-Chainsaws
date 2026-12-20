@@ -6,6 +6,7 @@ import ReviewOrderRequestButton from '../../components/ReviewOrderRequestButton'
 import ApproveOrderRequestButton from '../../components/ApproveOrderRequestButton'
 import DeclineOrderRequestForm from '../../components/DeclineOrderRequestForm'
 import ConvertOrderRequestButton from '../../components/ConvertOrderRequestButton'
+import { isUpgradeSku } from '@/lib/orderPage/chainsawUpgradesShared'
 
 type LineFlag = { rule: string; message: string; observed_qty: number; threshold: number; history: number[] }
 
@@ -109,8 +110,8 @@ export default async function OrderRequestDetailPage({ params }: { params: Promi
                     ))}
                 </td>
                 <td className="text-right px-3 py-2">{line.qty}</td>
-                <td className="text-right px-3 py-2">${Number(line.unit_price).toFixed(2)}</td>
-                <td className="text-right px-3 py-2">${Number(line.line_total).toFixed(2)}</td>
+                <td className="text-right px-3 py-2">{isUpgradeSku(line.sku) ? 'Quote on request' : `$${Number(line.unit_price).toFixed(2)}`}</td>
+                <td className="text-right px-3 py-2">{isUpgradeSku(line.sku) ? 'Quote on request' : `$${Number(line.line_total).toFixed(2)}`}</td>
               </tr>
             ))}
           </tbody>

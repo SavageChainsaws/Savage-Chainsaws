@@ -4,6 +4,10 @@ Owned by Stem. One line per change: date, who, what, and why if it's not obvious
 
 Only Claude writes code or runs migrations (see `docs/HANDOFF.md` §7) — an entry here from a bot describes data it entered or an action it took through an existing API route, never a code or schema change.
 
+## 2026-12-20
+
+- **[Claude]** Added a customer-facing **Chainsaw Upgrades** category on the `/order` selling page: Make → Model → compatible upgrades for STIHL and Echo, with photos, specs, Coming Soon / out-of-stock labels, no prices, a "Prices are quoted on request." disclaimer on item click, and quote lines submitted through the existing order-request flow.
+
 ## 2026-12-16
 
 - **[Claude]** Merged PR #139 (customer order page) and PR #138 (backstop notifier) to `main`, after applying both their migrations to production and setting `CRON_SECRET` in Vercel (Production) for the backstop cron. Both features are now live.

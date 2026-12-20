@@ -246,7 +246,12 @@ to draft invoice") - **hard-separated** from the Bot Request Inbox
 tables: no FK/trigger/view/union between `order_requests` and
 `bot_requests`, and none of the four `claude_*` functions or any bot API
 route can ever read an order (regression-tested,
-`lib/orderPage/hardSeparation.test.ts`). A pure, explainable anomaly
+`lib/orderPage/hardSeparation.test.ts`). The same selling page also has a
+shop-wide **Chainsaw Upgrades** category (STIHL / Echo make → model →
+compatible upgrades from `data/chainsaw-upgrades-stihl-echo.json`): photos
+and specs only, never a price, with "Prices are quoted on request." shown
+when a customer opens an item, and quote lines stored on the existing
+order request at $0 until Jesse prices them. A pure, explainable anomaly
 checker (no ML) flags an unusually large order for Jesse to double-check
 before it ships - it never blocks anything.
 

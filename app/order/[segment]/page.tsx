@@ -12,6 +12,7 @@ import {
   FAILED_CODE_LOOKUP_WINDOW_MINUTES,
 } from '@/lib/orderPage/publicRateLimit'
 import OrderPageClient, { type OrderPageCategory } from '@/app/components/OrderPageClient'
+import { getCustomerUpgradeCatalog } from '@/lib/orderPage/chainsawUpgrades'
 
 export const metadata = {
   title: 'Order - Savage Chainsaws',
@@ -60,5 +61,12 @@ export default async function OrderLinkPage({ params }: { params: Promise<{ segm
     })),
   }))
 
-  return <OrderPageClient customerName={access.customerName} categories={pageCategories} access={{ kind: 'link', linkId: access.linkId }} />
+  return (
+    <OrderPageClient
+      customerName={access.customerName}
+      categories={pageCategories}
+      access={{ kind: 'link', linkId: access.linkId }}
+      upgradeCatalog={getCustomerUpgradeCatalog()}
+    />
+  )
 }

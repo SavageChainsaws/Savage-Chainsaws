@@ -5,6 +5,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { getSessionInfo } from '@/lib/supabase/server'
 import { getDefaultTaxRatePercent, roundToCents } from '@/lib/billing'
 import { loadCustomerCatalogMap } from '@/lib/orderPage/catalogForCustomer'
+import { isUpgradeSku, resolveUpgradeRequestLine } from '@/lib/orderPage/chainsawUpgrades'
 import { checkAnomalies, loadAnomalySettings, type CurrentLine } from '@/lib/orderPage/anomaly'
 import { loadAnomalyHistory } from '@/lib/orderPage/anomalyHistory'
 import {
@@ -32,6 +33,7 @@ export type SubmitOrderInput = {
   access: OrderAccessInput
   submissionId: string
   lines: { sku: string; qty: number }[]
+  upgradeLines?: { id: string; make: string; model: string; qty: number }[]
   notes: string
   honeypot: string
 }
@@ -62,8 +64,10 @@ export async function submitOrderRequestAction(input: SubmitOrderInput): Promise
   }
 
   if (!input.submissionId || typeof input.submissionId !== 'string') return { ok: false, error: 'Missing submission id.' }
-  if (!Array.isArray(input.lines) || input.lines.length === 0) return { ok: false, error: 'Add at least one item before submitting.' }
-  if (input.lines.length > MAX_LINES) return { ok: false, error: `Orders are limited to ${MAX_LINES} line items.` }
+  const catalogLines = Array.isArray(input.lines) ? input.lines : []
+  const upgradeLinesInput = Array.isArray(input.upgradeLines) ? input.upgradeLines : []
+  if (catalogLines.length === 0 && upgradeLinesInput.length === 0) return { ok: false, error: 'Add at least one item before submitting.' }
+  if (catalogLines.length + upgradeLinesInput.length > MAX_LINES) return { ok: false, error: `Orders are limited to ${MAX_LINES} line items.` }
   const notes = typeof input.notes === 'string' && input.notes.trim() ? input.notes.trim().slice(0, MAX_NOTES_LENGTH) : null
 
   await recordPublicRateLimitHit(admin, SUBMIT_BUCKET, ip)
@@ -132,25 +136,45 @@ export async function submitOrderRequestAction(input: SubmitOrderInput): Promise
   // UI never produces these (qty state is keyed by sku), but a tampered
   // payload could send the same sku twice to try to dodge a per-line cap.
   const mergedBySku = new Map<string, number>()
-  for (const rawLine of input.lines) {
+  for (const rawLine of catalogLines) {
     const sku = typeof rawLine?.sku === 'string' ? rawLine.sku : ''
     const qty = Number(rawLine?.qty)
     if (!sku || !Number.isInteger(qty) || qty <= 0) {
       return { ok: false, error: 'This order could not be submitted - please refresh and try again.' }
     }
+    // Upgrade quote items are never accepted through the priced catalog
+    // line list - they have their own payload, resolved from the bundled
+    // catalog below, so a tampered sku cannot sneak a quote item in as a
+    // $0 catalog purchase.
+    if (isUpgradeSku(sku)) return { ok: false, error: 'This order could not be submitted - please refresh and try again.' }
     mergedBySku.set(sku, (mergedBySku.get(sku) || 0) + qty)
   }
-  if (mergedBySku.size > MAX_LINES) return { ok: false, error: `Orders are limited to ${MAX_LINES} line items.` }
+
+  const mergedUpgrades = new Map<string, { id: string; make: string; model: string; qty: number }>()
+  for (const rawLine of upgradeLinesInput) {
+    const resolved = resolveUpgradeRequestLine(rawLine || {})
+    if (!resolved.ok) return resolved
+    const key = `${resolved.line.id}::${resolved.line.make}::${resolved.line.model}`
+    const existing = mergedUpgrades.get(key)
+    mergedUpgrades.set(key, {
+      id: resolved.line.id,
+      make: resolved.line.make,
+      model: resolved.line.model,
+      qty: (existing?.qty || 0) + resolved.line.qty,
+    })
+  }
+  if (mergedBySku.size + mergedUpgrades.size > MAX_LINES) return { ok: false, error: `Orders are limited to ${MAX_LINES} line items.` }
 
   type ResolvedLine = {
     sku: string
-    catalogItemId: string
+    catalogItemId: string | null
     name: string
     specs: string | null
-    categoryId: string
+    categoryId: string | null
     qty: number
     unitPrice: number
     lineTotal: number
+    quoteOnRequest: boolean
   }
   const resolvedLines: ResolvedLine[] = []
   for (const [sku, qty] of mergedBySku) {
@@ -170,6 +194,23 @@ export async function submitOrderRequestAction(input: SubmitOrderInput): Promise
       qty,
       unitPrice: catalogItem.price,
       lineTotal: roundToCents(catalogItem.price * qty),
+      quoteOnRequest: false,
+    })
+  }
+  for (const pending of mergedUpgrades.values()) {
+    if (pending.qty > MAX_QTY_PER_LINE) return { ok: false, error: `One item's quantity exceeds the maximum of ${MAX_QTY_PER_LINE}.` }
+    const resolved = resolveUpgradeRequestLine(pending)
+    if (!resolved.ok) return resolved
+    resolvedLines.push({
+      sku: resolved.line.sku,
+      catalogItemId: null,
+      name: resolved.line.name,
+      specs: resolved.line.specs,
+      categoryId: null,
+      qty: resolved.line.qty,
+      unitPrice: 0,
+      lineTotal: 0,
+      quoteOnRequest: true,
     })
   }
 
@@ -240,7 +281,7 @@ export async function submitOrderRequestAction(input: SubmitOrderInput): Promise
       requestNumber,
       customerName,
       submittedBy,
-      lines: resolvedLines.map((l) => ({ sku: l.sku, name: l.name, qty: l.qty, unitPrice: l.unitPrice, lineTotal: l.lineTotal })),
+      lines: resolvedLines.map((l) => ({ sku: l.sku, name: l.name, qty: l.qty, unitPrice: l.unitPrice, lineTotal: l.lineTotal, quoteOnRequest: l.quoteOnRequest })),
       subtotal,
       taxRate: taxRatePercent,
       tax,
@@ -265,9 +306,10 @@ export async function submitOrderRequestAction(input: SubmitOrderInput): Promise
   // whether or not anything is flagged.
   try {
     const settings = await loadAnomalySettings(admin)
-    const categoryIdBySku = new Map(resolvedLines.map((l) => [l.sku, l.categoryId]))
+    const pricedLines = resolvedLines.filter((l) => !l.quoteOnRequest && l.categoryId)
+    const categoryIdBySku = new Map(pricedLines.map((l) => [l.sku, l.categoryId!]))
     const history = await loadAnomalyHistory(admin, customerId, categoryIdBySku, orderRow.id)
-    const currentLines: CurrentLine[] = resolvedLines.map((l) => ({ sku: l.sku, name: l.name, qty: l.qty, categoryId: l.categoryId }))
+    const currentLines: CurrentLine[] = pricedLines.map((l) => ({ sku: l.sku, name: l.name, qty: l.qty, categoryId: l.categoryId! }))
 
     const result = checkAnomalies({
       lines: currentLines,
@@ -305,7 +347,7 @@ export async function submitOrderRequestAction(input: SubmitOrderInput): Promise
         requestNumber,
         customerName,
         submittedBy,
-        lines: resolvedLines.map((l) => ({ sku: l.sku, name: l.name, qty: l.qty, unitPrice: l.unitPrice, lineTotal: l.lineTotal })),
+        lines: resolvedLines.map((l) => ({ sku: l.sku, name: l.name, qty: l.qty, unitPrice: l.unitPrice, lineTotal: l.lineTotal, quoteOnRequest: l.quoteOnRequest })),
         subtotal,
         taxRate: taxRatePercent,
         tax,
