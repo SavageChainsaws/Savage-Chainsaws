@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="hi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8ffb0"/>
+      <stop offset="0.4" stop-color="#dcff2a"/>
+      <stop offset="1" stop-color="#8fba00"/>
+    </linearGradient>
+    <pattern id="braid" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <rect width="12" height="12" fill="#c6f000"/>
+      <rect width="4" height="12" fill="#eaff55"/>
+      <rect x="4" width="2" height="12" fill="#f8ffb0"/>
+      <rect x="6" width="3" height="12" fill="#9dcc00"/>
+      <rect x="9" width="3" height="12" fill="#dcff2a"/>
+    </pattern>
+  </defs>
+  <rect x="6" y="6" width="52" height="52" rx="8" ry="8" fill="none" stroke="url(#braid)" stroke-width="12"/>
+  <rect x="6" y="6" width="52" height="52" rx="8" ry="8" fill="none" stroke="url(#hi)" stroke-width="1.2" opacity="0.55"/>
+</svg>
