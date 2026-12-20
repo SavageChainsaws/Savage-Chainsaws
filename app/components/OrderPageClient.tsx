@@ -190,10 +190,10 @@ export default function OrderPageClient({
         <div className="p-4 space-y-3">
           {lines.length === 0 && <p className="text-gray-500 text-sm">No items selected yet.</p>}
           {lines.map((l) => (
-            <div key={l.sku} className="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg p-3">
+            <div key={l.sku} className="flex flex-col gap-3 bg-zinc-900 border border-zinc-800 rounded-lg p-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
-                <p className="text-sm font-bold text-white truncate">{l.name}</p>
-                {l.specs && <p className="text-xs font-medium text-zinc-200 truncate">{l.specs}</p>}
+                <p className="text-sm font-bold text-white leading-snug">{l.name}</p>
+                {l.specs && <p className="text-xs font-medium text-zinc-200">{l.specs}</p>}
                 {isQuoteOnRequestPrice(l.price) && (
                   <p className="text-xs font-semibold text-amber-200">{isPublicCatalog ? formatCatalogPrice(l.price, l.notes) : formatCatalogItemPrice(l.price, l.notes)}</p>
                 )}
@@ -203,7 +203,7 @@ export default function OrderPageClient({
                   </p>
                 )}
               </div>
-              <div className="flex items-center gap-3 shrink-0">
+              <div className="flex items-center justify-between gap-3 sm:justify-end sm:shrink-0">
                 <QtyStepper qty={l.qty} onChange={(q) => setQty(l.sku, q)} />
                 <span className={`text-sm text-right ${isQuoteOnRequestPrice(l.price) ? 'max-w-[7.5rem] leading-snug text-amber-400' : 'w-20'}`}>
                   {formatOrderLineTotal(l.price, l.qty)}

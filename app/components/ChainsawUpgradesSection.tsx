@@ -25,9 +25,16 @@ export default function ChainsawUpgradesSection({
   const [model, setModel] = useState<string | null>(null)
   const [modelQuery, setModelQuery] = useState('')
   const [detailItem, setDetailItem] = useState<CustomerUpgradeItem | null>(null)
+  const focusedViewRef = useRef<HTMLDivElement>(null)
 
   const selectedMake = catalog.makes.find((entry) => entry.make === make) ?? null
   const selectedModel = selectedMake?.models.find((entry) => entry.model === model) ?? null
+  const focusedOnModel = Boolean(selectedMake && selectedModel)
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    if (focusedOnModel) focusedViewRef.current?.focus({ preventScroll: true })
+  }, [focusedOnModel, model])
 
   const filteredModels = useMemo(() => {
     if (!selectedMake) return []
@@ -63,79 +70,96 @@ export default function ChainsawUpgradesSection({
     setDetailItem(null)
   }
 
+  function changeModel() {
+    setModel(null)
+    setModelQuery('')
+    setDetailItem(null)
+  }
+
   return (
     <div className="space-y-5">
-      <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
-        <div className="flex flex-col gap-3 p-3 sm:flex-row sm:items-stretch sm:gap-4 sm:p-4">
-          <div className="flex min-w-0 flex-1 flex-col justify-center">
-            <h2 className="text-base font-semibold">Chainsaw Upgrades</h2>
-            <p className="mt-1 text-xs text-gray-500">Choose a make, then a model, to see compatible upgrades.</p>
-            <p className="mt-2 text-xs text-[#f05100]">Prices upon request for build.</p>
+      {!focusedOnModel && (
+        <>
+          <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+            <div className="flex flex-col gap-3 p-3 sm:flex-row sm:items-stretch sm:gap-4 sm:p-4">
+              <div className="flex min-w-0 flex-1 flex-col justify-center">
+                <h2 className="text-base font-semibold">Chainsaw Upgrades</h2>
+                <p className="mt-1 text-xs text-gray-500">Choose a make, then a model, to see compatible upgrades.</p>
+                <p className="mt-2 text-xs text-[#f05100]">Prices upon request for build.</p>
+              </div>
+              <UpgradeBannerPhotos className="w-full sm:w-[54%] sm:shrink-0" />
+            </div>
           </div>
-          <UpgradeBannerPhotos className="w-full sm:w-[54%] sm:shrink-0" />
-        </div>
-      </div>
 
-      <section>
-        <p className="text-xs font-medium text-gray-400 mb-2">1. Make</p>
-        <div className="grid grid-cols-2 gap-2">
-          {catalog.makes.map((entry) => {
-            const selected = entry.make === make
-            return (
-              <button
-                key={entry.make}
-                type="button"
-                onClick={() => chooseMake(entry.make)}
-                className={`rounded-lg border px-4 py-3 text-sm font-semibold transition ${
-                  selected ? 'bg-[#f05100] border-[#f05100] text-white' : 'bg-zinc-900 border-zinc-800 text-white hover:border-zinc-600'
-                }`}
-              >
-                {entry.make}
-              </button>
-            )
-          })}
-        </div>
-      </section>
+          <section>
+            <p className="text-xs font-medium text-gray-400 mb-2">1. Make</p>
+            <div className="grid grid-cols-2 gap-2">
+              {catalog.makes.map((entry) => {
+                const selected = entry.make === make
+                return (
+                  <button
+                    key={entry.make}
+                    type="button"
+                    onClick={() => chooseMake(entry.make)}
+                    className={`rounded-lg border px-4 py-3 text-sm font-semibold transition ${
+                      selected ? 'bg-[#f05100] border-[#f05100] text-white' : 'bg-zinc-900 border-zinc-800 text-white hover:border-zinc-600'
+                    }`}
+                  >
+                    {entry.make}
+                  </button>
+                )
+              })}
+            </div>
+          </section>
 
-      {selectedMake && (
-        <section>
-          <p className="text-xs font-medium text-gray-400 mb-2">2. Model</p>
-          <input
-            type="search"
-            value={modelQuery}
-            onChange={(e) => setModelQuery(e.target.value)}
-            placeholder={`Search ${selectedMake.make} models`}
-            className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm mb-2"
-          />
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-1">
-            {filteredModels.map((entry) => {
-              const selected = entry.model === model
-              return (
-                <button
-                  key={entry.model}
-                  type="button"
-                  onClick={() => chooseModel(entry.model)}
-                  className={`rounded-lg border px-3 py-2.5 text-left text-xs font-medium transition ${
-                    selected ? 'bg-[#f05100] border-[#f05100] text-white' : 'bg-zinc-900 border-zinc-800 text-gray-200 hover:border-zinc-600'
-                  }`}
-                >
-                  {entry.model}
-                </button>
-              )
-            })}
-          </div>
-          {filteredModels.length === 0 && <p className="text-xs text-gray-500 mt-2">No models match that search.</p>}
-        </section>
+          {selectedMake && (
+            <section>
+              <p className="text-xs font-medium text-gray-400 mb-2">2. Model</p>
+              <input
+                type="search"
+                value={modelQuery}
+                onChange={(e) => setModelQuery(e.target.value)}
+                placeholder={`Search ${selectedMake.make} models`}
+                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm mb-2"
+              />
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-1">
+                {filteredModels.map((entry) => {
+                  const selected = entry.model === model
+                  return (
+                    <button
+                      key={entry.model}
+                      type="button"
+                      onClick={() => chooseModel(entry.model)}
+                      className={`rounded-lg border px-3 py-2.5 text-left text-xs font-medium transition ${
+                        selected ? 'bg-[#f05100] border-[#f05100] text-white' : 'bg-zinc-900 border-zinc-800 text-gray-200 hover:border-zinc-600'
+                      }`}
+                    >
+                      {entry.model}
+                    </button>
+                  )
+                })}
+              </div>
+              {filteredModels.length === 0 && <p className="text-xs text-gray-500 mt-2">No models match that search.</p>}
+            </section>
+          )}
+        </>
       )}
 
       {selectedMake && selectedModel && (
-        <section className="space-y-4">
+        <section ref={focusedViewRef} tabIndex={-1} className="space-y-4 outline-none">
           <div>
-            <p className="text-xs font-medium text-gray-400 mb-1">3. Compatible upgrades</p>
+            <button
+              type="button"
+              onClick={changeModel}
+              className="mb-3 inline-flex items-center rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white hover:border-zinc-500"
+            >
+              ← Change model
+            </button>
             <p className="text-sm font-semibold">
               {selectedMake.make} {selectedModel.model}
             </p>
             <p className="text-xs text-gray-500 mt-1">{selectedModel.upgrades.length} compatible {selectedModel.upgrades.length === 1 ? 'upgrade' : 'upgrades'}</p>
+            <p className="text-xs text-[#f05100] mt-1">{QUOTE_ON_REQUEST_DISCLAIMER}</p>
           </div>
 
           {groupedUpgrades.length === 0 ? (
