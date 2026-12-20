@@ -275,7 +275,10 @@ Equipment section on `/order` also has subcategory filter tabs: an
 explicit `catalog_items.subcategory` is used when set, otherwise the
 item is classified from its name/specs (`lib/orderPage/ropeClimbingSubcategory.ts`).
 That section is framed with a hi-vis yellow-lime braided-rope border so
-it stands out from the other catalog categories.
+it stands out from the other catalog categories. Category and
+subcategory tabs are bold high-contrast pills; the catalog grid is 1
+column on mobile, 2 at `sm`, 3 at `md`, and 4 at `lg+`, with slightly
+shorter `object-contain` thumbnails and brighter card typography.
 
 **Public retail catalog (`/catalog`, added 2026-12-20, migration NOT
 applied yet):** a no-login page anyone can open, showing every active

@@ -30,6 +30,12 @@ export type OrderAccessContext = OrderAccessInput | { kind: 'admin' } | { kind: 
 
 type PricingMode = 'cost-retail' | 'retail-only'
 
+const CATALOG_GRID_CLASS =
+  'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-2.5'
+
+const CATEGORY_TAB_CLASS =
+  'shrink-0 px-3 py-1.5 rounded-full text-sm font-bold border-2 transition'
+
 export default function OrderPageClient({
   customerName,
   categories,
@@ -186,10 +192,10 @@ export default function OrderPageClient({
           {lines.map((l) => (
             <div key={l.sku} className="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg p-3">
               <div className="min-w-0">
-                <p className="text-sm font-medium truncate">{l.name}</p>
-                {l.specs && <p className="text-xs text-gray-500 truncate">{l.specs}</p>}
+                <p className="text-sm font-bold text-white truncate">{l.name}</p>
+                {l.specs && <p className="text-xs font-medium text-zinc-200 truncate">{l.specs}</p>}
                 {isQuoteOnRequestPrice(l.price) && (
-                  <p className="text-xs text-amber-500/80">{isPublicCatalog ? formatCatalogPrice(l.price, l.notes) : formatCatalogItemPrice(l.price, l.notes)}</p>
+                  <p className="text-xs font-semibold text-amber-200">{isPublicCatalog ? formatCatalogPrice(l.price, l.notes) : formatCatalogItemPrice(l.price, l.notes)}</p>
                 )}
                 {showInternalPricing && (
                   <p className="text-[11px] text-amber-400 mt-1">
@@ -310,20 +316,20 @@ export default function OrderPageClient({
               key={c.slug}
               type="button"
               onClick={() => selectCategory(c.slug)}
-              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition ${
+              className={`${CATEGORY_TAB_CLASS} ${
                 c.slug === ROPE_CLIMBING_SLUG
                   ? c.slug === activeCategory
                     ? 'rope-climbing-tab-active'
                     : 'rope-climbing-tab'
                   : c.slug === activeCategory
-                    ? 'bg-orange-600 border-orange-600 text-white'
-                    : 'border-zinc-700 text-gray-300'
+                    ? 'bg-orange-600 border-orange-300 text-white'
+                    : 'border-zinc-400 bg-zinc-900 text-white hover:border-zinc-200'
               }`}
             >
               {c.name}
             </button>
           ))}
-          <MerchNavLink className="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-orange-500 text-orange-400 hover:bg-orange-500/10 transition" />
+          <MerchNavLink className={`${CATEGORY_TAB_CLASS} border-orange-400 text-orange-200 hover:bg-orange-500/15`} />
         </nav>
         {subcategoryTabs.length > 0 && (
           <nav
@@ -341,14 +347,14 @@ export default function OrderPageClient({
                     setActiveSubcategory(tab.id)
                     setLightboxSku(null)
                   }}
-                  className={`shrink-0 min-h-9 px-3 py-2 rounded-full text-xs font-medium border transition ${
+                  className={`shrink-0 min-h-9 px-3 py-2 rounded-full text-sm font-bold border-2 transition ${
                     selected
-                      ? 'bg-[#f05100] border-[#f05100] text-white'
-                      : 'border-zinc-700 bg-zinc-900 text-gray-300'
+                      ? 'bg-[#f05100] border-orange-300 text-white'
+                      : 'border-zinc-400 bg-zinc-900 text-white hover:border-zinc-200'
                   }`}
                 >
                   {tab.label}
-                  <span className={selected ? 'text-white/80' : 'text-gray-500'}> {tab.count}</span>
+                  <span className={selected ? 'text-white' : 'text-zinc-200'}> {tab.count}</span>
                 </button>
               )
             })}
@@ -372,7 +378,7 @@ export default function OrderPageClient({
               {visibleItems.length === 0 ? (
                 <p className="text-center text-gray-500 py-16">No items in this equipment type.</p>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className={CATALOG_GRID_CLASS}>
                   {visibleItems.map((item) => (
                     <ItemCard
                       key={item.sku}
@@ -392,7 +398,7 @@ export default function OrderPageClient({
         ) : visibleItems.length === 0 ? (
           <p className="text-center text-gray-500 py-16">No items in this equipment type.</p>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div className={CATALOG_GRID_CLASS}>
             {visibleItems.map((item) => (
               <ItemCard
                 key={item.sku}
@@ -522,29 +528,29 @@ function ItemCard({
   const quoteOnRequest = isQuoteOnRequestPrice(item.price)
   const retailLabel = formatCatalogItemPrice(item.price, item.notes)
   return (
-    <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden flex flex-col">
-      <button onClick={onOpenImage} className="aspect-square bg-zinc-800 flex items-center justify-center" aria-label={`View photo of ${item.name}`}>
+    <div className="bg-zinc-900 border border-zinc-700 rounded-lg overflow-hidden flex flex-col">
+      <button onClick={onOpenImage} className="aspect-[4/3] bg-zinc-800 flex items-center justify-center p-1.5" aria-label={`View photo of ${item.name}`}>
         {item.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={item.imageUrl} alt={item.name} className="w-full h-full object-contain" />
         ) : (
-          <span className="text-gray-600 text-xs">No photo</span>
+          <span className="text-zinc-300 text-xs font-medium">No photo</span>
         )}
       </button>
-      <div className="p-2.5 flex-1 flex flex-col gap-1.5">
-        <p className="text-xs font-medium leading-snug line-clamp-2">{item.name}</p>
-        {item.specs && <p className="text-[11px] text-gray-500 line-clamp-1">{item.specs}</p>}
+      <div className="p-2 flex-1 flex flex-col gap-1">
+        <p className="text-sm font-bold text-white leading-snug line-clamp-2">{item.name}</p>
+        {item.specs && <p className="text-xs font-medium text-zinc-200 line-clamp-2">{item.specs}</p>}
         {item.notes && !quoteOnRequest && (
-          <p className="text-[11px] text-amber-500/80 line-clamp-2">{item.notes}</p>
+          <p className="text-xs font-medium text-amber-200 line-clamp-2">{item.notes}</p>
         )}
         {showInternalPricing ? (
-          <div className="mt-auto space-y-0.5 text-[11px]">
-            <p className="text-amber-300">Cost {formatCostPrice(cost)}</p>
-            <p className={`font-semibold text-white ${quoteOnRequest ? 'text-[11px] leading-snug' : 'text-sm'}`}>Retail {retailLabel}</p>
-            <p className="text-gray-400">Margin {formatMargin(item.price, cost)}</p>
+          <div className="mt-auto space-y-0.5 text-xs">
+            <p className="font-medium text-amber-200">Cost {formatCostPrice(cost)}</p>
+            <p className={`font-bold text-white ${quoteOnRequest ? 'text-xs leading-snug' : 'text-sm'}`}>Retail {retailLabel}</p>
+            <p className="font-medium text-zinc-200">Margin {formatMargin(item.price, cost)}</p>
           </div>
         ) : (
-          <p className={`mt-auto ${quoteOnRequest ? 'text-[11px] text-amber-500/80 leading-snug' : 'text-sm font-semibold'}`}>
+          <p className={`mt-auto ${quoteOnRequest ? 'text-xs font-semibold text-amber-200 leading-snug' : 'text-sm font-bold text-white'}`}>
             {retailLabel}
           </p>
         )}
@@ -635,8 +641,8 @@ function Lightbox({
         ) : (
           <div className="aspect-square bg-zinc-900 flex items-center justify-center text-gray-600">No photo</div>
         )}
-        <p className="text-white font-medium">{item.name}</p>
-        {item.specs && <p className="text-gray-400 text-sm">{item.specs}</p>}
+        <p className="text-white font-bold">{item.name}</p>
+        {item.specs && <p className="text-zinc-200 text-sm font-medium">{item.specs}</p>}
         {showInternalPricing ? (
           <div className="space-y-1">
             <p className="text-amber-300 text-sm">Cost {formatCostPrice(cost)}</p>
