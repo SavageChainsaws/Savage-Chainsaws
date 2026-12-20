@@ -3,7 +3,7 @@ import { headers } from 'next/headers'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { parseOrderPagePath } from '@/lib/orderPage/linkCode'
 import { resolveLinkAccess } from '@/lib/orderPage/orderAccess'
-import { loadCustomerCatalog } from '@/lib/orderPage/catalogForCustomer'
+import { loadPricedCustomerCatalog } from '@/lib/orderPage/customerMarginPricing'
 import {
   isPublicRateLimited,
   recordPublicRateLimitHit,
@@ -45,7 +45,7 @@ export default async function OrderLinkPage({ params }: { params: Promise<{ segm
     notFound()
   }
 
-  const categories = await loadCustomerCatalog(admin, access.customerId)
+  const categories = await loadPricedCustomerCatalog(admin, access.customerId, { linkId: access.linkId })
   const pageCategories: OrderPageCategory[] = categories.map((c) => ({
     slug: c.slug,
     name: c.name,

@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
 import { getSessionInfo } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { loadCustomerCatalog } from '@/lib/orderPage/catalogForCustomer'
+import { loadPricedCustomerCatalog } from '@/lib/orderPage/customerMarginPricing'
 import OrderPageClient, { type OrderPageCategory } from '@/app/components/OrderPageClient'
 
 export const metadata = {
@@ -44,7 +44,7 @@ export default async function OrderPage() {
     access = { kind: 'portal' }
   }
 
-  const categories = await loadCustomerCatalog(admin, customerId)
+  const categories = await loadPricedCustomerCatalog(admin, customerId)
   const pageCategories: OrderPageCategory[] = categories.map((c) => ({
     slug: c.slug,
     name: c.name,

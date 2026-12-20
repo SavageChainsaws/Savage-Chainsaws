@@ -4,6 +4,10 @@ Owned by Stem. One line per change: date, who, what, and why if it's not obvious
 
 Only Claude writes code or runs migrations (see `docs/HANDOFF.md` §7) — an entry here from a bot describes data it entered or an action it took through an existing API route, never a code or schema change.
 
+## 2026-12-20
+
+- **[Cursor]** Added a per-customer **Set Minimum Margin** control on the admin dashboard. When a customer's `min_margin_pct` is set, `/order/<slug>-<code>` (and the matching portal / order-user catalog, plus submit-time price recompute) prices eligible non-OEM items server-side from dealer cost, rounded up to `.99` and capped at list price. Cost, list price, and the margin itself stay off every customer-facing response. Migration `supabase/migrations/20261220213000_customer_min_margin.sql` is **not applied to production**.
+
 ## 2026-12-16
 
 - **[Claude]** Merged PR #139 (customer order page) and PR #138 (backstop notifier) to `main`, after applying both their migrations to production and setting `CRON_SECRET` in Vercel (Production) for the backstop cron. Both features are now live.
