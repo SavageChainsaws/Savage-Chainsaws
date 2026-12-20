@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState, useEffect, useCallback } from 'react'
 import { submitOrderRequestAction, type OrderAccessInput } from '../actions/orderSubmit'
+import MerchNavLink from './MerchNavLink'
 
 export type OrderPageItem = {
   sku: string
@@ -171,21 +172,20 @@ export default function OrderPageClient({
             <p className="text-xs text-gray-500 truncate">{customerName}</p>
           </div>
         </div>
-        {categories.length > 0 && (
-          <nav className="flex gap-2 overflow-x-auto px-4 pb-3 no-scrollbar">
-            {categories.map((c) => (
-              <button
-                key={c.slug}
-                onClick={() => setActiveCategory(c.slug)}
-                className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition ${
-                  c.slug === activeCategory ? 'bg-orange-600 border-orange-600 text-white' : 'border-zinc-700 text-gray-300'
-                }`}
-              >
-                {c.name}
-              </button>
-            ))}
-          </nav>
-        )}
+        <nav className="flex gap-2 overflow-x-auto px-4 pb-3 no-scrollbar">
+          {categories.map((c) => (
+            <button
+              key={c.slug}
+              onClick={() => setActiveCategory(c.slug)}
+              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition ${
+                c.slug === activeCategory ? 'bg-orange-600 border-orange-600 text-white' : 'border-zinc-700 text-gray-300'
+              }`}
+            >
+              {c.name}
+            </button>
+          ))}
+          <MerchNavLink className="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-orange-500 text-orange-400 hover:bg-orange-500/10 transition" />
+        </nav>
       </header>
 
       <div className="p-4">

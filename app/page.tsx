@@ -613,6 +613,12 @@ export default async function Home({
               Specs
             </Link>
             <Link
+              href="/merch"
+              className="border border-orange-500 text-orange-400 hover:bg-orange-500/10 text-xs px-3 py-1.5 rounded-lg"
+            >
+              Merch
+            </Link>
+            <Link
               href="/bot-tokens"
               className="border border-zinc-600 hover:border-orange-500 text-xs px-3 py-1.5 rounded-lg"
             >

@@ -4,6 +4,10 @@ Owned by Stem. One line per change: date, who, what, and why if it's not obvious
 
 Only Claude writes code or runs migrations (see `docs/HANDOFF.md` §7) — an entry here from a bot describes data it entered or an action it took through an existing API route, never a code or schema change.
 
+## 2026-12-20
+
+- **[Claude]** Added a public `/merch` page and a Merch tab on the customer order pages (`/order`, `/order/[slug]`), plus dashboard/customer-portal nav links. Catalog lives in `lib/merch/catalog.ts`: shirts first (Available Now · Made to Order, sizes & pricing on request, no dollar price), hats and custom powder-coated scrench holders both Coming Soon with a disabled CTA. Coming from a supplies page stores that `/order` path in sessionStorage so `/merch` can show "← Back to Supplies" without putting the secret order-link code in the merch URL.
+
 ## 2026-12-16
 
 - **[Claude]** Merged PR #139 (customer order page) and PR #138 (backstop notifier) to `main`, after applying both their migrations to production and setting `CRON_SECRET` in Vercel (Production) for the backstop cron. Both features are now live.
