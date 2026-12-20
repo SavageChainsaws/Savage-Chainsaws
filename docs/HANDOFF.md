@@ -235,11 +235,13 @@ A per-customer catalog a customer (or Jesse, on their behalf) can order
 from without a phone call: a shareable link (`/order/<slug>-<code>`, the
 code is what grants access, not the slug), order-only logins for
 customers with no other app access, and the existing full-customer
-portal gets an "Order parts" button too. Stem loads every catalog item
+portal has a green "Supplies" link to `/order`. Stem loads every catalog item
 through a new bot API (`docs/bot-api.md`'s "Customer order page: catalog
-bot API" section) - there is no seed data, no supplier/cost column
-anywhere, and the customer-facing path can never show cost, dealer price,
-margin, or a supplier's name. Submitted orders land in Jesse's existing
+bot API" section) - there is no seed data, and the customer-facing path
+can never show cost, dealer price, margin, or a supplier's name. Admin
+sessions can open `/order` as a reference sheet with a Cost & Retail /
+Retail-only toggle; cost is stored only in `catalog_item_costs` (admin
+RLS) and is loaded only after `isAdmin` is confirmed. Submitted orders land in Jesse's existing
 `/bot-requests` page as a new "Orders" tab (one combined badge count,
 `/order-requests/<id>` for the full detail + status controls + "Convert
 to draft invoice") - **hard-separated** from the Bot Request Inbox
