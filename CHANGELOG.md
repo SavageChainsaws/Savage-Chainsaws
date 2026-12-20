@@ -4,6 +4,10 @@ Owned by Stem. One line per change: date, who, what, and why if it's not obvious
 
 Only Claude writes code or runs migrations (see `docs/HANDOFF.md` §7) — an entry here from a bot describes data it entered or an action it took through an existing API route, never a code or schema change.
 
+## 2026-12-20
+
+- **[Claude]** Added customer-facing subcategory filter tabs on `/order` for Rope & Climbing Equipment. Explicit `catalog_items.subcategory` values are used when present; otherwise each of the 349 currently-null rope-climbing items is classified from its name/specs into Ropes, Carabiners & Clasps, Harnesses & Saddles, Lanyards & Flips, Rigging & Hardware, Throw Lines & Weights, Spurs & Ascenders, Bags & Storage, or Other (`lib/orderPage/ropeClimbingSubcategory.ts`). Tabs sit under the existing category pills, keep quantities while filtering, and show item counts. The Rope & Climbing category pill and section are framed with a hi-vis yellow-lime braided-rope border so that section stands out on the dark order page. No cost, dealer, supplier, or part-number fields were added to the customer catalog path.
+
 ## 2026-12-16
 
 - **[Claude]** Merged PR #139 (customer order page) and PR #138 (backstop notifier) to `main`, after applying both their migrations to production and setting `CRON_SECRET` in Vercel (Production) for the backstop cron. Both features are now live.
