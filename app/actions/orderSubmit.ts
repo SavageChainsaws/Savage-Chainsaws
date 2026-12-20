@@ -5,6 +5,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { getSessionInfo } from '@/lib/supabase/server'
 import { getDefaultTaxRatePercent, roundToCents } from '@/lib/billing'
 import { loadPricedCustomerCatalogMap } from '@/lib/orderPage/customerMarginPricing'
+import { isQuoteOnRequestPrice } from '@/lib/orderPage/pricing'
 import { checkAnomalies, loadAnomalySettings, type CurrentLine } from '@/lib/orderPage/anomaly'
 import { loadAnomalyHistory } from '@/lib/orderPage/anomalyHistory'
 import {
@@ -149,6 +150,7 @@ export async function submitOrderRequestAction(input: SubmitOrderInput): Promise
     catalogItemId: string
     name: string
     specs: string | null
+    notes: string | null
     categoryId: string
     qty: number
     unitPrice: number
@@ -168,14 +170,17 @@ export async function submitOrderRequestAction(input: SubmitOrderInput): Promise
       catalogItemId: catalogItem.catalogItemId,
       name: catalogItem.name,
       specs: catalogItem.specs,
+      notes: catalogItem.notes,
       categoryId: catalogItem.categoryId,
       qty,
       unitPrice: catalogItem.price,
-      lineTotal: roundToCents(catalogItem.price * qty),
+      lineTotal: isQuoteOnRequestPrice(catalogItem.price) ? 0 : roundToCents(catalogItem.price * qty),
     })
   }
 
-  const subtotal = roundToCents(resolvedLines.reduce((sum, l) => sum + l.lineTotal, 0))
+  const subtotal = roundToCents(
+    resolvedLines.reduce((sum, l) => (isQuoteOnRequestPrice(l.unitPrice) ? sum : sum + l.lineTotal), 0)
+  )
   const taxRatePercent = await getDefaultTaxRatePercent(admin)
   const tax = roundToCents((subtotal * taxRatePercent) / 100)
   const total = roundToCents(subtotal + tax)
@@ -242,7 +247,7 @@ export async function submitOrderRequestAction(input: SubmitOrderInput): Promise
       requestNumber,
       customerName,
       submittedBy,
-      lines: resolvedLines.map((l) => ({ sku: l.sku, name: l.name, qty: l.qty, unitPrice: l.unitPrice, lineTotal: l.lineTotal })),
+      lines: resolvedLines.map((l) => ({ sku: l.sku, name: l.name, qty: l.qty, unitPrice: l.unitPrice, lineTotal: l.lineTotal, notes: l.notes })),
       subtotal,
       taxRate: taxRatePercent,
       tax,
@@ -307,7 +312,7 @@ export async function submitOrderRequestAction(input: SubmitOrderInput): Promise
         requestNumber,
         customerName,
         submittedBy,
-        lines: resolvedLines.map((l) => ({ sku: l.sku, name: l.name, qty: l.qty, unitPrice: l.unitPrice, lineTotal: l.lineTotal })),
+        lines: resolvedLines.map((l) => ({ sku: l.sku, name: l.name, qty: l.qty, unitPrice: l.unitPrice, lineTotal: l.lineTotal, notes: l.notes })),
         subtotal,
         taxRate: taxRatePercent,
         tax,

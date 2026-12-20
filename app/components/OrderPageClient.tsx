@@ -11,7 +11,13 @@ import {
   ROPE_CLIMBING_SLUG,
 } from '@/lib/orderPage/ropeClimbingSubcategory'
 import type { AdminOrderView, OrderPageCategory, OrderPageItem } from '@/lib/orderPage/orderPageTypes'
-import { formatCostPrice, formatMargin, formatRetailPrice, isQuoteOnRequest } from '@/lib/orderPage/pricingDisplay'
+import { formatCostPrice, formatMargin } from '@/lib/orderPage/pricingDisplay'
+import {
+  formatCatalogItemPrice,
+  formatOrderLineTotal,
+  formatOrderSubtotal,
+  isQuoteOnRequestPrice,
+} from '@/lib/orderPage/pricing'
 import RopeClimbingFrame from './RopeClimbingFrame'
 
 export type { OrderPageCategory, OrderPageItem }
@@ -77,7 +83,7 @@ export default function OrderPageClient({
         .map((i) => ({ ...i, qty: qtyBySku[i.sku] })),
     [allItems, qtyBySku]
   )
-  const subtotal = useMemo(() => lines.reduce((sum, l) => sum + (isQuoteOnRequest(l.price) ? 0 : l.price * l.qty), 0), [lines])
+  const subtotalLabel = useMemo(() => formatOrderSubtotal(lines), [lines])
   const lineCount = lines.length
 
   async function handleSubmit() {
@@ -145,6 +151,9 @@ export default function OrderPageClient({
               <div className="min-w-0">
                 <p className="text-sm font-medium truncate">{l.name}</p>
                 {l.specs && <p className="text-xs text-gray-500 truncate">{l.specs}</p>}
+                {isQuoteOnRequestPrice(l.price) && (
+                  <p className="text-xs text-amber-500/80">{formatCatalogItemPrice(l.price, l.notes)}</p>
+                )}
                 {showInternalPricing && (
                   <p className="text-[11px] text-amber-400 mt-1">
                     Cost {formatCostPrice(adminView?.costsBySku[l.sku])} · Margin {formatMargin(l.price, adminView?.costsBySku[l.sku])}
@@ -153,17 +162,17 @@ export default function OrderPageClient({
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <QtyStepper qty={l.qty} onChange={(q) => setQty(l.sku, q)} />
-                <span className="text-sm w-20 text-right">
-                  {isQuoteOnRequest(l.price) ? 'Quote' : `$${(l.price * l.qty).toFixed(2)}`}
+                <span className={`text-sm text-right ${isQuoteOnRequestPrice(l.price) ? 'max-w-[7.5rem] leading-snug text-amber-400' : 'w-20'}`}>
+                  {formatOrderLineTotal(l.price, l.qty)}
                 </span>
               </div>
             </div>
           ))}
 
           {lines.length > 0 && (
-            <div className="flex items-center justify-between pt-2 border-t border-zinc-800 text-sm">
+            <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-800 text-sm">
               <span className="text-gray-400">Estimated subtotal</span>
-              <span className="font-semibold">${subtotal.toFixed(2)}</span>
+              <span className="font-semibold text-right">{subtotalLabel}</span>
             </div>
           )}
 
@@ -432,6 +441,8 @@ function ItemCard({
   showInternalPricing: boolean
   hideQty: boolean
 }) {
+  const quoteOnRequest = isQuoteOnRequestPrice(item.price)
+  const retailLabel = formatCatalogItemPrice(item.price, item.notes)
   return (
     <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden flex flex-col">
       <button onClick={onOpenImage} className="aspect-square bg-zinc-800 flex items-center justify-center" aria-label={`View photo of ${item.name}`}>
@@ -445,15 +456,19 @@ function ItemCard({
       <div className="p-2.5 flex-1 flex flex-col gap-1.5">
         <p className="text-xs font-medium leading-snug line-clamp-2">{item.name}</p>
         {item.specs && <p className="text-[11px] text-gray-500 line-clamp-1">{item.specs}</p>}
-        {item.notes && <p className="text-[11px] text-amber-500/80 line-clamp-2">{item.notes}</p>}
+        {item.notes && !quoteOnRequest && (
+          <p className="text-[11px] text-amber-500/80 line-clamp-2">{item.notes}</p>
+        )}
         {showInternalPricing ? (
           <div className="mt-auto space-y-0.5 text-[11px]">
             <p className="text-amber-300">Cost {formatCostPrice(cost)}</p>
-            <p className="text-sm font-semibold text-white">Retail {formatRetailPrice(item.price)}</p>
+            <p className={`font-semibold text-white ${quoteOnRequest ? 'text-[11px] leading-snug' : 'text-sm'}`}>Retail {retailLabel}</p>
             <p className="text-gray-400">Margin {formatMargin(item.price, cost)}</p>
           </div>
         ) : (
-          <p className="text-sm font-semibold mt-auto">{formatRetailPrice(item.price)}</p>
+          <p className={`mt-auto ${quoteOnRequest ? 'text-[11px] text-amber-500/80 leading-snug' : 'text-sm font-semibold'}`}>
+            {retailLabel}
+          </p>
         )}
         {!hideQty && <QtyStepper qty={qty} onChange={onChangeQty} compact />}
       </div>
@@ -517,6 +532,9 @@ function Lightbox({
 
   if (!item) return null
 
+  const quoteOnRequest = isQuoteOnRequestPrice(item.price)
+  const retailLabel = formatCatalogItemPrice(item.price, item.notes)
+
   return (
     <div
       className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
@@ -544,11 +562,11 @@ function Lightbox({
         {showInternalPricing ? (
           <div className="space-y-1">
             <p className="text-amber-300 text-sm">Cost {formatCostPrice(cost)}</p>
-            <p className="text-white font-semibold">Retail {formatRetailPrice(item.price)}</p>
+            <p className={quoteOnRequest ? 'text-amber-400 text-sm' : 'text-white font-semibold'}>Retail {retailLabel}</p>
             <p className="text-gray-400 text-sm">Margin {formatMargin(item.price, cost)}</p>
           </div>
         ) : (
-          <p className="text-white font-semibold">{formatRetailPrice(item.price)}</p>
+          <p className={quoteOnRequest ? 'text-amber-400 text-sm' : 'text-white font-semibold'}>{retailLabel}</p>
         )}
       </div>
     </div>
