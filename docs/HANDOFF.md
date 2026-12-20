@@ -229,6 +229,16 @@ to production 2026-12-15 - the whole lifecycle was live-tested via SQL
 done, comment-refused-once-closed) before PR #137 merged.** Stem's token
 generated at `/bot-tokens` the same day.
 
+## Merch page (added 2026-12-20)
+
+Public shop page at `/merch` (shareable on its own). The customer order
+pages (`/order` and `/order/<slug>-<code>`) have a Merch tab; opening it
+from supplies shows "← Back to Supplies" on `/merch`. The lineup is a
+typed list in `lib/merch/catalog.ts` — swap photos, copy, or a real
+price label there when they're ready. Shirts are available made to
+order (sizes & pricing on request, no dollar amount). Hats and custom
+powder-coated scrench holders are Coming Soon.
+
 ## Customer order page (added 2026-12-15, migration applied 2026-12-16)
 
 A per-customer catalog a customer (or Jesse, on their behalf) can order
@@ -260,7 +270,12 @@ on the existing order request at $0 until Jesse prices them; a standalone
 `/upgrades` visit emails Jesse a quote inquiry with the customer's name
 and contact details. A pure, explainable anomaly
 checker (no ML) flags an unusually large order for Jesse to double-check
-before it ships - it never blocks anything.
+before it ships - it never blocks anything. The Rope & Climbing
+Equipment section on `/order` also has subcategory filter tabs: an
+explicit `catalog_items.subcategory` is used when set, otherwise the
+item is classified from its name/specs (`lib/orderPage/ropeClimbingSubcategory.ts`).
+That section is framed with a hi-vis yellow-lime braided-rope border so
+it stands out from the other catalog categories.
 
 **Migration (`supabase/migrations/20261216001018_customer_order_page.sql`,
 renamed from `20261215210000_...` to match the version Supabase actually

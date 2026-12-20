@@ -5,8 +5,22 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { submitOrderRequestAction, type OrderAccessInput } from '../actions/orderSubmit'
 import UpgradesCalloutBanner from './UpgradesCalloutBanner'
+import MerchNavLink from './MerchNavLink'
+import {
+  ALL_SUBCATEGORY_ID,
+  buildSubcategoryTabs,
+  itemMatchesSubcategory,
+  ROPE_CLIMBING_SLUG,
+} from '@/lib/orderPage/ropeClimbingSubcategory'
 import type { AdminOrderView, OrderPageCategory, OrderPageItem } from '@/lib/orderPage/orderPageTypes'
-import { formatCostPrice, formatMargin, formatRetailPrice, isQuoteOnRequest } from '@/lib/orderPage/pricingDisplay'
+import { formatCostPrice, formatMargin } from '@/lib/orderPage/pricingDisplay'
+import {
+  formatCatalogItemPrice,
+  formatOrderLineTotal,
+  formatOrderSubtotal,
+  isQuoteOnRequestPrice,
+} from '@/lib/orderPage/pricing'
+import RopeClimbingFrame from './RopeClimbingFrame'
 
 export type { OrderPageCategory, OrderPageItem }
 
@@ -30,6 +44,7 @@ export default function OrderPageClient({
   const isAdminView = !!adminView
   const isReferenceOnly = access.kind === 'admin'
   const [activeCategory, setActiveCategory] = useState(categories[0]?.slug ?? '')
+  const [activeSubcategory, setActiveSubcategory] = useState(ALL_SUBCATEGORY_ID)
   const [qtyBySku, setQtyBySku] = useState<Record<string, number>>({})
   const [lightboxSku, setLightboxSku] = useState<string | null>(null)
   const [view, setView] = useState<'browse' | 'review' | 'done'>('browse')
@@ -43,6 +58,23 @@ export default function OrderPageClient({
   const showInternalPricing = isAdminView && pricingMode === 'cost-retail'
   const allItems = useMemo(() => categories.flatMap((c) => c.items), [categories])
   const currentCategory = categories.find((c) => c.slug === activeCategory) ?? categories[0]
+  const subcategoryTabs = useMemo(
+    () => (currentCategory ? buildSubcategoryTabs(currentCategory.items, currentCategory.slug) : []),
+    [currentCategory]
+  )
+  const visibleItems = useMemo(() => {
+    if (!currentCategory) return []
+    if (subcategoryTabs.length === 0) return currentCategory.items
+    return currentCategory.items.filter((item) =>
+      itemMatchesSubcategory(item, currentCategory.slug, activeSubcategory)
+    )
+  }, [currentCategory, subcategoryTabs.length, activeSubcategory])
+
+  const selectCategory = useCallback((slug: string) => {
+    setActiveCategory(slug)
+    setActiveSubcategory(ALL_SUBCATEGORY_ID)
+    setLightboxSku(null)
+  }, [])
 
   const setQty = useCallback((sku: string, qty: number) => {
     setQtyBySku((prev) => ({ ...prev, [sku]: Math.max(0, Math.min(999, qty)) }))
@@ -55,7 +87,7 @@ export default function OrderPageClient({
         .map((i) => ({ ...i, qty: qtyBySku[i.sku] })),
     [allItems, qtyBySku]
   )
-  const subtotal = useMemo(() => lines.reduce((sum, l) => sum + (isQuoteOnRequest(l.price) ? 0 : l.price * l.qty), 0), [lines])
+  const subtotalLabel = useMemo(() => formatOrderSubtotal(lines), [lines])
   const lineCount = lines.length
 
   async function handleSubmit() {
@@ -121,6 +153,9 @@ export default function OrderPageClient({
               <div className="min-w-0">
                 <p className="text-sm font-medium truncate">{l.name}</p>
                 {l.specs && <p className="text-xs text-gray-500 truncate">{l.specs}</p>}
+                {isQuoteOnRequestPrice(l.price) && (
+                  <p className="text-xs text-amber-500/80">{formatCatalogItemPrice(l.price, l.notes)}</p>
+                )}
                 {showInternalPricing && (
                   <p className="text-[11px] text-amber-400 mt-1">
                     Cost {formatCostPrice(adminView?.costsBySku[l.sku])} · Margin {formatMargin(l.price, adminView?.costsBySku[l.sku])}
@@ -129,17 +164,17 @@ export default function OrderPageClient({
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <QtyStepper qty={l.qty} onChange={(q) => setQty(l.sku, q)} />
-                <span className="text-sm w-20 text-right">
-                  {isQuoteOnRequest(l.price) ? 'Quote' : `$${(l.price * l.qty).toFixed(2)}`}
+                <span className={`text-sm text-right ${isQuoteOnRequestPrice(l.price) ? 'max-w-[7.5rem] leading-snug text-amber-400' : 'w-20'}`}>
+                  {formatOrderLineTotal(l.price, l.qty)}
                 </span>
               </div>
             </div>
           ))}
 
           {lines.length > 0 && (
-            <div className="flex items-center justify-between pt-2 border-t border-zinc-800 text-sm">
+            <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-800 text-sm">
               <span className="text-gray-400">Estimated subtotal</span>
-              <span className="font-semibold">${subtotal.toFixed(2)}</span>
+              <span className="font-semibold text-right">{subtotalLabel}</span>
             </div>
           )}
 
@@ -193,19 +228,54 @@ export default function OrderPageClient({
             </Link>
           )}
         </div>
-        {categories.length > 0 && (
-          <nav className="flex gap-2 overflow-x-auto px-4 pb-3 no-scrollbar">
-            {categories.map((c) => (
-              <button
-                key={c.slug}
-                onClick={() => setActiveCategory(c.slug)}
-                className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition ${
-                  c.slug === activeCategory ? 'bg-orange-600 border-orange-600 text-white' : 'border-zinc-700 text-gray-300'
-                }`}
-              >
-                {c.name}
-              </button>
-            ))}
+        <nav className="flex gap-2 overflow-x-auto px-4 pb-3 no-scrollbar">
+          {categories.map((c) => (
+            <button
+              key={c.slug}
+              type="button"
+              onClick={() => selectCategory(c.slug)}
+              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition ${
+                c.slug === ROPE_CLIMBING_SLUG
+                  ? c.slug === activeCategory
+                    ? 'rope-climbing-tab-active'
+                    : 'rope-climbing-tab'
+                  : c.slug === activeCategory
+                    ? 'bg-orange-600 border-orange-600 text-white'
+                    : 'border-zinc-700 text-gray-300'
+              }`}
+            >
+              {c.name}
+            </button>
+          ))}
+          <MerchNavLink className="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-orange-500 text-orange-400 hover:bg-orange-500/10 transition" />
+        </nav>
+        {subcategoryTabs.length > 0 && (
+          <nav
+            aria-label="Filter by equipment type"
+            className="flex gap-2 overflow-x-auto sm:flex-wrap px-4 pb-3 no-scrollbar"
+          >
+            {subcategoryTabs.map((tab) => {
+              const selected = tab.id === activeSubcategory
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => {
+                    setActiveSubcategory(tab.id)
+                    setLightboxSku(null)
+                  }}
+                  className={`shrink-0 min-h-9 px-3 py-2 rounded-full text-xs font-medium border transition ${
+                    selected
+                      ? 'bg-[#f05100] border-[#f05100] text-white'
+                      : 'border-zinc-700 bg-zinc-900 text-gray-300'
+                  }`}
+                >
+                  {tab.label}
+                  <span className={selected ? 'text-white/80' : 'text-gray-500'}> {tab.count}</span>
+                </button>
+              )
+            })}
           </nav>
         )}
       </header>
@@ -217,9 +287,37 @@ export default function OrderPageClient({
           <p className="text-center text-gray-500 py-16">No items available yet. Contact Savage Chainsaws.</p>
         ) : !currentCategory || currentCategory.items.length === 0 ? (
           <p className="text-center text-gray-500 py-16">No items yet in this category.</p>
+        ) : currentCategory.slug === ROPE_CLIMBING_SLUG ? (
+          <RopeClimbingFrame>
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#eaff55]">
+                {currentCategory.name}
+              </p>
+              {visibleItems.length === 0 ? (
+                <p className="text-center text-gray-500 py-16">No items in this equipment type.</p>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {visibleItems.map((item) => (
+                    <ItemCard
+                      key={item.sku}
+                      item={item}
+                      qty={qtyBySku[item.sku] || 0}
+                      onChangeQty={(q) => setQty(item.sku, q)}
+                      onOpenImage={() => setLightboxSku(item.sku)}
+                      cost={showInternalPricing ? adminView?.costsBySku[item.sku] : undefined}
+                      showInternalPricing={showInternalPricing}
+                      hideQty={isReferenceOnly}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </RopeClimbingFrame>
+        ) : visibleItems.length === 0 ? (
+          <p className="text-center text-gray-500 py-16">No items in this equipment type.</p>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {currentCategory.items.map((item) => (
+            {visibleItems.map((item) => (
               <ItemCard
                 key={item.sku}
                 item={item}
@@ -248,7 +346,7 @@ export default function OrderPageClient({
 
       {lightboxSku && (
         <Lightbox
-          items={currentCategory?.items ?? []}
+          items={visibleItems}
           activeSku={lightboxSku}
           onChangeSku={setLightboxSku}
           onClose={() => setLightboxSku(null)}
@@ -345,6 +443,8 @@ function ItemCard({
   showInternalPricing: boolean
   hideQty: boolean
 }) {
+  const quoteOnRequest = isQuoteOnRequestPrice(item.price)
+  const retailLabel = formatCatalogItemPrice(item.price, item.notes)
   return (
     <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden flex flex-col">
       <button onClick={onOpenImage} className="aspect-square bg-zinc-800 flex items-center justify-center" aria-label={`View photo of ${item.name}`}>
@@ -358,15 +458,19 @@ function ItemCard({
       <div className="p-2.5 flex-1 flex flex-col gap-1.5">
         <p className="text-xs font-medium leading-snug line-clamp-2">{item.name}</p>
         {item.specs && <p className="text-[11px] text-gray-500 line-clamp-1">{item.specs}</p>}
-        {item.notes && <p className="text-[11px] text-amber-500/80 line-clamp-2">{item.notes}</p>}
+        {item.notes && !quoteOnRequest && (
+          <p className="text-[11px] text-amber-500/80 line-clamp-2">{item.notes}</p>
+        )}
         {showInternalPricing ? (
           <div className="mt-auto space-y-0.5 text-[11px]">
             <p className="text-amber-300">Cost {formatCostPrice(cost)}</p>
-            <p className="text-sm font-semibold text-white">Retail {formatRetailPrice(item.price)}</p>
+            <p className={`font-semibold text-white ${quoteOnRequest ? 'text-[11px] leading-snug' : 'text-sm'}`}>Retail {retailLabel}</p>
             <p className="text-gray-400">Margin {formatMargin(item.price, cost)}</p>
           </div>
         ) : (
-          <p className="text-sm font-semibold mt-auto">{formatRetailPrice(item.price)}</p>
+          <p className={`mt-auto ${quoteOnRequest ? 'text-[11px] text-amber-500/80 leading-snug' : 'text-sm font-semibold'}`}>
+            {retailLabel}
+          </p>
         )}
         {!hideQty && <QtyStepper qty={qty} onChange={onChangeQty} compact />}
       </div>
@@ -430,6 +534,9 @@ function Lightbox({
 
   if (!item) return null
 
+  const quoteOnRequest = isQuoteOnRequestPrice(item.price)
+  const retailLabel = formatCatalogItemPrice(item.price, item.notes)
+
   return (
     <div
       className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
@@ -457,11 +564,11 @@ function Lightbox({
         {showInternalPricing ? (
           <div className="space-y-1">
             <p className="text-amber-300 text-sm">Cost {formatCostPrice(cost)}</p>
-            <p className="text-white font-semibold">Retail {formatRetailPrice(item.price)}</p>
+            <p className={quoteOnRequest ? 'text-amber-400 text-sm' : 'text-white font-semibold'}>Retail {retailLabel}</p>
             <p className="text-gray-400 text-sm">Margin {formatMargin(item.price, cost)}</p>
           </div>
         ) : (
-          <p className="text-white font-semibold">{formatRetailPrice(item.price)}</p>
+          <p className={quoteOnRequest ? 'text-amber-400 text-sm' : 'text-white font-semibold'}>{retailLabel}</p>
         )}
       </div>
     </div>

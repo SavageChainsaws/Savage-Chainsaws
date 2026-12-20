@@ -18,6 +18,60 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hi-vis climbing-rope trim for the Rope & Climbing category pill.
+   A repeating diagonal braid reads as twisted rope without wrapping
+   every product card in the same treatment. */
+.rope-climbing-tab {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#18181b, #18181b) padding-box,
+    repeating-linear-gradient(
+      45deg,
+      #f4ff8a 0 3px,
+      #dcff2a 3px 6px,
+      #a8d400 6px 9px,
+      #eaff55 9px 12px
+    )
+    border-box;
+  color: #eaff55;
+}
+.rope-climbing-tab-active {
+  background:
+    linear-gradient(#f05100, #f05100) padding-box,
+    repeating-linear-gradient(
+      45deg,
+      #f4ff8a 0 3px,
+      #dcff2a 3px 6px,
+      #a8d400 6px 9px,
+      #eaff55 9px 12px
+    )
+    border-box;
+  color: #fff;
+}
+
+.rope-climbing-frame {
+  border: 12px solid transparent;
+  border-image-source: url('/images/hivis-rope-braid.svg');
+  border-image-slice: 16;
+  border-image-width: 12px;
+  border-image-repeat: round;
+  background: #000;
+  padding: 0.75rem;
+}
+@media (min-width: 640px) {
+  .rope-climbing-frame {
+    padding: 1rem;
+  }
+}
+
 /* Brief "Saved" confirmation after a form submits - holds visible, then
    fades. Driven by a key remount (see NotesForm) rather than a JS timer. */
 @keyframes fade-out-delayed {

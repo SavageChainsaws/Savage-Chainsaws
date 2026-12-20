@@ -1,7 +1,21 @@
 import { escapeHtml } from '@/lib/text'
 import type { LineFlag } from './anomaly'
+import {
+  formatCatalogItemPrice,
+  formatOrderLineTotal,
+  formatOrderSubtotal,
+  isQuoteOnRequestPrice,
+} from './pricing'
 
-export type NotifyLine = { sku: string; name: string; qty: number; unitPrice: number; lineTotal: number; quoteOnRequest?: boolean }
+export type NotifyLine = {
+  sku: string
+  name: string
+  qty: number
+  unitPrice: number
+  lineTotal: number
+  notes?: string | null
+  quoteOnRequest?: boolean
+}
 
 export type OrderNotifyInput = {
   requestNumber: string
@@ -16,32 +30,36 @@ export type OrderNotifyInput = {
   detailUrl: string
 }
 
+function lineIsQuoted(line: NotifyLine): boolean {
+  return !!line.quoteOnRequest || isQuoteOnRequestPrice(line.unitPrice)
+}
+
 // Every customer-supplied string (submittedBy, customerNotes, a line
 // name) is escaped here, individually, right where it's interpolated -
 // never trust that it was already safe. No markdown or rich rendering at
 // all, just escaped plain text in a plain table, per spec 7.1's "render
 // customer text as escaped plain text everywhere" rule.
 export function buildOrderNotifyEmail(input: OrderNotifyInput): { subject: string; html: string } {
-  const hasQuoteItems = input.lines.some((l) => l.quoteOnRequest)
-  const quoteOnly = hasQuoteItems && input.lines.every((l) => l.quoteOnRequest)
-  const subject = quoteOnly
-    ? `New quote request ${input.requestNumber} from ${input.customerName}`
-    : `New order request ${input.requestNumber} from ${input.customerName} ($${input.total.toFixed(2)} est.)`
+  const pricedLines = input.lines.map((l) => ({ price: lineIsQuoted(l) ? 0 : l.unitPrice, qty: l.qty }))
+  const subtotalLabel = formatOrderSubtotal(pricedLines)
+  const quoteOnly = input.lines.length > 0 && input.lines.every((l) => lineIsQuoted(l))
+  const mixedQuote = input.lines.some((l) => lineIsQuoted(l)) && !quoteOnly
+  const totalLabel = quoteOnly
+    ? formatOrderSubtotal(pricedLines)
+    : mixedQuote
+      ? `$${input.total.toFixed(2)} (+ quoted items)`
+      : `$${input.total.toFixed(2)}`
+  const subject = `New order request ${input.requestNumber} from ${input.customerName} (${quoteOnly ? totalLabel : `$${input.total.toFixed(2)} est.`}${mixedQuote ? ' + quoted items' : ''})`
   const html = `
     <h2>${quoteOnly ? 'New quote request' : 'New order request'} ${escapeHtml(input.requestNumber)}</h2>
     <p><strong>Customer:</strong> ${escapeHtml(input.customerName)}</p>
     <p><strong>Submitted by:</strong> ${escapeHtml(input.submittedBy)}</p>
     ${renderLineItemsTable(input.lines)}
-    ${
-      quoteOnly
-        ? '<p>Upgrade items are quoted on request. No estimated total is included.</p>'
-        : `<p>
-      Estimated subtotal: $${input.subtotal.toFixed(2)}<br/>
-      Estimated tax (${input.taxRate}%): $${input.tax.toFixed(2)}<br/>
-      <strong>Estimated total: $${input.total.toFixed(2)}</strong>
-      ${hasQuoteItems ? '<br/>Upgrade items are quoted on request and are not included in the estimated total.' : ''}
-    </p>`
-    }
+    <p>
+      Estimated subtotal: ${escapeHtml(subtotalLabel)}<br/>
+      Estimated tax (${input.taxRate}%): ${quoteOnly ? 'Quoted on request' : `$${input.tax.toFixed(2)}`}<br/>
+      <strong>Estimated total: ${escapeHtml(totalLabel)}</strong>
+    </p>
     ${input.customerNotes ? `<p><strong>Customer notes:</strong> ${escapeHtml(input.customerNotes)}</p>` : ''}
     <p><a href="${escapeHtml(input.detailUrl)}">View this order request</a></p>
   `
@@ -66,10 +84,11 @@ export function buildFlaggedOrderNotifyEmail(input: FlaggedOrderNotifyInput): { 
 
 function renderLineItemsTable(lines: NotifyLine[]): string {
   const rows = lines
-    .map(
-      (l) =>
-        `<tr><td>${escapeHtml(l.sku)}</td><td>${escapeHtml(l.name)}</td><td>${l.qty}</td><td>${l.quoteOnRequest ? 'Quote on request' : `$${l.unitPrice.toFixed(2)}`}</td><td>${l.quoteOnRequest ? 'Quote on request' : `$${l.lineTotal.toFixed(2)}`}</td></tr>`
-    )
+    .map((l) => {
+      const unit = lineIsQuoted(l) ? formatCatalogItemPrice(0, l.notes) : formatCatalogItemPrice(l.unitPrice, l.notes)
+      const total = lineIsQuoted(l) ? formatOrderLineTotal(0, l.qty) : formatOrderLineTotal(l.unitPrice, l.qty)
+      return `<tr><td>${escapeHtml(l.sku)}</td><td>${escapeHtml(l.name)}</td><td>${l.qty}</td><td>${escapeHtml(unit)}</td><td>${escapeHtml(total)}</td></tr>`
+    })
     .join('')
   return `<table border="1" cellpadding="6" cellspacing="0"><thead><tr><th>SKU</th><th>Item</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr></thead><tbody>${rows}</tbody></table>`
 }

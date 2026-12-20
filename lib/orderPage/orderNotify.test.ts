@@ -37,6 +37,40 @@ describe('buildOrderNotifyEmail', () => {
     expect(html).not.toContain('Customer notes')
   })
 
+  it('never prints $0.00 for a price === 0 line and excludes it from the subtotal', () => {
+    const { subject, html } = buildOrderNotifyEmail({
+      ...baseInput,
+      lines: [
+        { sku: 'CR-001', name: 'Climbing rope', qty: 2, unitPrice: 24.99, lineTotal: 49.98 },
+        { sku: 'MT-043', name: 'Quote item', qty: 1, unitPrice: 0, lineTotal: 0, notes: 'Prices and quantities upon request.' },
+      ],
+      subtotal: 49.98,
+      tax: 3.25,
+      total: 53.23,
+    })
+    expect(html).not.toContain('$0.00')
+    expect(html).toContain('Prices and quantities upon request.')
+    expect(html).toContain('Quote on request')
+    expect(html).toContain('$49.98 (+ quoted items)')
+    expect(subject).toContain('+ quoted items')
+  })
+
+  it('shows Quoted on request when every line is price === 0', () => {
+    const { subject, html } = buildOrderNotifyEmail({
+      ...baseInput,
+      lines: [{ sku: 'MT-043', name: 'Quote item', qty: 2, unitPrice: 0, lineTotal: 0 }],
+      subtotal: 0,
+      tax: 0,
+      total: 0,
+    })
+    expect(html).toContain('Price upon request')
+    expect(html).toContain('Quote on request')
+    expect(html).toContain('Quoted on request')
+    expect(html).not.toContain('$0.00')
+    expect(subject).toContain('Quoted on request')
+    expect(subject).not.toContain('$0.00')
+  })
+
   it('labels quote-on-request upgrade lines without inventing a price', () => {
     const { subject, html } = buildOrderNotifyEmail({
       ...baseInput,
@@ -45,9 +79,10 @@ describe('buildOrderNotifyEmail', () => {
       tax: 0,
       total: 0,
     })
-    expect(subject).toContain('quote request')
+    expect(subject).toContain('Quoted on request')
     expect(html).toContain('Quote on request')
-    expect(html).toContain('No estimated total is included')
+    expect(html).toContain('Quoted on request')
+    expect(html).not.toContain('$0.00')
   })
 })
 
