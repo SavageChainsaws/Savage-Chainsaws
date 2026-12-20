@@ -4,7 +4,12 @@ Owned by Stem. One line per change: date, who, what, and why if it's not obvious
 
 Only Claude writes code or runs migrations (see `docs/HANDOFF.md` §7) — an entry here from a bot describes data it entered or an action it took through an existing API route, never a code or schema change.
 
+## 2026-12-20
+
+- **[Cursor]** Added a green Supplies link on the customer portal and admin dashboard, and an admin-only Cost & Retail / Retail-only toggle on `/order`. Cost figures load only after `getSessionInfo().isAdmin`; public `/order/<slug>-<code>` and customer/order-user sessions still receive retail prices only. Dealer cost is stored in a new admin-only `catalog_item_costs` table (`supabase/migrations/20261220040000_catalog_item_costs.sql`, **not applied to production — needs Jesse's go-ahead**). Until costs are loaded, Cost & Retail mode shows "Cost not on file" rather than inventing a number.
+
 ## 2026-12-16
+
 
 - **[Claude]** Merged PR #139 (customer order page) and PR #138 (backstop notifier) to `main`, after applying both their migrations to production and setting `CRON_SECRET` in Vercel (Production) for the backstop cron. Both features are now live.
 - **[Claude]** Applied `20261216001237_bot_request_notifications.sql` to production (renamed from `20261215190000_...` to match the version Supabase actually recorded). Live-tested `claim_bot_request_notification()` directly: first claim succeeds, a second claim within the renotify window correctly returns `false`, and a claim past the window (confirmed in a separate transaction, since `now()` is frozen within one multi-statement call) correctly returns `true` - cleaned up the throwaway row after. Security advisor shows nothing new from this migration.
