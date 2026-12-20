@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { submitOrderRequestAction, type OrderAccessInput } from '../actions/orderSubmit'
 import { submitPublicCatalogRequestAction } from '../actions/publicCatalogSubmit'
+import UpgradesCalloutBanner from './UpgradesCalloutBanner'
 import MerchNavLink from './MerchNavLink'
 import {
   ALL_SUBCATEGORY_ID,
@@ -33,12 +34,14 @@ export default function OrderPageClient({
   customerName,
   categories,
   access,
+  upgradesHref,
   adminView,
   banner,
 }: {
   customerName: string
   categories: OrderPageCategory[]
   access: OrderAccessContext
+  upgradesHref?: string
   adminView?: AdminOrderView
   banner?: string
 }) {
@@ -255,7 +258,6 @@ export default function OrderPageClient({
             className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm min-h-[80px]"
           />
 
-          {/* Honeypot - hidden from real visitors via CSS, never via display:none (which some bots skip), left unlabeled so autofill doesn't fill it. */}
           <input
             id="order-honeypot"
             name="company"
@@ -353,6 +355,8 @@ export default function OrderPageClient({
           </nav>
         )}
       </header>
+
+      {upgradesHref ? <UpgradesCalloutBanner href={upgradesHref} /> : null}
 
       <div className="p-4">
         {categories.length === 0 ? (

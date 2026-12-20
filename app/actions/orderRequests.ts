@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation'
 import { getSessionInfo } from '@/lib/supabase/server'
 import { renderInvoicePdf } from '@/lib/invoicePdf'
 import { computeInvoiceBilling, getDefaultTaxRatePercent, roundToCents } from '@/lib/billing'
+import { isUpgradeSku } from '@/lib/orderPage/chainsawUpgradesShared'
 
 type ActionState = { success: boolean; message: string } | null
 
@@ -135,7 +136,7 @@ export async function convertOrderRequestToInvoiceAction(_prevState: ActionState
   try {
     const { data: items } = await supabase
       .from('order_request_items')
-      .select('name, specs, qty, unit_price, line_total')
+      .select('sku, name, specs, qty, unit_price, line_total')
       .eq('order_request_id', orderRequestId)
     const { data: customer } = claimed.customer_id
       ? await supabase
@@ -149,9 +150,13 @@ export async function convertOrderRequestToInvoiceAction(_prevState: ActionState
     // present, to disambiguate the same name at a different size/length -
     // never a supplier name or part number, which these tables don't even
     // store), qty, and the snapshot unit price baked into line_total.
+    const quoteItems = (items || []).filter((i) => isUpgradeSku(i.sku))
+    if (quoteItems.length > 0 && quoteItems.length === (items || []).length) {
+      throw new Error('This request is a chainsaw upgrade quote. Price the items before converting to an invoice.')
+    }
     const lineItems = (items || []).map((i) => ({
-      description: i.specs ? `${i.name} (${i.specs})${i.qty !== 1 ? ` x${i.qty}` : ''}` : `${i.name}${i.qty !== 1 ? ` x${i.qty}` : ''}`,
-      amount: Number(i.line_total) || 0,
+      description: `${i.specs ? `${i.name} (${i.specs})` : i.name}${i.qty !== 1 ? ` x${i.qty}` : ''}${isUpgradeSku(i.sku) ? ' — quote on request' : ''}`,
+      amount: isUpgradeSku(i.sku) ? 0 : Number(i.line_total) || 0,
     }))
     if (lineItems.length === 0) throw new Error('This order request has no line items to convert.')
 

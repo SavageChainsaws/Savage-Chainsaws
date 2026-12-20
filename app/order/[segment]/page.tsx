@@ -16,6 +16,7 @@ import {
   FAILED_CODE_LOOKUP_WINDOW_MINUTES,
 } from '@/lib/orderPage/publicRateLimit'
 import OrderPageClient from '@/app/components/OrderPageClient'
+import { upgradesHrefForReturnPath } from '@/lib/orderPage/upgradeReturnPath'
 
 export const metadata = {
   title: 'Order - Savage Chainsaws',
@@ -73,6 +74,7 @@ export default async function OrderLinkPage({ params }: { params: Promise<{ segm
       categories={pageCategories}
       access={{ kind: 'link', linkId: access.linkId }}
       adminView={adminView}
+      upgradesHref={upgradesHrefForReturnPath(`/order/${segment}`)}
     />
   )
 }

@@ -258,7 +258,17 @@ to draft invoice") - **hard-separated** from the Bot Request Inbox
 tables: no FK/trigger/view/union between `order_requests` and
 `bot_requests`, and none of the four `claude_*` functions or any bot API
 route can ever read an order (regression-tested,
-`lib/orderPage/hardSeparation.test.ts`). A pure, explainable anomaly
+`lib/orderPage/hardSeparation.test.ts`). **Chainsaw Upgrades** now live on their own page at `/upgrades`
+(STIHL / Echo make → model → compatible upgrades from
+`data/chainsaw-upgrades-stihl-echo.json`). Jess can text `/upgrades`
+directly. From a supplies order page the customer uses a pulsing callout
+that preserves a "Back to Supplies" return path (`/upgrades?from=/order/...`
+or `/order/<link>/upgrades`). Photos and specs only, never a price or
+supplier brand name, with "Prices upon request for build." shown when a
+customer opens an item. Quote lines from an order-link visit are stored
+on the existing order request at $0 until Jesse prices them; a standalone
+`/upgrades` visit emails Jesse a quote inquiry with the customer's name
+and contact details. A pure, explainable anomaly
 checker (no ML) flags an unusually large order for Jesse to double-check
 before it ships - it never blocks anything. The Rope & Climbing
 Equipment section on `/order` also has subcategory filter tabs: an
@@ -275,7 +285,9 @@ backfills it from existing customer assignments. Custom fleet pricing
 still lives only on `customer_catalog_items` and is reached only through
 that customer's `/order/[slug]` link. Public visitors can submit a
 rate-limited parts request (`submitted_via = 'catalog'`, no customer
-profile). Quote-on-request items never display `$0.00`.
+profile). Quote-on-request items never display `$0.00`. `/catalog` does
+not show the Chainsaw Upgrades callout, because that banner names a
+supplier.
 
 **Migration (`supabase/migrations/20261216001018_customer_order_page.sql`,
 renamed from `20261215210000_...` to match the version Supabase actually

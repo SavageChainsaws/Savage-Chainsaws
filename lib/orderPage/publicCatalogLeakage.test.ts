@@ -32,6 +32,11 @@ describe('public retail catalog never leaks supplier or cost data', () => {
     expect(page).not.toMatch(/adminView=/)
   })
 
+  it('the public catalog page never shows the upgrades callout, which names a supplier', () => {
+    const page = readFileSync(join(REPO_ROOT, 'app/catalog/page.tsx'), 'utf8')
+    expect(page).not.toMatch(/upgradesHref|UpgradesCalloutBanner|westcoast/i)
+  })
+
   it('the public submit action recomputes prices from the retail catalog map, never from the browser payload', () => {
     const content = readFileSync(join(REPO_ROOT, 'app/actions/publicCatalogSubmit.ts'), 'utf8')
     expect(content).toMatch(/loadRetailCatalogMap/)

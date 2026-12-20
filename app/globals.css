@@ -96,3 +96,45 @@ body {
 .animate-approval-pulse {
   animation: approval-pulse 2s ease-out infinite;
 }
+
+/* Specialty callout on the supplies order page. The glow and CTA pulse
+   stay well under the 3Hz photosensitive threshold, and both stop when
+   the visitor prefers reduced motion. */
+@keyframes upgrades-callout-pulse {
+  0%, 100% {
+    border-color: #f05100;
+    box-shadow: 0 0 0 0 rgba(240, 81, 0, 0.95), 0 0 18px 2px rgba(240, 81, 0, 0.55);
+  }
+  50% {
+    border-color: #ffb347;
+    box-shadow: 0 0 0 8px rgba(255, 179, 71, 0.35), 0 0 34px 8px rgba(240, 81, 0, 0.95);
+  }
+}
+@keyframes upgrades-cta-pulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.04); filter: brightness(1.18); }
+}
+@keyframes upgrades-dot-ping {
+  0% { transform: scale(1); opacity: 0.95; }
+  70%, 100% { transform: scale(2.1); opacity: 0; }
+}
+.animate-upgrades-callout-pulse {
+  animation: upgrades-callout-pulse 1.6s ease-in-out infinite;
+}
+.animate-upgrades-cta-pulse {
+  animation: upgrades-cta-pulse 1.6s ease-in-out infinite;
+}
+.animate-upgrades-dot-ping {
+  animation: upgrades-dot-ping 1.6s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-upgrades-callout-pulse,
+  .animate-upgrades-cta-pulse,
+  .animate-upgrades-dot-ping {
+    animation: none;
+  }
+  .animate-upgrades-callout-pulse {
+    border-color: #f05100;
+    box-shadow: 0 0 22px 4px rgba(240, 81, 0, 0.8);
+  }
+}
