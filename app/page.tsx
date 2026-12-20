@@ -596,9 +596,9 @@ export default async function Home({
             </Link>
             <Link
               href="/order"
-              className="border border-zinc-600 hover:border-orange-500 text-xs px-3 py-1.5 rounded-lg"
+              className="bg-emerald-600 hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"
             >
-              Order sheet
+              Supplies
             </Link>
             <Link
               href="/invoices"
@@ -667,9 +667,9 @@ export default async function Home({
               />
               <Link
                 href={`/order?customer=${currentCustomer.id}`}
-                className="text-xs border border-zinc-700 hover:border-orange-500 hover:bg-zinc-800 text-gray-300 px-3 py-1.5 rounded-lg transition whitespace-nowrap"
+                className="bg-emerald-600 hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition whitespace-nowrap"
               >
-                Order sheet
+                Supplies
               </Link>
               <OrderLinksPanel
                 customerId={currentCustomer.id}

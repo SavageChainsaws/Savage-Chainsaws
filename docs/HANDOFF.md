@@ -235,7 +235,7 @@ A per-customer catalog a customer (or Jesse, on their behalf) can order
 from without a phone call: a shareable link (`/order/<slug>-<code>`, the
 code is what grants access, not the slug), order-only logins for
 customers with no other app access, and the existing full-customer
-portal has an "Order sheet" link to `/order`. Stem loads every catalog item
+portal has a green "Supplies" link to `/order`. Stem loads every catalog item
 through a new bot API (`docs/bot-api.md`'s "Customer order page: catalog
 bot API" section) - there is no seed data, and the customer-facing path
 can never show cost, dealer price, margin, or a supplier's name. Admin

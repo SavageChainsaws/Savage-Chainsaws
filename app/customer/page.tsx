@@ -699,9 +699,9 @@ export default function CustomerPortal() {
           </button>
           <Link
             href="/order"
-            className="border border-zinc-600 hover:border-orange-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition"
+            className="bg-emerald-600 hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 text-white text-sm font-semibold px-4 py-2 rounded-lg transition"
           >
-            Order sheet
+            Supplies
           </Link>
           <AppNav />
           <button

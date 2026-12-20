@@ -6,7 +6,7 @@ Only Claude writes code or runs migrations (see `docs/HANDOFF.md` §7) — an en
 
 ## 2026-12-20
 
-- **[Cursor]** Added an Order sheet link on the customer portal and admin dashboard, and an admin-only Cost & Retail / Retail-only toggle on `/order`. Cost figures load only after `getSessionInfo().isAdmin`; public `/order/<slug>-<code>` and customer/order-user sessions still receive retail prices only. Dealer cost is stored in a new admin-only `catalog_item_costs` table (`supabase/migrations/20261220040000_catalog_item_costs.sql`, **not applied to production — needs Jesse's go-ahead**). Until costs are loaded, Cost & Retail mode shows "Cost not on file" rather than inventing a number.
+- **[Cursor]** Added a green Supplies link on the customer portal and admin dashboard, and an admin-only Cost & Retail / Retail-only toggle on `/order`. Cost figures load only after `getSessionInfo().isAdmin`; public `/order/<slug>-<code>` and customer/order-user sessions still receive retail prices only. Dealer cost is stored in a new admin-only `catalog_item_costs` table (`supabase/migrations/20261220040000_catalog_item_costs.sql`, **not applied to production — needs Jesse's go-ahead**). Until costs are loaded, Cost & Retail mode shows "Cost not on file" rather than inventing a number.
 
 ## 2026-12-16
 

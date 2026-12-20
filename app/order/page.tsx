@@ -14,7 +14,7 @@ export const metadata = {
 
 // Authenticated landing page for the two non-link access paths (spec
 // 3.5/3.6): an order-only user (customer_order_users), or an existing
-// full customer login using the portal's "Order sheet" button. Resolves
+// full customer login using the portal's "Supplies" button. Resolves
 // the customer from the SESSION only - never from anything the browser
 // could pass in - so this can only ever render that one signed-in
 // identity's own catalog.
