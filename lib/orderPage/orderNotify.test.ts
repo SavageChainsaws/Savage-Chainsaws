@@ -70,6 +70,20 @@ describe('buildOrderNotifyEmail', () => {
     expect(subject).toContain('Quoted on request')
     expect(subject).not.toContain('$0.00')
   })
+
+  it('labels quote-on-request upgrade lines without inventing a price', () => {
+    const { subject, html } = buildOrderNotifyEmail({
+      ...baseInput,
+      lines: [{ sku: 'UPG-abc123', name: 'Felling dogs (MS 261)', qty: 1, unitPrice: 0, lineTotal: 0, quoteOnRequest: true }],
+      subtotal: 0,
+      tax: 0,
+      total: 0,
+    })
+    expect(subject).toContain('Quoted on request')
+    expect(html).toContain('Quote on request')
+    expect(html).toContain('Quoted on request')
+    expect(html).not.toContain('$0.00')
+  })
 })
 
 describe('buildFlaggedOrderNotifyEmail', () => {
