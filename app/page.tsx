@@ -38,6 +38,7 @@ import CreateCustomInvoiceForm from './components/CreateCustomInvoiceForm'
 import ShopSettingsForm from './components/ShopSettingsForm'
 import OwnerSignatureSetting from './components/OwnerSignatureSetting'
 import EditCustomerButton from './components/EditCustomerButton'
+import CopyOneTimeLoginLinkButton from './components/CopyOneTimeLoginLinkButton'
 import OrderLinksPanel from './components/OrderLinksPanel'
 import TitleCaseInput from './components/TitleCaseInput'
 import { UnitStatusProvider, StatusSelect, DiagnosisNotesField } from './components/UnitStatusFields'
@@ -647,7 +648,7 @@ export default async function Home({
                 {currentCustomer.phone ? ` · ${currentCustomer.phone}` : ''}
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <EditCustomerButton
                 customer={{
                   id: currentCustomer.id,
@@ -658,6 +659,10 @@ export default async function Home({
                   payment_plans_enabled: currentCustomer.payment_plans_enabled,
                 }}
                 action={updateCustomerDetails}
+              />
+              <CopyOneTimeLoginLinkButton
+                customerId={currentCustomer.id}
+                email={currentCustomer.email}
               />
               <OrderLinksPanel
                 customerId={currentCustomer.id}
