@@ -41,7 +41,8 @@ body {
       #eaff55 9px 12px
     )
     border-box;
-  color: #eaff55;
+  color: #f4ff8a;
+  font-weight: 700;
 }
 .rope-climbing-tab-active {
   background:
@@ -55,6 +56,7 @@ body {
     )
     border-box;
   color: #fff;
+  font-weight: 700;
 }
 
 .rope-climbing-frame {
