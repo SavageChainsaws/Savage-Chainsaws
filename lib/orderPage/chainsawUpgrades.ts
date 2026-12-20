@@ -5,6 +5,7 @@ import {
   QUOTE_ON_REQUEST_DISCLAIMER,
   UPGRADE_CATEGORY_ORDER,
   UPGRADE_SKU_PREFIX,
+  sanitizeUpgradeCopy,
   type CustomerUpgradeCatalog,
   type CustomerUpgradeItem,
   type CustomerUpgradeMake,
@@ -102,15 +103,18 @@ function toCustomerItem(raw: RawUpgrade, fallbackMake: string): CustomerUpgradeI
 
   const gallery = asStringArray(raw.gallery_images).map(httpsUrl).filter((url): url is string => !!url)
   const imageUrl = httpsUrl(raw.image_url) || gallery[0] || null
-  const details = asStringArray(raw.specs?.details)
-  const summary = asString(raw.specs?.summary)
+  const details = asStringArray(raw.specs?.details).map(sanitizeUpgradeCopy).filter(Boolean)
+  const summaryRaw = asString(raw.specs?.summary)
+  const summary = summaryRaw ? sanitizeUpgradeCopy(summaryRaw) || null : null
+  const displayTitle = sanitizeUpgradeCopy(title) || title
+  const displayVariant = sanitizeUpgradeCopy(variantTitle) || variantTitle
 
   return {
     id: upgradeIdFor(make, title, variantTitle),
     make,
-    category,
-    title,
-    variantTitle,
+    category: sanitizeUpgradeCopy(category) || category,
+    title: displayTitle,
+    variantTitle: displayVariant,
     fitmentModels: asStringArray(raw.models),
     summary,
     details,
@@ -227,6 +231,8 @@ export function customerUpgradeCatalogJsonHasForbiddenFields(catalog: CustomerUp
   if (/\$\s*\d/.test(blob)) hits.push('dollar amount')
   if (/wholesale/i.test(blob)) hits.push('wholesale')
   if (/westcoastsawwholesale/i.test(blob)) hits.push('supplier url')
+  if (/westcoast/i.test(blob)) hits.push('supplier name')
+  if (/\bWCS\b/.test(blob)) hits.push('supplier abbreviation')
   if (/"source(_url)?"/.test(blob)) hits.push('source field')
   if (/\b(cost|dealer|margin|supplier)\b/i.test(blob)) hits.push('cost/dealer/margin/supplier')
   return hits

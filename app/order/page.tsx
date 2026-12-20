@@ -3,7 +3,7 @@ import { getSessionInfo } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { loadCustomerCatalog } from '@/lib/orderPage/catalogForCustomer'
 import OrderPageClient, { type OrderPageCategory } from '@/app/components/OrderPageClient'
-import { getCustomerUpgradeCatalog } from '@/lib/orderPage/chainsawUpgrades'
+import { upgradesHrefForReturnPath } from '@/lib/orderPage/upgradeReturnPath'
 
 export const metadata = {
   title: 'Order - Savage Chainsaws',
@@ -60,5 +60,5 @@ export default async function OrderPage() {
     })),
   }))
 
-  return <OrderPageClient customerName={customerName} categories={pageCategories} access={access} upgradeCatalog={getCustomerUpgradeCatalog()} />
+  return <OrderPageClient customerName={customerName} categories={pageCategories} access={access} upgradesHref={upgradesHrefForReturnPath('/order')} />
 }

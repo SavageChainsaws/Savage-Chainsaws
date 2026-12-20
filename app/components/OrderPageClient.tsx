@@ -2,15 +2,7 @@
 
 import { useMemo, useRef, useState, useEffect, useCallback } from 'react'
 import { submitOrderRequestAction, type OrderAccessInput } from '../actions/orderSubmit'
-import ChainsawUpgradesSection from './ChainsawUpgradesSection'
-import {
-  CHAINSAW_UPGRADES_CATEGORY_NAME,
-  CHAINSAW_UPGRADES_CATEGORY_SLUG,
-  QUOTE_ON_REQUEST_DISCLAIMER,
-  type CustomerUpgradeCatalog,
-  type CustomerUpgradeItem,
-  type UpgradeCartLine,
-} from '@/lib/orderPage/chainsawUpgradesShared'
+import UpgradesCalloutBanner from './UpgradesCalloutBanner'
 
 export type OrderPageItem = {
   sku: string
@@ -34,20 +26,15 @@ export default function OrderPageClient({
   customerName,
   categories,
   access,
-  upgradeCatalog,
+  upgradesHref,
 }: {
   customerName: string
   categories: OrderPageCategory[]
   access: OrderAccessContext
-  upgradeCatalog: CustomerUpgradeCatalog
+  upgradesHref: string
 }) {
-  const navCategories = useMemo(
-    () => [...categories, { slug: CHAINSAW_UPGRADES_CATEGORY_SLUG, name: CHAINSAW_UPGRADES_CATEGORY_NAME, items: [] as OrderPageItem[] }],
-    [categories]
-  )
-  const [activeCategory, setActiveCategory] = useState(categories[0]?.slug ?? CHAINSAW_UPGRADES_CATEGORY_SLUG)
+  const [activeCategory, setActiveCategory] = useState(categories[0]?.slug ?? '')
   const [qtyBySku, setQtyBySku] = useState<Record<string, number>>({})
-  const [upgradeLinesByKey, setUpgradeLinesByKey] = useState<Record<string, UpgradeCartLine>>({})
   const [lightboxSku, setLightboxSku] = useState<string | null>(null)
   const [view, setView] = useState<'browse' | 'review' | 'done'>('browse')
   const [notes, setNotes] = useState('')
@@ -58,35 +45,9 @@ export default function OrderPageClient({
 
   const allItems = useMemo(() => categories.flatMap((c) => c.items), [categories])
   const currentCategory = categories.find((c) => c.slug === activeCategory) ?? categories[0]
-  const showingUpgrades = activeCategory === CHAINSAW_UPGRADES_CATEGORY_SLUG
 
   const setQty = useCallback((sku: string, qty: number) => {
     setQtyBySku((prev) => ({ ...prev, [sku]: Math.max(0, Math.min(999, qty)) }))
-  }, [])
-
-  const setUpgradeQty = useCallback((key: string, qty: number, item: CustomerUpgradeItem, make: string, model: string) => {
-    const nextQty = Math.max(0, Math.min(999, qty))
-    setUpgradeLinesByKey((prev) => {
-      if (nextQty <= 0) {
-        const next = { ...prev }
-        delete next[key]
-        return next
-      }
-      return {
-        ...prev,
-        [key]: {
-          key,
-          id: item.id,
-          make,
-          model,
-          title: item.title,
-          variantTitle: item.variantTitle,
-          category: item.category,
-          imageUrl: item.imageUrl,
-          qty: nextQty,
-        },
-      }
-    })
   }, [])
 
   const lines = useMemo(
@@ -96,14 +57,8 @@ export default function OrderPageClient({
         .map((i) => ({ ...i, qty: qtyBySku[i.sku] })),
     [allItems, qtyBySku]
   )
-  const upgradeLines = useMemo(() => Object.values(upgradeLinesByKey).filter((line) => line.qty > 0), [upgradeLinesByKey])
-  const upgradeQtyByKey = useMemo(() => {
-    const map: Record<string, number> = {}
-    for (const line of upgradeLines) map[line.key] = line.qty
-    return map
-  }, [upgradeLines])
   const subtotal = useMemo(() => lines.reduce((sum, l) => sum + l.price * l.qty, 0), [lines])
-  const lineCount = lines.length + upgradeLines.length
+  const lineCount = lines.length
 
   async function handleSubmit() {
     setSubmitting(true)
@@ -112,10 +67,7 @@ export default function OrderPageClient({
       access,
       submissionId: submissionIdRef.current,
       lines: lines.map((l) => ({ sku: l.sku, qty: l.qty })),
-      upgradeLines: upgradeLines.map((l) => ({ id: l.id, make: l.make, model: l.model, qty: l.qty })),
       notes,
-      // Honeypot - a real visitor never fills this (it's visually hidden
-      // and has no label), a bot filling every field often does.
       honeypot: (document.getElementById('order-honeypot') as HTMLInputElement | null)?.value || '',
     })
     setSubmitting(false)
@@ -154,7 +106,7 @@ export default function OrderPageClient({
         </header>
 
         <div className="p-4 space-y-3">
-          {lineCount === 0 && <p className="text-gray-500 text-sm">No items selected yet.</p>}
+          {lines.length === 0 && <p className="text-gray-500 text-sm">No items selected yet.</p>}
           {lines.map((l) => (
             <div key={l.sku} className="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg p-3">
               <div className="min-w-0">
@@ -167,51 +119,12 @@ export default function OrderPageClient({
               </div>
             </div>
           ))}
-          {upgradeLines.map((l) => (
-            <div key={l.key} className="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg p-3 gap-3">
-              <div className="min-w-0">
-                <p className="text-sm font-medium truncate">{l.title}</p>
-                <p className="text-xs text-gray-500 truncate">
-                  {l.make} {l.model} · {l.variantTitle}
-                </p>
-                <p className="text-xs text-[#f05100] mt-1">{QUOTE_ON_REQUEST_DISCLAIMER}</p>
-              </div>
-              <QtyStepper
-                qty={l.qty}
-                onChange={(q) =>
-                  setUpgradeQty(
-                    l.key,
-                    q,
-                    {
-                      id: l.id,
-                      make: l.make,
-                      category: l.category,
-                      title: l.title,
-                      variantTitle: l.variantTitle,
-                      fitmentModels: [],
-                      summary: null,
-                      details: [],
-                      imageUrl: l.imageUrl,
-                      galleryImages: [],
-                      available: true,
-                      comingSoon: false,
-                    },
-                    l.make,
-                    l.model
-                  )
-                }
-              />
-            </div>
-          ))}
 
           {lines.length > 0 && (
             <div className="flex items-center justify-between pt-2 border-t border-zinc-800 text-sm">
               <span className="text-gray-400">Estimated subtotal</span>
               <span className="font-semibold">${subtotal.toFixed(2)}</span>
             </div>
-          )}
-          {upgradeLines.length > 0 && (
-            <p className="text-xs text-gray-400">{QUOTE_ON_REQUEST_DISCLAIMER} Upgrade items are quoted separately after review.</p>
           )}
 
           <textarea
@@ -221,7 +134,6 @@ export default function OrderPageClient({
             className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm min-h-[80px]"
           />
 
-          {/* Honeypot - hidden from real visitors via CSS, never via display:none (which some bots skip), left unlabeled so autofill doesn't fill it. */}
           <input
             id="order-honeypot"
             name="company"
@@ -239,7 +151,7 @@ export default function OrderPageClient({
         <div className="fixed bottom-0 left-0 right-0 bg-black border-t border-zinc-800 p-4">
           <button
             onClick={handleSubmit}
-            disabled={submitting || lineCount === 0}
+            disabled={submitting || lines.length === 0}
             className="w-full bg-orange-600 hover:bg-orange-500 disabled:opacity-50 text-white font-medium py-3 rounded-lg transition"
           >
             {submitting ? 'Submitting...' : 'Submit order request'}
@@ -259,25 +171,27 @@ export default function OrderPageClient({
             <p className="text-xs text-gray-500 truncate">{customerName}</p>
           </div>
         </div>
-        <nav className="flex gap-2 overflow-x-auto px-4 pb-3 no-scrollbar">
-          {navCategories.map((c) => (
-            <button
-              key={c.slug}
-              onClick={() => setActiveCategory(c.slug)}
-              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition ${
-                c.slug === activeCategory ? 'bg-orange-600 border-orange-600 text-white' : 'border-zinc-700 text-gray-300'
-              }`}
-            >
-              {c.name}
-            </button>
-          ))}
-        </nav>
+        {categories.length > 0 && (
+          <nav className="flex gap-2 overflow-x-auto px-4 pb-3 no-scrollbar">
+            {categories.map((c) => (
+              <button
+                key={c.slug}
+                onClick={() => setActiveCategory(c.slug)}
+                className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition ${
+                  c.slug === activeCategory ? 'bg-orange-600 border-orange-600 text-white' : 'border-zinc-700 text-gray-300'
+                }`}
+              >
+                {c.name}
+              </button>
+            ))}
+          </nav>
+        )}
       </header>
 
+      <UpgradesCalloutBanner href={upgradesHref} />
+
       <div className="p-4">
-        {showingUpgrades ? (
-          <ChainsawUpgradesSection catalog={upgradeCatalog} qtyByKey={upgradeQtyByKey} onChangeQty={setUpgradeQty} />
-        ) : categories.length === 0 ? (
+        {categories.length === 0 ? (
           <p className="text-center text-gray-500 py-16">No items available yet. Contact Savage Chainsaws.</p>
         ) : !currentCategory || currentCategory.items.length === 0 ? (
           <p className="text-center text-gray-500 py-16">No items yet in this category.</p>

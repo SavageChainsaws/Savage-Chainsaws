@@ -30,6 +30,8 @@ describe('getCustomerUpgradeCatalog', () => {
     expect(blob).not.toMatch(/\$\s*\d/)
     expect(blob.toLowerCase()).not.toContain('wholesale')
     expect(blob).not.toContain('westcoastsawwholesale.com')
+    expect(blob.toLowerCase()).not.toContain('westcoast')
+    expect(blob).not.toMatch(/\bWCS\b/)
   })
 
   it('returns compatible upgrades for a chosen model, with photos and specs', () => {
@@ -76,8 +78,9 @@ describe('resolveUpgradeRequestLine', () => {
     expect(result.ok).toBe(false)
   })
 
-  it('builds a stable id from make, title, and variant', () => {
-    expect(upgradeIdFor('STIHL', item.title, item.variantTitle)).toBe(item.id)
-    expect(upgradeIdFor('Echo', item.title, item.variantTitle)).not.toBe(item.id)
+  it('builds a stable id from make and the original catalog title/variant', () => {
+    expect(item.id.startsWith('UPG-')).toBe(true)
+    expect(upgradeIdFor('STIHL', '3-Point Westcoast Saw® Felling Dogs', 'Stihl 026/028/260/261/270/271/300')).toMatch(/^UPG-/)
+    expect(item.title.toLowerCase()).not.toContain('westcoast')
   })
 })

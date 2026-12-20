@@ -42,3 +42,13 @@ body {
 .animate-approval-pulse {
   animation: approval-pulse 2s ease-out infinite;
 }
+
+/* Specialty callout on the supplies order page - a slow orange glow so
+   Chainsaw Upgrades reads as a separate destination without flashing. */
+@keyframes upgrades-callout-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(240, 81, 0, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(240, 81, 0, 0); }
+}
+.animate-upgrades-callout-pulse {
+  animation: upgrades-callout-pulse 2.2s ease-out infinite;
+}

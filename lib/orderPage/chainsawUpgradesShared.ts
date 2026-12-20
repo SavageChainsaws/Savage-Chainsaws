@@ -1,6 +1,6 @@
 export const CHAINSAW_UPGRADES_CATEGORY_SLUG = 'chainsaw-upgrades'
 export const CHAINSAW_UPGRADES_CATEGORY_NAME = 'Chainsaw Upgrades'
-export const QUOTE_ON_REQUEST_DISCLAIMER = 'Prices are quoted on request.'
+export const QUOTE_ON_REQUEST_DISCLAIMER = 'Prices upon request for build.'
 export const UPGRADE_SKU_PREFIX = 'UPG-'
 
 export const UPGRADE_CATEGORY_ORDER = [
@@ -69,4 +69,17 @@ export function upgradeAvailabilityLabel(item: Pick<CustomerUpgradeItem, 'availa
   if (item.comingSoon) return 'Coming Soon'
   if (!item.available) return 'Currently Out of Stock'
   return null
+}
+
+// Customer-facing copy must never name the wholesale supplier. Product
+// titles in the source catalog include that brand; strip it before
+// anything reaches the browser.
+export function sanitizeUpgradeCopy(text: string): string {
+  return text
+    .replace(/Westcoast Saw(?:\s+Wholesale)?®?/gi, '')
+    .replace(/\bWCS\b/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/^[\s,;:.-]+/, '')
+    .trim()
 }

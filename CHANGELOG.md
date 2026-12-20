@@ -7,6 +7,7 @@ Only Claude writes code or runs migrations (see `docs/HANDOFF.md` §7) — an en
 ## 2026-12-20
 
 - **[Claude]** Added a customer-facing **Chainsaw Upgrades** category on the `/order` selling page: Make → Model → compatible upgrades for STIHL and Echo, with photos, specs, Coming Soon / out-of-stock labels, no prices, a "Prices are quoted on request." disclaimer on item click, and quote lines submitted through the existing order-request flow.
+- **[Claude]** Moved Chainsaw Upgrades onto a dedicated `/upgrades` page (also reachable as `/order/<link>/upgrades` and `/upgrades?from=/order/...`) so supplies ordering stays priced and separate. The order page now shows a pulsing callout into upgrades. Customer-facing upgrade copy no longer includes the supplier brand name, and the quote disclaimer is "Prices upon request for build."
 
 ## 2026-12-16
 
