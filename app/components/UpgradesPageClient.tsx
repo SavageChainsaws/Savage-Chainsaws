@@ -177,39 +177,41 @@ export default function UpgradesPageClient({
           <div className="p-4 space-y-3">
             {upgradeLines.length === 0 && <p className="text-gray-500 text-sm">No upgrades selected yet.</p>}
             {upgradeLines.map((l) => (
-              <div key={l.key} className="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg p-3 gap-3">
+              <div key={l.key} className="flex flex-col gap-3 bg-zinc-900 border border-zinc-800 rounded-lg p-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <p className="text-sm font-medium truncate">{l.title}</p>
-                  <p className="text-xs text-gray-500 truncate">
+                  <p className="text-sm font-medium leading-snug">{l.title}</p>
+                  <p className="text-xs text-gray-500">
                     {l.make} {l.model} · {l.variantTitle}
                   </p>
                   <p className="text-xs text-[#f05100] mt-1">{QUOTE_ON_REQUEST_DISCLAIMER}</p>
                 </div>
-                <QtyStepper
-                  qty={l.qty}
-                  onChange={(q) =>
-                    setUpgradeQty(
-                      l.key,
-                      q,
-                      {
-                        id: l.id,
-                        make: l.make,
-                        category: l.category,
-                        title: l.title,
-                        variantTitle: l.variantTitle,
-                        fitmentModels: [],
-                        summary: null,
-                        details: [],
-                        imageUrl: l.imageUrl,
-                        galleryImages: [],
-                        available: true,
-                        comingSoon: false,
-                      },
-                      l.make,
-                      l.model
-                    )
-                  }
-                />
+                <div className="flex justify-end">
+                  <QtyStepper
+                    qty={l.qty}
+                    onChange={(q) =>
+                      setUpgradeQty(
+                        l.key,
+                        q,
+                        {
+                          id: l.id,
+                          make: l.make,
+                          category: l.category,
+                          title: l.title,
+                          variantTitle: l.variantTitle,
+                          fitmentModels: [],
+                          summary: null,
+                          details: [],
+                          imageUrl: l.imageUrl,
+                          galleryImages: [],
+                          available: true,
+                          comingSoon: false,
+                        },
+                        l.make,
+                        l.model
+                      )
+                    }
+                  />
+                </div>
               </div>
             ))}
 
