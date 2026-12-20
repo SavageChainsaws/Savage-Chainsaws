@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import useLockBodyScroll from './useLockBodyScroll'
+import UpgradeBannerPhotos from './UpgradeBannerPhotos'
 import {
   QUOTE_ON_REQUEST_DISCLAIMER,
   UPGRADE_CATEGORY_ORDER,
@@ -64,9 +65,15 @@ export default function ChainsawUpgradesSection({
 
   return (
     <div className="space-y-5">
-      <div>
-        <h2 className="text-base font-semibold">Chainsaw Upgrades</h2>
-        <p className="text-xs text-gray-500 mt-1">Choose a make, then a model, to see compatible upgrades.</p>
+      <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+        <div className="flex flex-col gap-3 p-3 sm:flex-row sm:items-stretch sm:gap-4 sm:p-4">
+          <div className="flex min-w-0 flex-1 flex-col justify-center">
+            <h2 className="text-base font-semibold">Chainsaw Upgrades</h2>
+            <p className="mt-1 text-xs text-gray-500">Choose a make, then a model, to see compatible upgrades.</p>
+            <p className="mt-2 text-xs text-[#f05100]">Prices upon request for build.</p>
+          </div>
+          <UpgradeBannerPhotos className="w-full sm:w-[54%] sm:shrink-0" />
+        </div>
       </div>
 
       <section>
