@@ -24,6 +24,14 @@ describe('public retail catalog never leaks supplier or cost data', () => {
     expect(content).toMatch(/loadRetailCatalog/)
   })
 
+  it('the public catalog page never loads admin costs or attaches adminView', () => {
+    const page = readFileSync(join(REPO_ROOT, 'app/catalog/page.tsx'), 'utf8')
+    const loader = readFileSync(join(REPO_ROOT, 'lib/orderPage/retailCatalog.ts'), 'utf8')
+    expect(page).not.toMatch(/catalog_item_costs|loadCatalogCostsBySku|adminView|getSessionInfo/)
+    expect(loader).not.toMatch(/catalog_item_costs|loadCatalogCostsBySku/)
+    expect(page).not.toMatch(/adminView=/)
+  })
+
   it('the public submit action recomputes prices from the retail catalog map, never from the browser payload', () => {
     const content = readFileSync(join(REPO_ROOT, 'app/actions/publicCatalogSubmit.ts'), 'utf8')
     expect(content).toMatch(/loadRetailCatalogMap/)

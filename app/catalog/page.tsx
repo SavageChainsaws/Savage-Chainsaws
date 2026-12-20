@@ -1,7 +1,8 @@
 import { createAdminClient } from '@/lib/supabase/admin'
 import { loadRetailCatalog } from '@/lib/orderPage/retailCatalog'
 import { PUBLIC_RETAIL_CALLOUT } from '@/lib/orderPage/quotePrice'
-import OrderPageClient, { type OrderPageCategory } from '@/app/components/OrderPageClient'
+import type { OrderPageCategory } from '@/lib/orderPage/orderPageTypes'
+import OrderPageClient from '@/app/components/OrderPageClient'
 
 export const metadata = {
   title: 'Retail Catalog - Savage Chainsaws',
