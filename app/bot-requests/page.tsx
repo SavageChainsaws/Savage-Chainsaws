@@ -5,6 +5,7 @@ import CopyPublicRetailLink from '../components/CopyPublicRetailLink'
 import BotRequestCard, { type BotRequestRow } from '../components/BotRequestCard'
 import { CATEGORY_VALUES, PRIORITY_VALUES, STATUS_VALUES, FROM_BOT_VALUES, botRequestFromBotLabel } from '@/lib/bot/requestRules'
 import { formatEasternTime } from '@/lib/dates'
+import { isQuoteOnRequestPrice } from '@/lib/orderPage/pricing'
 
 type SearchParams = { status?: string; bot?: string; category?: string; priority?: string; open?: string; tab?: string }
 
@@ -128,7 +129,7 @@ export default async function BotRequestsPage({ searchParams }: { searchParams: 
                   <span className="text-xs text-gray-500 shrink-0">{o.status}</span>
                 </div>
                 <p className="text-xs text-gray-500 mt-0.5">
-                  {submittedBy} &middot; {formatEasternTime(o.submitted_at)} &middot; ${Number(o.est_total).toFixed(2)}
+                  {submittedBy} &middot; {formatEasternTime(o.submitted_at)} &middot; {isQuoteOnRequestPrice(Number(o.est_total)) ? 'Quoted on request' : `$${Number(o.est_total).toFixed(2)}`}
                 </p>
               </Link>
             )
