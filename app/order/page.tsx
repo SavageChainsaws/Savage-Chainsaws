@@ -2,7 +2,10 @@ import { redirect } from 'next/navigation'
 import { getSessionInfo } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { loadCustomerCatalog } from '@/lib/orderPage/catalogForCustomer'
-import OrderPageClient, { type OrderPageCategory } from '@/app/components/OrderPageClient'
+import { loadCatalogCostsBySku, loadCustomersWithCatalogs } from '@/lib/orderPage/catalogCosts'
+import { toOrderPageCategories } from '@/lib/orderPage/toOrderPageCategories'
+import type { AdminOrderView } from '@/lib/orderPage/orderPageTypes'
+import OrderPageClient from '@/app/components/OrderPageClient'
 
 export const metadata = {
   title: 'Order - Savage Chainsaws',
@@ -11,21 +14,51 @@ export const metadata = {
 
 // Authenticated landing page for the two non-link access paths (spec
 // 3.5/3.6): an order-only user (customer_order_users), or an existing
-// full customer login using the portal's "Order parts" button. Resolves
+// full customer login using the portal's "Supplies" button. Resolves
 // the customer from the SESSION only - never from anything the browser
 // could pass in - so this can only ever render that one signed-in
 // identity's own catalog.
-export default async function OrderPage() {
+//
+// An admin session is the one exception: Jesse uses this same URL as a
+// reference order sheet, with Cost & Retail figures loaded only after
+// isAdmin is confirmed. Cost is never queried on the customer/order-user
+// branches below.
+export default async function OrderPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ customer?: string }>
+}) {
   const { user, isAdmin, orderUser } = await getSessionInfo()
   if (!user) redirect('/order/login')
-  // An admin has no customer catalog of its own and no business here -
-  // every other admin page already excludes a non-admin the same way this
-  // excludes an admin, so this is the one deliberate exception, not an
-  // oversight.
-  if (isAdmin) redirect('/')
 
   const admin = createAdminClient()
   if (!admin) redirect('/order/login')
+
+  if (isAdmin) {
+    const params = await searchParams
+    const customers = await loadCustomersWithCatalogs(admin)
+    const requestedId = params.customer && customers.some((c) => c.id === params.customer) ? params.customer : null
+    const selected = customers.find((c) => c.id === requestedId) ?? customers[0] ?? null
+
+    const categories = selected ? await loadCustomerCatalog(admin, selected.id) : []
+    const pageCategories = toOrderPageCategories(categories)
+    const skus = pageCategories.flatMap((c) => c.items.map((i) => i.sku))
+    const costsBySku = await loadCatalogCostsBySku(admin, skus)
+    const adminView: AdminOrderView = {
+      costsBySku,
+      customers,
+      selectedCustomerId: selected?.id ?? null,
+    }
+
+    return (
+      <OrderPageClient
+        customerName={selected?.name || 'Order sheet'}
+        categories={pageCategories}
+        access={{ kind: 'admin' }}
+        adminView={adminView}
+      />
+    )
+  }
 
   let customerId: string
   let customerName: string
@@ -45,19 +78,5 @@ export default async function OrderPage() {
   }
 
   const categories = await loadCustomerCatalog(admin, customerId)
-  const pageCategories: OrderPageCategory[] = categories.map((c) => ({
-    slug: c.slug,
-    name: c.name,
-    items: c.items.map((i) => ({
-      sku: i.sku,
-      name: i.name,
-      subcategory: i.subcategory,
-      specs: i.specs,
-      notes: i.notes,
-      price: i.price,
-      imageUrl: i.imageUrl,
-    })),
-  }))
-
-  return <OrderPageClient customerName={customerName} categories={pageCategories} access={access} />
+  return <OrderPageClient customerName={customerName} categories={toOrderPageCategories(categories)} access={access} />
 }

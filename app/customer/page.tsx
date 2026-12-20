@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { getInvoiceBalance } from '@/lib/billing'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import AppNav from '../components/AppNav'
 import { UnitPhoto } from '../components/UnitPhoto'
 import RentalSignCard from '../components/RentalSignCard'
@@ -696,6 +697,12 @@ export default function CustomerPortal() {
           >
             {showAddFleet ? 'Close' : 'Add to Fleet'}
           </button>
+          <Link
+            href="/order"
+            className="bg-emerald-600 hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 text-white text-sm font-semibold px-4 py-2 rounded-lg transition"
+          >
+            Supplies
+          </Link>
           <AppNav />
           <button
             onClick={() => {

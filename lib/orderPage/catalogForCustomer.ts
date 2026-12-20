@@ -55,8 +55,9 @@ type JoinedRow = {
 // The ONE query every customer-facing surface (link page, order-user page,
 // portal page, and the submit route's own server-side price recompute)
 // uses to read a customer's catalog - narrow column whitelist (4.2 of the
-// spec: never select *, never a cost/dealer/margin/supplier column,
-// because none of those columns exist in these tables at all), scoped to
+// spec: never select *, never a cost/dealer/margin/supplier column;
+// dealer cost lives only in the admin-only catalog_item_costs table and
+// is never joined here), scoped to
 // exactly one customer_id, and both the per-customer row AND the master
 // item AND its category must all be active for an item to appear. Hidden
 // categories (no active items for this customer) are simply absent from
