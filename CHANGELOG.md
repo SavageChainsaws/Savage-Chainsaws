@@ -6,10 +6,13 @@ Only Claude writes code or runs migrations (see `docs/HANDOFF.md` §7) — an en
 
 ## 2026-12-20
 
+- **[Claude]** Changed the Chainsaw Upgrades callout button to "See what we can install for you" and merged the dashboard Supplies links plus admin Cost & Retail toggle from main.
+- **[Cursor]** Added a green Supplies link on the customer portal and admin dashboard, and an admin-only Cost & Retail / Retail-only toggle on `/order`. Cost figures load only after `getSessionInfo().isAdmin`; public `/order/<slug>-<code>` and customer/order-user sessions still receive retail prices only. Dealer cost is stored in a new admin-only `catalog_item_costs` table (`supabase/migrations/20261220040000_catalog_item_costs.sql`, **not applied to production — needs Jesse's go-ahead**). Until costs are loaded, Cost & Retail mode shows "Cost not on file" rather than inventing a number.
 - **[Claude]** Added a customer-facing **Chainsaw Upgrades** category on the `/order` selling page: Make → Model → compatible upgrades for STIHL and Echo, with photos, specs, Coming Soon / out-of-stock labels, no prices, a "Prices are quoted on request." disclaimer on item click, and quote lines submitted through the existing order-request flow.
 - **[Claude]** Moved Chainsaw Upgrades onto a dedicated `/upgrades` page (also reachable as `/order/<link>/upgrades` and `/upgrades?from=/order/...`) so supplies ordering stays priced and separate. The order page now shows a pulsing callout into upgrades. Customer-facing upgrade copy no longer includes the supplier brand name, and the quote disclaimer is "Prices upon request for build."
 
 ## 2026-12-16
+
 
 - **[Claude]** Merged PR #139 (customer order page) and PR #138 (backstop notifier) to `main`, after applying both their migrations to production and setting `CRON_SECRET` in Vercel (Production) for the backstop cron. Both features are now live.
 - **[Claude]** Applied `20261216001237_bot_request_notifications.sql` to production (renamed from `20261215190000_...` to match the version Supabase actually recorded). Live-tested `claim_bot_request_notification()` directly: first claim succeeds, a second claim within the renotify window correctly returns `false`, and a claim past the window (confirmed in a separate transaction, since `now()` is frozen within one multi-statement call) correctly returns `true` - cleaned up the throwaway row after. Security advisor shows nothing new from this migration.

@@ -1,9 +1,13 @@
 import { notFound } from 'next/navigation'
 import { headers } from 'next/headers'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { getSessionInfo } from '@/lib/supabase/server'
 import { parseOrderPagePath } from '@/lib/orderPage/linkCode'
 import { resolveLinkAccess } from '@/lib/orderPage/orderAccess'
 import { loadCustomerCatalog } from '@/lib/orderPage/catalogForCustomer'
+import { loadCatalogCostsBySku } from '@/lib/orderPage/catalogCosts'
+import { toOrderPageCategories } from '@/lib/orderPage/toOrderPageCategories'
+import type { AdminOrderView } from '@/lib/orderPage/orderPageTypes'
 import {
   isPublicRateLimited,
   recordPublicRateLimitHit,
@@ -11,7 +15,7 @@ import {
   FAILED_CODE_LOOKUP_LIMIT,
   FAILED_CODE_LOOKUP_WINDOW_MINUTES,
 } from '@/lib/orderPage/publicRateLimit'
-import OrderPageClient, { type OrderPageCategory } from '@/app/components/OrderPageClient'
+import OrderPageClient from '@/app/components/OrderPageClient'
 import { upgradesHrefForReturnPath } from '@/lib/orderPage/upgradeReturnPath'
 
 export const metadata = {
@@ -24,6 +28,10 @@ export const metadata = {
 // here for access at all - only parseOrderPagePath's extracted `code` is
 // ever looked up, so a stale or guessed slug with a still-valid code
 // behaves identically to the canonical slug.
+//
+// Cost figures are loaded only after getSessionInfo() reports an admin
+// session. An unauthenticated visitor, a customer, or an order-only user
+// never receives cost data in HTML, the RSC payload, or this page's props.
 export default async function OrderLinkPage({ params }: { params: Promise<{ segment: string }> }) {
   const { segment } = await params
   const admin = createAdminClient()
@@ -47,25 +55,25 @@ export default async function OrderLinkPage({ params }: { params: Promise<{ segm
   }
 
   const categories = await loadCustomerCatalog(admin, access.customerId)
-  const pageCategories: OrderPageCategory[] = categories.map((c) => ({
-    slug: c.slug,
-    name: c.name,
-    items: c.items.map((i) => ({
-      sku: i.sku,
-      name: i.name,
-      subcategory: i.subcategory,
-      specs: i.specs,
-      notes: i.notes,
-      price: i.price,
-      imageUrl: i.imageUrl,
-    })),
-  }))
+  const pageCategories = toOrderPageCategories(categories)
+
+  const { isAdmin } = await getSessionInfo()
+  let adminView: AdminOrderView | undefined
+  if (isAdmin) {
+    const skus = pageCategories.flatMap((c) => c.items.map((i) => i.sku))
+    adminView = {
+      costsBySku: await loadCatalogCostsBySku(admin, skus),
+      customers: [],
+      selectedCustomerId: access.customerId,
+    }
+  }
 
   return (
     <OrderPageClient
       customerName={access.customerName}
       categories={pageCategories}
       access={{ kind: 'link', linkId: access.linkId }}
+      adminView={adminView}
       upgradesHref={upgradesHrefForReturnPath(`/order/${segment}`)}
     />
   )
