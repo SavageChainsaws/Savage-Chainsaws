@@ -22,6 +22,7 @@ const CATALOG_ITEM_FIELDS = new Set([
   'active',
   'image_url',
   'sort_order',
+  'retail_price',
   'assign',
 ])
 
@@ -68,6 +69,7 @@ export interface NormalizedCatalogItem {
   active: boolean
   imageUrl: string | null
   sortOrder: number | null
+  retailPrice: number | null | undefined
   assign: NormalizedAssign[]
 }
 
@@ -114,6 +116,9 @@ export function validateCatalogItemInput(raw: unknown): ItemValidationResult {
   if (obj.sort_order !== undefined && obj.sort_order !== null && !Number.isInteger(obj.sort_order)) {
     return { ok: false, error: 'sort_order must be an integer' }
   }
+  if (obj.retail_price !== undefined && obj.retail_price !== null && !isValidPrice(obj.retail_price)) {
+    return { ok: false, error: 'retail_price must be a non-negative number with at most 2 decimal places' }
+  }
 
   const assignRaw = obj.assign
   if (assignRaw !== undefined && !Array.isArray(assignRaw)) {
@@ -138,6 +143,7 @@ export function validateCatalogItemInput(raw: unknown): ItemValidationResult {
       active: obj.active === undefined ? true : (obj.active as boolean),
       imageUrl: imageUrl.value,
       sortOrder: obj.sort_order === undefined ? null : (obj.sort_order as number | null),
+      retailPrice: obj.retail_price === undefined ? undefined : (obj.retail_price as number | null),
       assign,
     },
   }

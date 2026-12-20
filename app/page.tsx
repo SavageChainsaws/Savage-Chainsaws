@@ -34,6 +34,7 @@ import CreateReferralSourceLoginForm from './components/CreateReferralSourceLogi
 import DeleteReferralSourceLoginForm from './components/DeleteReferralSourceLoginForm'
 import CopyReferralLink from './components/CopyReferralLink'
 import CopyInstantSignupLink from './components/CopyInstantSignupLink'
+import CopyPublicRetailLink from './components/CopyPublicRetailLink'
 import CreateCustomInvoiceForm from './components/CreateCustomInvoiceForm'
 import ShopSettingsForm from './components/ShopSettingsForm'
 import OwnerSignatureSetting from './components/OwnerSignatureSetting'
@@ -618,6 +619,7 @@ export default async function Home({
             >
               Bot Tokens
             </Link>
+            <CopyPublicRetailLink variant="button" />
             <Link
               href="/bot-requests"
               className="relative border border-zinc-600 hover:border-orange-500 text-xs px-3 py-1.5 rounded-lg"

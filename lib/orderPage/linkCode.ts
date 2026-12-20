@@ -25,6 +25,7 @@ const RESERVED_SLUGS = new Set([
   'login',
   'admin',
   'api',
+  'catalog',
   'order',
   'orders',
   'new',

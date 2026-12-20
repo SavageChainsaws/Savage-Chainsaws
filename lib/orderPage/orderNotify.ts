@@ -59,7 +59,7 @@ function renderLineItemsTable(lines: NotifyLine[]): string {
   const rows = lines
     .map(
       (l) =>
-        `<tr><td>${escapeHtml(l.sku)}</td><td>${escapeHtml(l.name)}</td><td>${l.qty}</td><td>$${l.unitPrice.toFixed(2)}</td><td>$${l.lineTotal.toFixed(2)}</td></tr>`
+        `<tr><td>${escapeHtml(l.sku)}</td><td>${escapeHtml(l.name)}</td><td>${l.qty}</td><td>${l.unitPrice > 0 ? `$${l.unitPrice.toFixed(2)}` : 'Upon request'}</td><td>${l.unitPrice > 0 ? `$${l.lineTotal.toFixed(2)}` : 'Upon request'}</td></tr>`
     )
     .join('')
   return `<table border="1" cellpadding="6" cellspacing="0"><thead><tr><th>SKU</th><th>Item</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr></thead><tbody>${rows}</tbody></table>`

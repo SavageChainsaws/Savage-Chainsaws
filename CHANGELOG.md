@@ -4,6 +4,10 @@ Owned by Stem. One line per change: date, who, what, and why if it's not obvious
 
 Only Claude writes code or runs migrations (see `docs/HANDOFF.md` §7) — an entry here from a bot describes data it entered or an action it took through an existing API route, never a code or schema change.
 
+## 2026-12-20
+
+- **[Cursor]** Built a public, no-login full-retail catalog at `/catalog`. Live schema inspection confirmed `catalog_items` still has no price column (prices live only on `customer_catalog_items`), so this PR adds `catalog_items.retail_price` plus a backfill from existing assigned list prices, makes `order_requests.customer_id` nullable for `submitted_via = 'catalog'`, and lets walk-in visitors submit a rate-limited parts request with name/phone/email. Public prices never come from a customer assignment or a query parameter; quote-on-request items (`retail_price` 0) show their notes or "Prices and quantities upon request." and stay out of numeric subtotals. Admin dashboard and Orders inbox get a one-click "Copy Public Retail Link" button; `/order/login` links to `/catalog`. Migration `20261220210000_public_retail_catalog.sql` is **not applied to production** — awaiting review. Until it is applied, `/catalog` still renders using the max assigned list price as a temporary stand-in, and public submit returns a clear "not available yet" error rather than writing a malformed order.
+
 ## 2026-12-16
 
 - **[Claude]** Merged PR #139 (customer order page) and PR #138 (backstop notifier) to `main`, after applying both their migrations to production and setting `CRON_SECRET` in Vercel (Production) for the backstop cron. Both features are now live.

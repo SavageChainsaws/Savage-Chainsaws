@@ -25,6 +25,7 @@ type ExistingItemRow = {
   active: boolean
   image_url: string | null
   sort_order: number | null
+  retail_price?: number | null
 }
 
 function isUnchanged(existing: ExistingItemRow, fields: Omit<ExistingItemRow, 'sku'>): boolean {
@@ -36,7 +37,8 @@ function isUnchanged(existing: ExistingItemRow, fields: Omit<ExistingItemRow, 's
     existing.notes === fields.notes &&
     existing.active === fields.active &&
     existing.image_url === fields.image_url &&
-    existing.sort_order === fields.sort_order
+    existing.sort_order === fields.sort_order &&
+    (fields.retail_price === undefined || Number(existing.retail_price ?? null) === Number(fields.retail_price ?? null))
   )
 }
 
@@ -78,12 +80,22 @@ export async function POST(request: NextRequest) {
       }
 
       const skus = validated.filter((v): v is { raw: Record<string, unknown>; item: NormalizedCatalogItem } => 'item' in v).map((v) => v.item.sku)
-      const { data: existingItems } = skus.length
-        ? await admin
+      let existingItems: ExistingItemRow[] = []
+      if (skus.length) {
+        const withRetail = await admin
+          .from('catalog_items')
+          .select('sku, name, category_id, subcategory, specs, notes, active, image_url, sort_order, retail_price')
+          .in('sku', skus)
+        if (withRetail.error && /retail_price/i.test(withRetail.error.message || '')) {
+          const withoutRetail = await admin
             .from('catalog_items')
             .select('sku, name, category_id, subcategory, specs, notes, active, image_url, sort_order')
             .in('sku', skus)
-        : { data: [] as ExistingItemRow[] }
+          existingItems = (withoutRetail.data || []) as ExistingItemRow[]
+        } else {
+          existingItems = (withRetail.data || []) as ExistingItemRow[]
+        }
+      }
       const existingBySku = new Map((existingItems || []).map((r: ExistingItemRow) => [r.sku, r]))
 
       const results: ItemOutcome[] = []
@@ -121,6 +133,7 @@ export async function POST(request: NextRequest) {
           active: item.active,
           image_url: item.imageUrl,
           sort_order: item.sortOrder,
+          ...(item.retailPrice !== undefined ? { retail_price: item.retailPrice } : {}),
         }
         const existing = existingBySku.get(item.sku)
         const { data: upserted, error: upsertError } = await admin
@@ -198,16 +211,27 @@ export async function GET(request: NextRequest) {
     const activeParam = searchParams.get('active')
     const search = searchParams.get('search')
 
-    let query = admin
-      .from('catalog_items')
-      .select('sku, name, subcategory, specs, notes, active, image_url, sort_order, created_at, updated_at, catalog_categories(slug)')
-      .order('sort_order', { ascending: true, nullsFirst: false })
-      .limit(1000)
-    if (activeParam === 'true') query = query.eq('active', true)
-    else if (activeParam === 'false') query = query.eq('active', false)
-    if (search) query = query.ilike('name', `%${search}%`)
+    const selectWithRetail =
+      'sku, name, subcategory, specs, notes, active, image_url, sort_order, retail_price, created_at, updated_at, catalog_categories(slug)'
+    const selectWithoutRetail =
+      'sku, name, subcategory, specs, notes, active, image_url, sort_order, created_at, updated_at, catalog_categories(slug)'
 
-    const { data, error } = await query
+    function buildQuery(columns: string) {
+      let query = admin
+        .from('catalog_items')
+        .select(columns)
+        .order('sort_order', { ascending: true, nullsFirst: false })
+        .limit(1000)
+      if (activeParam === 'true') query = query.eq('active', true)
+      else if (activeParam === 'false') query = query.eq('active', false)
+      if (search) query = query.ilike('name', `%${search}%`)
+      return query
+    }
+
+    let { data, error } = await buildQuery(selectWithRetail)
+    if (error && /retail_price/i.test(error.message || '')) {
+      ;({ data, error } = await buildQuery(selectWithoutRetail))
+    }
     if (error) return jsonError(500, error.message)
 
     type Row = {
@@ -219,11 +243,12 @@ export async function GET(request: NextRequest) {
       active: boolean
       image_url: string | null
       sort_order: number | null
+      retail_price?: number | null
       created_at: string
       updated_at: string
       catalog_categories: { slug: string } | { slug: string }[] | null
     }
-    let items = (data || []).map((row: Row) => {
+    let items = ((data || []) as unknown as Row[]).map((row: Row) => {
       const cat = Array.isArray(row.catalog_categories) ? row.catalog_categories[0] : row.catalog_categories
       return {
         sku: row.sku,
@@ -235,6 +260,7 @@ export async function GET(request: NextRequest) {
         active: row.active,
         image_url: row.image_url,
         sort_order: row.sort_order,
+        retail_price: row.retail_price ?? null,
         created_at: row.created_at,
         updated_at: row.updated_at,
       }

@@ -1,6 +1,7 @@
 import { getSessionInfo } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
+import CopyPublicRetailLink from '../components/CopyPublicRetailLink'
 import BotRequestCard, { type BotRequestRow } from '../components/BotRequestCard'
 import { CATEGORY_VALUES, PRIORITY_VALUES, STATUS_VALUES, FROM_BOT_VALUES, botRequestFromBotLabel } from '@/lib/bot/requestRules'
 import { formatEasternTime } from '@/lib/dates'
@@ -90,7 +91,7 @@ export default async function BotRequestsPage({ searchParams }: { searchParams: 
         chips on each card are exactly what that approval covers.
       </p>
 
-      <div className="flex gap-2 mb-5">
+      <div className="flex gap-2 mb-5 items-center flex-wrap">
         <Link
           href="/bot-requests"
           className={`text-sm px-3 py-1.5 rounded-lg border ${activeTab === 'requests' ? 'bg-orange-600 border-orange-600 text-white' : 'border-zinc-700 text-gray-300'}`}
@@ -103,6 +104,7 @@ export default async function BotRequestsPage({ searchParams }: { searchParams: 
         >
           Orders
         </Link>
+        <CopyPublicRetailLink />
       </div>
 
       {activeTab === 'orders' ? (
@@ -111,6 +113,7 @@ export default async function BotRequestsPage({ searchParams }: { searchParams: 
           {orderRows.map((o) => {
             const customer = Array.isArray(o.customers) ? o.customers[0] : o.customers
             const submittedBy = o.link_label || o.submitter_name || 'Customer'
+            const customerLabel = customer?.name || o.submitter_name || 'Public catalog'
             return (
               <Link
                 key={o.id}
@@ -119,7 +122,7 @@ export default async function BotRequestsPage({ searchParams }: { searchParams: 
               >
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-sm font-medium">
-                    {o.request_number} - {customer?.name || 'Unknown customer'}
+                    {o.request_number} - {customerLabel}
                     {o.flagged && <span className="ml-2 text-xs text-amber-400">Double-check</span>}
                   </p>
                   <span className="text-xs text-gray-500 shrink-0">{o.status}</span>

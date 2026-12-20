@@ -2,6 +2,8 @@
 
 import { useMemo, useRef, useState, useEffect, useCallback } from 'react'
 import { submitOrderRequestAction, type OrderAccessInput } from '../actions/orderSubmit'
+import { submitPublicCatalogRequestAction } from '../actions/publicCatalogSubmit'
+import { formatCatalogPrice, isQuoteOnRequestPrice, pricedLineTotal } from '@/lib/orderPage/quotePrice'
 
 export type OrderPageItem = {
   sku: string
@@ -19,22 +21,28 @@ export type OrderPageCategory = {
   items: OrderPageItem[]
 }
 
-export type OrderAccessContext = OrderAccessInput
+export type OrderAccessContext = OrderAccessInput | { kind: 'catalog' }
 
 export default function OrderPageClient({
   customerName,
   categories,
   access,
+  banner,
 }: {
   customerName: string
   categories: OrderPageCategory[]
   access: OrderAccessContext
+  banner?: string
 }) {
+  const isPublicCatalog = access.kind === 'catalog'
   const [activeCategory, setActiveCategory] = useState(categories[0]?.slug ?? '')
   const [qtyBySku, setQtyBySku] = useState<Record<string, number>>({})
   const [lightboxSku, setLightboxSku] = useState<string | null>(null)
   const [view, setView] = useState<'browse' | 'review' | 'done'>('browse')
   const [notes, setNotes] = useState('')
+  const [contactName, setContactName] = useState('')
+  const [contactPhone, setContactPhone] = useState('')
+  const [contactEmail, setContactEmail] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [requestNumber, setRequestNumber] = useState<string | null>(null)
@@ -54,21 +62,46 @@ export default function OrderPageClient({
         .map((i) => ({ ...i, qty: qtyBySku[i.sku] })),
     [allItems, qtyBySku]
   )
-  const subtotal = useMemo(() => lines.reduce((sum, l) => sum + l.price * l.qty, 0), [lines])
+  const subtotal = useMemo(() => lines.reduce((sum, l) => sum + pricedLineTotal(l.price, l.qty), 0), [lines])
   const lineCount = lines.length
+  const hasQuoteLines = lines.some((l) => isQuoteOnRequestPrice(l.price))
 
   async function handleSubmit() {
+    if (isPublicCatalog) {
+      if (!contactName.trim()) {
+        setSubmitError('Please enter your name.')
+        return
+      }
+      if (!contactPhone.trim()) {
+        setSubmitError('Please enter your phone number.')
+        return
+      }
+      if (!contactEmail.trim()) {
+        setSubmitError('Please enter a valid email address.')
+        return
+      }
+    }
     setSubmitting(true)
     setSubmitError('')
-    const result = await submitOrderRequestAction({
-      access,
-      submissionId: submissionIdRef.current,
-      lines: lines.map((l) => ({ sku: l.sku, qty: l.qty })),
-      notes,
-      // Honeypot - a real visitor never fills this (it's visually hidden
-      // and has no label), a bot filling every field often does.
-      honeypot: (document.getElementById('order-honeypot') as HTMLInputElement | null)?.value || '',
-    })
+    const honeypot = (document.getElementById('order-honeypot') as HTMLInputElement | null)?.value || ''
+    const payloadLines = lines.map((l) => ({ sku: l.sku, qty: l.qty }))
+    const result = isPublicCatalog
+      ? await submitPublicCatalogRequestAction({
+          submissionId: submissionIdRef.current,
+          lines: payloadLines,
+          notes,
+          name: contactName,
+          phone: contactPhone,
+          email: contactEmail,
+          honeypot,
+        })
+      : await submitOrderRequestAction({
+          access: access as Exclude<OrderAccessContext, { kind: 'catalog' }>,
+          submissionId: submissionIdRef.current,
+          lines: payloadLines,
+          notes,
+          honeypot,
+        })
     setSubmitting(false)
     if (!result.ok) {
       setSubmitError(result.error)
@@ -83,10 +116,10 @@ export default function OrderPageClient({
       <main className="min-h-screen bg-black text-white flex items-center justify-center p-4">
         <div className="max-w-md text-center space-y-4">
           <img src="/images/logo.png" alt="Savage Chainsaws" className="h-14 w-14 mx-auto object-contain" />
-          <h1 className="text-xl font-bold">Order request received</h1>
+          <h1 className="text-xl font-bold">{isPublicCatalog ? 'Request received' : 'Order request received'}</h1>
           <p className="text-gray-400">
             {requestNumber ? `Reference ${requestNumber}. ` : ''}
-            Savage Chainsaws will review this order and follow up with you directly.
+            Savage Chainsaws will review this {isPublicCatalog ? 'request' : 'order'} and follow up with you directly.
           </p>
         </div>
       </main>
@@ -100,7 +133,7 @@ export default function OrderPageClient({
           <button onClick={() => setView('browse')} className="text-sm text-gray-400 hover:text-white">
             ← Back
           </button>
-          <h1 className="text-sm font-semibold">Review order</h1>
+          <h1 className="text-sm font-semibold">{isPublicCatalog ? 'Review request' : 'Review order'}</h1>
           <span />
         </header>
 
@@ -114,7 +147,9 @@ export default function OrderPageClient({
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <QtyStepper qty={l.qty} onChange={(q) => setQty(l.sku, q)} />
-                <span className="text-sm w-16 text-right">${(l.price * l.qty).toFixed(2)}</span>
+                <span className="text-sm w-28 text-right">
+                  {isQuoteOnRequestPrice(l.price) ? formatCatalogPrice(l.price, l.notes) : `$${(l.price * l.qty).toFixed(2)}`}
+                </span>
               </div>
             </div>
           ))}
@@ -123,6 +158,47 @@ export default function OrderPageClient({
             <div className="flex items-center justify-between pt-2 border-t border-zinc-800 text-sm">
               <span className="text-gray-400">Estimated subtotal</span>
               <span className="font-semibold">${subtotal.toFixed(2)}</span>
+            </div>
+          )}
+          {hasQuoteLines && (
+            <p className="text-xs text-amber-500/80">Quote-on-request items are listed for follow-up and are not included in the subtotal.</p>
+          )}
+
+          {isPublicCatalog && (
+            <div className="space-y-3 pt-2">
+              <div>
+                <label className="block text-xs text-gray-500 uppercase tracking-wider mb-1.5">Name</label>
+                <input
+                  type="text"
+                  value={contactName}
+                  onChange={(e) => setContactName(e.target.value.slice(0, 200))}
+                  required
+                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm"
+                  placeholder="Your name"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-gray-500 uppercase tracking-wider mb-1.5">Phone</label>
+                <input
+                  type="tel"
+                  value={contactPhone}
+                  onChange={(e) => setContactPhone(e.target.value.slice(0, 40))}
+                  required
+                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm"
+                  placeholder="Phone number"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-gray-500 uppercase tracking-wider mb-1.5">Email</label>
+                <input
+                  type="email"
+                  value={contactEmail}
+                  onChange={(e) => setContactEmail(e.target.value.slice(0, 320))}
+                  required
+                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm"
+                  placeholder="you@email.com"
+                />
+              </div>
             </div>
           )}
 
@@ -154,7 +230,7 @@ export default function OrderPageClient({
             disabled={submitting || lines.length === 0}
             className="w-full bg-orange-600 hover:bg-orange-500 disabled:opacity-50 text-white font-medium py-3 rounded-lg transition"
           >
-            {submitting ? 'Submitting...' : 'Submit order request'}
+            {submitting ? 'Submitting...' : isPublicCatalog ? 'Submit parts request' : 'Submit order request'}
           </button>
         </div>
       </main>
@@ -171,6 +247,9 @@ export default function OrderPageClient({
             <p className="text-xs text-gray-500 truncate">{customerName}</p>
           </div>
         </div>
+        {banner && (
+          <p className="px-4 pb-3 text-xs text-gray-400 leading-relaxed">{banner}</p>
+        )}
         {categories.length > 0 && (
           <nav className="flex gap-2 overflow-x-auto px-4 pb-3 no-scrollbar">
             {categories.map((c) => (
@@ -214,7 +293,7 @@ export default function OrderPageClient({
             onClick={() => setView('review')}
             className="w-full bg-orange-600 hover:bg-orange-500 text-white font-medium py-3 rounded-lg transition flex items-center justify-center gap-2"
           >
-            Review order ({lineCount} {lineCount === 1 ? 'item' : 'items'})
+            {isPublicCatalog ? 'Review request' : 'Review order'} ({lineCount} {lineCount === 1 ? 'item' : 'items'})
           </button>
         </div>
       )}
@@ -242,6 +321,7 @@ function ItemCard({
   onChangeQty: (qty: number) => void
   onOpenImage: () => void
 }) {
+  const quote = isQuoteOnRequestPrice(item.price)
   return (
     <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden flex flex-col">
       <button onClick={onOpenImage} className="aspect-square bg-zinc-800 flex items-center justify-center" aria-label={`View photo of ${item.name}`}>
@@ -255,8 +335,10 @@ function ItemCard({
       <div className="p-2.5 flex-1 flex flex-col gap-1.5">
         <p className="text-xs font-medium leading-snug line-clamp-2">{item.name}</p>
         {item.specs && <p className="text-[11px] text-gray-500 line-clamp-1">{item.specs}</p>}
-        {item.notes && <p className="text-[11px] text-amber-500/80 line-clamp-2">{item.notes}</p>}
-        <p className="text-sm font-semibold mt-auto">${item.price.toFixed(2)}</p>
+        {item.notes && !quote && <p className="text-[11px] text-amber-500/80 line-clamp-2">{item.notes}</p>}
+        <p className={`text-sm font-semibold mt-auto ${quote ? 'text-amber-500/90 text-xs font-medium' : ''}`}>
+          {formatCatalogPrice(item.price, item.notes)}
+        </p>
         <QtyStepper qty={qty} onChange={onChangeQty} compact />
       </div>
     </div>
@@ -339,7 +421,7 @@ function Lightbox({
         )}
         <p className="text-white font-medium">{item.name}</p>
         {item.specs && <p className="text-gray-400 text-sm">{item.specs}</p>}
-        <p className="text-white font-semibold">${item.price.toFixed(2)}</p>
+        <p className="text-white font-semibold">{formatCatalogPrice(item.price, item.notes)}</p>
       </div>
     </div>
   )

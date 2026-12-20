@@ -36,6 +36,7 @@ export default async function OrderRequestDetailPage({ params }: { params: Promi
 
   const customer = Array.isArray(order.customers) ? order.customers[0] : order.customers
   const submittedBy = order.link_label || order.submitter_name || 'Customer'
+  const customerLabel = customer?.name || (order.submitted_via === 'catalog' ? order.submitter_name || 'Public catalog' : 'Unknown')
   const isTerminal = order.status === 'converted' || order.status === 'declined'
 
   return (
@@ -60,7 +61,7 @@ export default async function OrderRequestDetailPage({ params }: { params: Promi
 
       <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 mb-4 space-y-1">
         <p className="text-sm">
-          <span className="text-gray-500">Customer:</span> {customer?.name || 'Unknown'}
+          <span className="text-gray-500">Customer:</span> {customerLabel}
         </p>
         <p className="text-sm">
           <span className="text-gray-500">Submitted by:</span> {submittedBy}
@@ -109,8 +110,12 @@ export default async function OrderRequestDetailPage({ params }: { params: Promi
                     ))}
                 </td>
                 <td className="text-right px-3 py-2">{line.qty}</td>
-                <td className="text-right px-3 py-2">${Number(line.unit_price).toFixed(2)}</td>
-                <td className="text-right px-3 py-2">${Number(line.line_total).toFixed(2)}</td>
+                <td className="text-right px-3 py-2">
+                  {Number(line.unit_price) > 0 ? `$${Number(line.unit_price).toFixed(2)}` : 'Upon request'}
+                </td>
+                <td className="text-right px-3 py-2">
+                  {Number(line.line_total) > 0 || Number(line.unit_price) > 0 ? `$${Number(line.line_total).toFixed(2)}` : 'Upon request'}
+                </td>
               </tr>
             ))}
           </tbody>
