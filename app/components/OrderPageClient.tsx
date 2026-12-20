@@ -4,6 +4,7 @@ import { useMemo, useRef, useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { submitOrderRequestAction, type OrderAccessInput } from '../actions/orderSubmit'
+import MerchNavLink from './MerchNavLink'
 import {
   ALL_SUBCATEGORY_ID,
   buildSubcategoryTabs,
@@ -227,28 +228,27 @@ export default function OrderPageClient({
             </Link>
           )}
         </div>
-        {categories.length > 0 && (
-          <nav className="flex gap-2 overflow-x-auto px-4 pb-3 no-scrollbar">
-            {categories.map((c) => (
-              <button
-                key={c.slug}
-                type="button"
-                onClick={() => selectCategory(c.slug)}
-                className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition ${
-                  c.slug === ROPE_CLIMBING_SLUG
-                    ? c.slug === activeCategory
-                      ? 'rope-climbing-tab-active'
-                      : 'rope-climbing-tab'
-                    : c.slug === activeCategory
-                      ? 'bg-orange-600 border-orange-600 text-white'
-                      : 'border-zinc-700 text-gray-300'
-                }`}
-              >
-                {c.name}
-              </button>
-            ))}
-          </nav>
-        )}
+        <nav className="flex gap-2 overflow-x-auto px-4 pb-3 no-scrollbar">
+          {categories.map((c) => (
+            <button
+              key={c.slug}
+              type="button"
+              onClick={() => selectCategory(c.slug)}
+              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition ${
+                c.slug === ROPE_CLIMBING_SLUG
+                  ? c.slug === activeCategory
+                    ? 'rope-climbing-tab-active'
+                    : 'rope-climbing-tab'
+                  : c.slug === activeCategory
+                    ? 'bg-orange-600 border-orange-600 text-white'
+                    : 'border-zinc-700 text-gray-300'
+              }`}
+            >
+              {c.name}
+            </button>
+          ))}
+          <MerchNavLink className="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-orange-500 text-orange-400 hover:bg-orange-500/10 transition" />
+        </nav>
         {subcategoryTabs.length > 0 && (
           <nav
             aria-label="Filter by equipment type"
