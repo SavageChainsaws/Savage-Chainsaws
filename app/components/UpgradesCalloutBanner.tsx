@@ -13,14 +13,25 @@ export default function UpgradesCalloutBanner({ href }: { href: string }) {
             <span className="absolute inline-flex h-full w-full rounded-full bg-[#ffb347] opacity-90 animate-upgrades-dot-ping" />
             <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-[#f05100] ring-2 ring-[#ffb347]" />
           </span>
-          <div className="min-w-0 flex-1">
+          <div className="flex min-w-0 flex-1 flex-col">
             <p className="text-base font-extrabold leading-snug tracking-tight text-white sm:text-lg">
               Performance Saw Modifications & Upgrades — Sold Here
             </p>
             <p className="mt-1 text-sm font-medium text-[#ffb347]">Custom STIHL & Echo upgrades · Prices upon request for build</p>
-            <span className="mt-3 inline-flex items-center rounded-lg bg-[#f05100] px-4 py-2.5 text-sm font-extrabold text-white shadow-[0_0_18px_rgba(240,81,0,0.85)] animate-upgrades-cta-pulse transition group-hover:bg-[#ff6a1a] group-hover:shadow-[0_0_24px_rgba(255,179,71,0.95)]">
+            <span className="mt-3 inline-flex w-fit items-center rounded-lg bg-[#f05100] px-4 py-2.5 text-sm font-extrabold text-white shadow-[0_0_18px_rgba(240,81,0,0.85)] animate-upgrades-cta-pulse transition group-hover:bg-[#ff6a1a] group-hover:shadow-[0_0_24px_rgba(255,179,71,0.95)]">
               Explore Upgrades →
             </span>
+            <div className="mt-3 inline-flex w-fit max-w-full flex-col gap-1.5 rounded-lg border border-[#f05100]/60 bg-black/40 px-2.5 py-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/upgrades/westcoast-saw-logo.png"
+                alt="Westcoast Saw"
+                className="h-8 w-auto max-w-[180px] object-contain object-left sm:h-9 sm:max-w-[210px]"
+              />
+              <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#ffb347] sm:text-xs">
+                Proud Westcoast Saw Dealer
+              </p>
+            </div>
           </div>
         </div>
         <UpgradeBannerPhotos className="w-full sm:w-[54%] sm:shrink-0" />
