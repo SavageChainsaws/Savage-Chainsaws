@@ -4,7 +4,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { getSessionInfo } from '@/lib/supabase/server'
 import { parseOrderPagePath } from '@/lib/orderPage/linkCode'
 import { resolveLinkAccess } from '@/lib/orderPage/orderAccess'
-import { loadCustomerCatalog } from '@/lib/orderPage/catalogForCustomer'
+import { loadPricedCustomerCatalog } from '@/lib/orderPage/customerMarginPricing'
 import { loadCatalogCostsBySku } from '@/lib/orderPage/catalogCosts'
 import { toOrderPageCategories } from '@/lib/orderPage/toOrderPageCategories'
 import type { AdminOrderView } from '@/lib/orderPage/orderPageTypes'
@@ -32,6 +32,9 @@ export const metadata = {
 // Cost figures are loaded only after getSessionInfo() reports an admin
 // session. An unauthenticated visitor, a customer, or an order-only user
 // never receives cost data in HTML, the RSC payload, or this page's props.
+// Customer-facing prices may already include a server-side min-margin
+// adjustment; the margin, dealer cost, and list price themselves are never
+// attached to the public category payload.
 export default async function OrderLinkPage({ params }: { params: Promise<{ segment: string }> }) {
   const { segment } = await params
   const admin = createAdminClient()
@@ -54,7 +57,7 @@ export default async function OrderLinkPage({ params }: { params: Promise<{ segm
     notFound()
   }
 
-  const categories = await loadCustomerCatalog(admin, access.customerId)
+  const categories = await loadPricedCustomerCatalog(admin, access.customerId, { linkId: access.linkId })
   const pageCategories = toOrderPageCategories(categories)
 
   const { isAdmin } = await getSessionInfo()
