@@ -6,6 +6,7 @@ import { loadCatalogCostsBySku, loadCustomersWithCatalogs } from '@/lib/orderPag
 import { toOrderPageCategories } from '@/lib/orderPage/toOrderPageCategories'
 import type { AdminOrderView } from '@/lib/orderPage/orderPageTypes'
 import OrderPageClient from '@/app/components/OrderPageClient'
+import { upgradesHrefForReturnPath } from '@/lib/orderPage/upgradeReturnPath'
 
 export const metadata = {
   title: 'Order - Savage Chainsaws',
@@ -56,6 +57,7 @@ export default async function OrderPage({
         categories={pageCategories}
         access={{ kind: 'admin' }}
         adminView={adminView}
+        upgradesHref={upgradesHrefForReturnPath('/order')}
       />
     )
   }
@@ -78,5 +80,12 @@ export default async function OrderPage({
   }
 
   const categories = await loadPricedCustomerCatalog(admin, customerId)
-  return <OrderPageClient customerName={customerName} categories={toOrderPageCategories(categories)} access={access} />
+  return (
+    <OrderPageClient
+      customerName={customerName}
+      categories={toOrderPageCategories(categories)}
+      access={access}
+      upgradesHref={upgradesHrefForReturnPath('/order')}
+    />
+  )
 }
