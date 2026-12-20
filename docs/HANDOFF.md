@@ -275,7 +275,9 @@ Equipment section on `/order` also has subcategory filter tabs: an
 explicit `catalog_items.subcategory` is used when set, otherwise the
 item is classified from its name/specs (`lib/orderPage/ropeClimbingSubcategory.ts`).
 That section is framed with a hi-vis yellow-lime braided-rope border so
-it stands out from the other catalog categories.
+it stands out from the other catalog categories. The order-page header
+also shows a customer-facing delivery note: orders of $150+ on qualifying
+items qualify for next business day delivery.
 
 **Migration (`supabase/migrations/20261216001018_customer_order_page.sql`,
 renamed from `20261215210000_...` to match the version Supabase actually

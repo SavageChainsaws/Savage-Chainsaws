@@ -6,6 +6,7 @@ Only Claude writes code or runs migrations (see `docs/HANDOFF.md` §7) — an en
 
 ## 2026-12-20
 
+- **[Cursor]** Added a customer-facing delivery note to the Savage Chainsaws header on `/order` and `/order/<slug>-<code>`: "Orders of $150+ on qualifying items qualify for next business day delivery." The amber pill sits opposite the brand on desktop and tucks under the brand on mobile. Copy stays customer-facing with no supplier name.
 - **[Claude]** Tightened the Chainsaw Upgrades callout so it sits shorter above the supplies product cards. The pulsing "See what we can install for you" button sits beside the Westcoast Saw dealer badge, and the two saw photos scale to the slimmer height.
 - **[Claude]** Changed the Chainsaw Upgrades callout button to "See what we can install for you" and merged the dashboard Supplies links plus admin Cost & Retail toggle from main.
 - **[Claude]** Added a public `/merch` page and a Merch tab on the customer order pages (`/order`, `/order/[slug]`), plus dashboard/customer-portal nav links. Catalog lives in `lib/merch/catalog.ts`: shirts first (Available Now · Made to Order, sizes & pricing on request, no dollar price), hats and custom powder-coated scrench holders both Coming Soon with a disabled CTA. Coming from a supplies page stores that `/order` path in sessionStorage so `/merch` can show "← Back to Supplies" without putting the secret order-link code in the merch URL.
