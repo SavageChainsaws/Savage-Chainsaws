@@ -2,6 +2,12 @@
 
 import { useMemo, useRef, useState, useEffect, useCallback } from 'react'
 import { submitOrderRequestAction, type OrderAccessInput } from '../actions/orderSubmit'
+import {
+  formatCatalogItemPrice,
+  formatOrderLineTotal,
+  formatOrderSubtotal,
+  isQuoteOnRequestPrice,
+} from '@/lib/orderPage/pricing'
 
 export type OrderPageItem = {
   sku: string
@@ -54,7 +60,7 @@ export default function OrderPageClient({
         .map((i) => ({ ...i, qty: qtyBySku[i.sku] })),
     [allItems, qtyBySku]
   )
-  const subtotal = useMemo(() => lines.reduce((sum, l) => sum + l.price * l.qty, 0), [lines])
+  const subtotalLabel = useMemo(() => formatOrderSubtotal(lines), [lines])
   const lineCount = lines.length
 
   async function handleSubmit() {
@@ -111,18 +117,23 @@ export default function OrderPageClient({
               <div className="min-w-0">
                 <p className="text-sm font-medium truncate">{l.name}</p>
                 {l.specs && <p className="text-xs text-gray-500 truncate">{l.specs}</p>}
+                {isQuoteOnRequestPrice(l.price) && (
+                  <p className="text-xs text-amber-500/80">{formatCatalogItemPrice(l.price, l.notes)}</p>
+                )}
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <QtyStepper qty={l.qty} onChange={(q) => setQty(l.sku, q)} />
-                <span className="text-sm w-16 text-right">${(l.price * l.qty).toFixed(2)}</span>
+                <span className={`text-sm text-right ${isQuoteOnRequestPrice(l.price) ? 'max-w-[7.5rem] leading-snug text-amber-400' : 'w-16'}`}>
+                  {formatOrderLineTotal(l.price, l.qty)}
+                </span>
               </div>
             </div>
           ))}
 
           {lines.length > 0 && (
-            <div className="flex items-center justify-between pt-2 border-t border-zinc-800 text-sm">
+            <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-800 text-sm">
               <span className="text-gray-400">Estimated subtotal</span>
-              <span className="font-semibold">${subtotal.toFixed(2)}</span>
+              <span className="font-semibold text-right">{subtotalLabel}</span>
             </div>
           )}
 
@@ -255,8 +266,12 @@ function ItemCard({
       <div className="p-2.5 flex-1 flex flex-col gap-1.5">
         <p className="text-xs font-medium leading-snug line-clamp-2">{item.name}</p>
         {item.specs && <p className="text-[11px] text-gray-500 line-clamp-1">{item.specs}</p>}
-        {item.notes && <p className="text-[11px] text-amber-500/80 line-clamp-2">{item.notes}</p>}
-        <p className="text-sm font-semibold mt-auto">${item.price.toFixed(2)}</p>
+        {item.notes && !isQuoteOnRequestPrice(item.price) && (
+          <p className="text-[11px] text-amber-500/80 line-clamp-2">{item.notes}</p>
+        )}
+        <p className={`mt-auto ${isQuoteOnRequestPrice(item.price) ? 'text-[11px] text-amber-500/80 leading-snug' : 'text-sm font-semibold'}`}>
+          {formatCatalogItemPrice(item.price, item.notes)}
+        </p>
         <QtyStepper qty={qty} onChange={onChangeQty} compact />
       </div>
     </div>
@@ -339,7 +354,9 @@ function Lightbox({
         )}
         <p className="text-white font-medium">{item.name}</p>
         {item.specs && <p className="text-gray-400 text-sm">{item.specs}</p>}
-        <p className="text-white font-semibold">${item.price.toFixed(2)}</p>
+        <p className={isQuoteOnRequestPrice(item.price) ? 'text-amber-400 text-sm' : 'text-white font-semibold'}>
+          {formatCatalogItemPrice(item.price, item.notes)}
+        </p>
       </div>
     </div>
   )
