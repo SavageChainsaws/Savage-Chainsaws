@@ -1,7 +1,11 @@
 'use client'
 
 import { useMemo, useRef, useState, useEffect, useCallback } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { submitOrderRequestAction, type OrderAccessInput } from '../actions/orderSubmit'
+import type { AdminOrderView, OrderPageCategory, OrderPageItem } from '@/lib/orderPage/orderPageTypes'
+import { formatCostPrice, formatMargin } from '@/lib/orderPage/pricingDisplay'
 import {
   formatCatalogItemPrice,
   formatOrderLineTotal,
@@ -9,33 +13,25 @@ import {
   isQuoteOnRequestPrice,
 } from '@/lib/orderPage/pricing'
 
-export type OrderPageItem = {
-  sku: string
-  name: string
-  subcategory: string | null
-  specs: string | null
-  notes: string | null
-  price: number
-  imageUrl: string | null
-}
+export type { OrderPageCategory, OrderPageItem }
 
-export type OrderPageCategory = {
-  slug: string
-  name: string
-  items: OrderPageItem[]
-}
+export type OrderAccessContext = OrderAccessInput | { kind: 'admin' }
 
-export type OrderAccessContext = OrderAccessInput
+type PricingMode = 'cost-retail' | 'retail-only'
 
 export default function OrderPageClient({
   customerName,
   categories,
   access,
+  adminView,
 }: {
   customerName: string
   categories: OrderPageCategory[]
   access: OrderAccessContext
+  adminView?: AdminOrderView
 }) {
+  const isAdminView = !!adminView
+  const isReferenceOnly = access.kind === 'admin'
   const [activeCategory, setActiveCategory] = useState(categories[0]?.slug ?? '')
   const [qtyBySku, setQtyBySku] = useState<Record<string, number>>({})
   const [lightboxSku, setLightboxSku] = useState<string | null>(null)
@@ -44,8 +40,10 @@ export default function OrderPageClient({
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [requestNumber, setRequestNumber] = useState<string | null>(null)
+  const [pricingMode, setPricingMode] = useState<PricingMode>(isAdminView ? 'cost-retail' : 'retail-only')
   const submissionIdRef = useRef<string>(crypto.randomUUID())
 
+  const showInternalPricing = isAdminView && pricingMode === 'cost-retail'
   const allItems = useMemo(() => categories.flatMap((c) => c.items), [categories])
   const currentCategory = categories.find((c) => c.slug === activeCategory) ?? categories[0]
 
@@ -64,6 +62,7 @@ export default function OrderPageClient({
   const lineCount = lines.length
 
   async function handleSubmit() {
+    if (access.kind === 'admin') return
     setSubmitting(true)
     setSubmitError('')
     const result = await submitOrderRequestAction({
@@ -84,6 +83,15 @@ export default function OrderPageClient({
     setView('done')
   }
 
+  const adminChrome = isAdminView ? (
+    <AdminPricingChrome
+      mode={pricingMode}
+      onModeChange={setPricingMode}
+      customers={adminView.customers}
+      selectedCustomerId={adminView.selectedCustomerId}
+    />
+  ) : null
+
   if (view === 'done') {
     return (
       <main className="min-h-screen bg-black text-white flex items-center justify-center p-4">
@@ -102,6 +110,7 @@ export default function OrderPageClient({
   if (view === 'review') {
     return (
       <main className="min-h-screen bg-black text-white pb-28">
+        {adminChrome}
         <header className="sticky top-0 bg-black border-b border-zinc-800 p-4 flex items-center justify-between">
           <button onClick={() => setView('browse')} className="text-sm text-gray-400 hover:text-white">
             ← Back
@@ -120,10 +129,15 @@ export default function OrderPageClient({
                 {isQuoteOnRequestPrice(l.price) && (
                   <p className="text-xs text-amber-500/80">{formatCatalogItemPrice(l.price, l.notes)}</p>
                 )}
+                {showInternalPricing && (
+                  <p className="text-[11px] text-amber-400 mt-1">
+                    Cost {formatCostPrice(adminView?.costsBySku[l.sku])} · Margin {formatMargin(l.price, adminView?.costsBySku[l.sku])}
+                  </p>
+                )}
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <QtyStepper qty={l.qty} onChange={(q) => setQty(l.sku, q)} />
-                <span className={`text-sm text-right ${isQuoteOnRequestPrice(l.price) ? 'max-w-[7.5rem] leading-snug text-amber-400' : 'w-16'}`}>
+                <span className={`text-sm text-right ${isQuoteOnRequestPrice(l.price) ? 'max-w-[7.5rem] leading-snug text-amber-400' : 'w-20'}`}>
                   {formatOrderLineTotal(l.price, l.qty)}
                 </span>
               </div>
@@ -174,13 +188,19 @@ export default function OrderPageClient({
 
   return (
     <main className="min-h-screen bg-black text-white pb-24">
-      <header className="sticky top-0 z-10 bg-black border-b border-zinc-800">
+      {adminChrome}
+      <header className={`${isAdminView ? '' : 'sticky top-0 z-10'} bg-black border-b border-zinc-800`}>
         <div className="p-4 flex items-center gap-3">
           <img src="/images/logo.png" alt="Savage Chainsaws" className="h-9 w-9 object-contain" />
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold truncate">Savage Chainsaws</p>
             <p className="text-xs text-gray-500 truncate">{customerName}</p>
           </div>
+          {isAdminView && (
+            <Link href="/" className="text-xs text-gray-400 hover:text-white border border-zinc-700 rounded-lg px-2.5 py-1.5 shrink-0">
+              Dashboard
+            </Link>
+          )}
         </div>
         {categories.length > 0 && (
           <nav className="flex gap-2 overflow-x-auto px-4 pb-3 no-scrollbar">
@@ -213,13 +233,16 @@ export default function OrderPageClient({
                 qty={qtyBySku[item.sku] || 0}
                 onChangeQty={(q) => setQty(item.sku, q)}
                 onOpenImage={() => setLightboxSku(item.sku)}
+                cost={showInternalPricing ? adminView?.costsBySku[item.sku] : undefined}
+                showInternalPricing={showInternalPricing}
+                hideQty={isReferenceOnly}
               />
             ))}
           </div>
         )}
       </div>
 
-      {lineCount > 0 && (
+      {lineCount > 0 && !isReferenceOnly && (
         <div className="fixed bottom-0 left-0 right-0 bg-black border-t border-zinc-800 p-4">
           <button
             onClick={() => setView('review')}
@@ -236,9 +259,79 @@ export default function OrderPageClient({
           activeSku={lightboxSku}
           onChangeSku={setLightboxSku}
           onClose={() => setLightboxSku(null)}
+          cost={showInternalPricing ? adminView?.costsBySku[lightboxSku] : undefined}
+          showInternalPricing={showInternalPricing}
         />
       )}
     </main>
+  )
+}
+
+function AdminPricingChrome({
+  mode,
+  onModeChange,
+  customers,
+  selectedCustomerId,
+}: {
+  mode: PricingMode
+  onModeChange: (mode: PricingMode) => void
+  customers: { id: string; name: string }[]
+  selectedCustomerId: string | null
+}) {
+  const retailOnly = mode === 'retail-only'
+  const router = useRouter()
+  return (
+    <div
+      className={`sticky top-0 z-20 border-b px-3 py-2.5 ${
+        retailOnly ? 'bg-emerald-950 border-emerald-700' : 'bg-amber-950 border-amber-600'
+      }`}
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+        <div className="min-w-0 flex-1">
+          <p className={`text-xs font-bold uppercase tracking-wider ${retailOnly ? 'text-emerald-300' : 'text-amber-300'}`}>
+            {retailOnly ? 'Retail-only · safe to show a customer' : 'Internal · Cost & Retail visible'}
+          </p>
+          <p className="text-[11px] text-gray-300 mt-0.5">
+            {retailOnly
+              ? 'Costs, dealer pricing, and margins are hidden.'
+              : 'Flip to Retail-only before handing over your screen.'}
+          </p>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          {customers.length > 1 && selectedCustomerId && (
+            <form>
+              <select
+                name="customer"
+                defaultValue={selectedCustomerId}
+                onChange={(e) => {
+                  router.push(`/order?customer=${encodeURIComponent(e.target.value)}`)
+                }}
+                className="bg-black/40 border border-zinc-600 text-white text-xs rounded-lg px-2 py-2 max-w-[10rem]"
+                aria-label="Customer catalog"
+              >
+                {customers.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </form>
+          )}
+          <button
+            type="button"
+            onClick={() => onModeChange(retailOnly ? 'cost-retail' : 'retail-only')}
+            className={`min-h-11 px-4 py-2 rounded-lg text-sm font-semibold transition ${
+              retailOnly
+                ? 'bg-emerald-500 hover:bg-emerald-400 text-black'
+                : 'bg-[#f05100] hover:bg-orange-500 text-white'
+            }`}
+            aria-pressed={retailOnly}
+          >
+            {retailOnly ? 'Show Cost & Retail' : 'Retail-only'}
+          </button>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -247,12 +340,20 @@ function ItemCard({
   qty,
   onChangeQty,
   onOpenImage,
+  cost,
+  showInternalPricing,
+  hideQty,
 }: {
   item: OrderPageItem
   qty: number
   onChangeQty: (qty: number) => void
   onOpenImage: () => void
+  cost?: number
+  showInternalPricing: boolean
+  hideQty: boolean
 }) {
+  const quoteOnRequest = isQuoteOnRequestPrice(item.price)
+  const retailLabel = formatCatalogItemPrice(item.price, item.notes)
   return (
     <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden flex flex-col">
       <button onClick={onOpenImage} className="aspect-square bg-zinc-800 flex items-center justify-center" aria-label={`View photo of ${item.name}`}>
@@ -266,13 +367,21 @@ function ItemCard({
       <div className="p-2.5 flex-1 flex flex-col gap-1.5">
         <p className="text-xs font-medium leading-snug line-clamp-2">{item.name}</p>
         {item.specs && <p className="text-[11px] text-gray-500 line-clamp-1">{item.specs}</p>}
-        {item.notes && !isQuoteOnRequestPrice(item.price) && (
+        {item.notes && !quoteOnRequest && (
           <p className="text-[11px] text-amber-500/80 line-clamp-2">{item.notes}</p>
         )}
-        <p className={`mt-auto ${isQuoteOnRequestPrice(item.price) ? 'text-[11px] text-amber-500/80 leading-snug' : 'text-sm font-semibold'}`}>
-          {formatCatalogItemPrice(item.price, item.notes)}
-        </p>
-        <QtyStepper qty={qty} onChange={onChangeQty} compact />
+        {showInternalPricing ? (
+          <div className="mt-auto space-y-0.5 text-[11px]">
+            <p className="text-amber-300">Cost {formatCostPrice(cost)}</p>
+            <p className={`font-semibold text-white ${quoteOnRequest ? 'text-[11px] leading-snug' : 'text-sm'}`}>Retail {retailLabel}</p>
+            <p className="text-gray-400">Margin {formatMargin(item.price, cost)}</p>
+          </div>
+        ) : (
+          <p className={`mt-auto ${quoteOnRequest ? 'text-[11px] text-amber-500/80 leading-snug' : 'text-sm font-semibold'}`}>
+            {retailLabel}
+          </p>
+        )}
+        {!hideQty && <QtyStepper qty={qty} onChange={onChangeQty} compact />}
       </div>
     </div>
   )
@@ -306,11 +415,15 @@ function Lightbox({
   activeSku,
   onChangeSku,
   onClose,
+  cost,
+  showInternalPricing,
 }: {
   items: OrderPageItem[]
   activeSku: string
   onChangeSku: (sku: string) => void
   onClose: () => void
+  cost?: number
+  showInternalPricing: boolean
 }) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const touchStartX = useRef<number | null>(null)
@@ -329,6 +442,9 @@ function Lightbox({
   }, [index, items, onChangeSku, onClose])
 
   if (!item) return null
+
+  const quoteOnRequest = isQuoteOnRequestPrice(item.price)
+  const retailLabel = formatCatalogItemPrice(item.price, item.notes)
 
   return (
     <div
@@ -354,9 +470,15 @@ function Lightbox({
         )}
         <p className="text-white font-medium">{item.name}</p>
         {item.specs && <p className="text-gray-400 text-sm">{item.specs}</p>}
-        <p className={isQuoteOnRequestPrice(item.price) ? 'text-amber-400 text-sm' : 'text-white font-semibold'}>
-          {formatCatalogItemPrice(item.price, item.notes)}
-        </p>
+        {showInternalPricing ? (
+          <div className="space-y-1">
+            <p className="text-amber-300 text-sm">Cost {formatCostPrice(cost)}</p>
+            <p className={quoteOnRequest ? 'text-amber-400 text-sm' : 'text-white font-semibold'}>Retail {retailLabel}</p>
+            <p className="text-gray-400 text-sm">Margin {formatMargin(item.price, cost)}</p>
+          </div>
+        ) : (
+          <p className={quoteOnRequest ? 'text-amber-400 text-sm' : 'text-white font-semibold'}>{retailLabel}</p>
+        )}
       </div>
     </div>
   )

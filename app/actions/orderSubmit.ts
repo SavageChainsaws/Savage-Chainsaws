@@ -113,7 +113,7 @@ export async function submitOrderRequestAction(input: SubmitOrderInput): Promise
     orderUserId = orderUser.id
     submitterName = orderUser.name
     submitterEmail = orderUser.email
-  } else {
+  } else if (input.access.kind === 'portal') {
     const { user } = await getSessionInfo()
     if (!user) return { ok: false, error: 'Please sign in again.' }
     const { data: customer } = await admin.from('customers').select('id, name, email').eq('auth_user_id', user.id).maybeSingle()
@@ -122,6 +122,8 @@ export async function submitOrderRequestAction(input: SubmitOrderInput): Promise
     submittedVia = 'portal'
     submitterName = customer.name
     submitterEmail = customer.email
+  } else {
+    return { ok: false, error: 'This order page is a reference view and cannot submit an order.' }
   }
 
   const { data: customerRow } = await admin.from('customers').select('name').eq('id', customerId).maybeSingle()
