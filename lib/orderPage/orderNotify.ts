@@ -1,7 +1,13 @@
 import { escapeHtml } from '@/lib/text'
 import type { LineFlag } from './anomaly'
+import {
+  formatCatalogItemPrice,
+  formatOrderLineTotal,
+  formatOrderSubtotal,
+  isQuoteOnRequestPrice,
+} from './pricing'
 
-export type NotifyLine = { sku: string; name: string; qty: number; unitPrice: number; lineTotal: number }
+export type NotifyLine = { sku: string; name: string; qty: number; unitPrice: number; lineTotal: number; notes?: string | null }
 
 export type OrderNotifyInput = {
   requestNumber: string
@@ -22,16 +28,25 @@ export type OrderNotifyInput = {
 // all, just escaped plain text in a plain table, per spec 7.1's "render
 // customer text as escaped plain text everywhere" rule.
 export function buildOrderNotifyEmail(input: OrderNotifyInput): { subject: string; html: string } {
-  const subject = `New order request ${input.requestNumber} from ${input.customerName} ($${input.total.toFixed(2)} est.)`
+  const pricedLines = input.lines.map((l) => ({ price: l.unitPrice, qty: l.qty }))
+  const subtotalLabel = formatOrderSubtotal(pricedLines)
+  const quoteOnly = input.lines.length > 0 && input.lines.every((l) => isQuoteOnRequestPrice(l.unitPrice))
+  const mixedQuote = input.lines.some((l) => isQuoteOnRequestPrice(l.unitPrice)) && !quoteOnly
+  const totalLabel = quoteOnly
+    ? formatOrderSubtotal(pricedLines)
+    : mixedQuote
+      ? `$${input.total.toFixed(2)} (+ quoted items)`
+      : `$${input.total.toFixed(2)}`
+  const subject = `New order request ${input.requestNumber} from ${input.customerName} (${quoteOnly ? totalLabel : `$${input.total.toFixed(2)} est.`}${mixedQuote ? ' + quoted items' : ''})`
   const html = `
     <h2>New order request ${escapeHtml(input.requestNumber)}</h2>
     <p><strong>Customer:</strong> ${escapeHtml(input.customerName)}</p>
     <p><strong>Submitted by:</strong> ${escapeHtml(input.submittedBy)}</p>
     ${renderLineItemsTable(input.lines)}
     <p>
-      Estimated subtotal: $${input.subtotal.toFixed(2)}<br/>
-      Estimated tax (${input.taxRate}%): $${input.tax.toFixed(2)}<br/>
-      <strong>Estimated total: $${input.total.toFixed(2)}</strong>
+      Estimated subtotal: ${escapeHtml(subtotalLabel)}<br/>
+      Estimated tax (${input.taxRate}%): ${quoteOnly ? 'Quoted on request' : `$${input.tax.toFixed(2)}`}<br/>
+      <strong>Estimated total: ${escapeHtml(totalLabel)}</strong>
     </p>
     ${input.customerNotes ? `<p><strong>Customer notes:</strong> ${escapeHtml(input.customerNotes)}</p>` : ''}
     <p><a href="${escapeHtml(input.detailUrl)}">View this order request</a></p>
@@ -59,7 +74,7 @@ function renderLineItemsTable(lines: NotifyLine[]): string {
   const rows = lines
     .map(
       (l) =>
-        `<tr><td>${escapeHtml(l.sku)}</td><td>${escapeHtml(l.name)}</td><td>${l.qty}</td><td>$${l.unitPrice.toFixed(2)}</td><td>$${l.lineTotal.toFixed(2)}</td></tr>`
+        `<tr><td>${escapeHtml(l.sku)}</td><td>${escapeHtml(l.name)}</td><td>${l.qty}</td><td>${escapeHtml(formatCatalogItemPrice(l.unitPrice, l.notes))}</td><td>${escapeHtml(formatOrderLineTotal(l.unitPrice, l.qty))}</td></tr>`
     )
     .join('')
   return `<table border="1" cellpadding="6" cellspacing="0"><thead><tr><th>SKU</th><th>Item</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr></thead><tbody>${rows}</tbody></table>`
