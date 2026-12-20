@@ -6,6 +6,7 @@ Only Claude writes code or runs migrations (see `docs/HANDOFF.md` §7) — an en
 
 ## 2026-12-20
 
+- **[Claude]** Tightened the Chainsaw Upgrades callout so it sits shorter above the supplies product cards. The pulsing "See what we can install for you" button sits beside the Westcoast Saw dealer badge, and the two saw photos scale to the slimmer height.
 - **[Claude]** Changed the Chainsaw Upgrades callout button to "See what we can install for you" and merged the dashboard Supplies links plus admin Cost & Retail toggle from main.
 - **[Cursor]** Added a green Supplies link on the customer portal and admin dashboard, and an admin-only Cost & Retail / Retail-only toggle on `/order`. Cost figures load only after `getSessionInfo().isAdmin`; public `/order/<slug>-<code>` and customer/order-user sessions still receive retail prices only. Dealer cost is stored in a new admin-only `catalog_item_costs` table (`supabase/migrations/20261220040000_catalog_item_costs.sql`, **not applied to production — needs Jesse's go-ahead**). Until costs are loaded, Cost & Retail mode shows "Cost not on file" rather than inventing a number.
 - **[Claude]** Added a customer-facing **Chainsaw Upgrades** category on the `/order` selling page: Make → Model → compatible upgrades for STIHL and Echo, with photos, specs, Coming Soon / out-of-stock labels, no prices, a "Prices are quoted on request." disclaimer on item click, and quote lines submitted through the existing order-request flow.

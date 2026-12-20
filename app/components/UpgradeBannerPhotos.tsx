@@ -13,23 +13,31 @@ const PHOTOS = [
   },
 ] as const
 
-export default function UpgradeBannerPhotos({ className = '' }: { className?: string }) {
+export default function UpgradeBannerPhotos({
+  className = '',
+  compact = false,
+}: {
+  className?: string
+  compact?: boolean
+}) {
+  const frameClass = compact
+    ? 'relative min-h-[96px] overflow-hidden rounded-md border border-zinc-700/80 bg-zinc-900 sm:min-h-[124px]'
+    : 'relative min-h-[148px] overflow-hidden rounded-lg border border-zinc-700/80 bg-zinc-900 sm:min-h-[188px]'
+  const captionClass = compact
+    ? 'absolute bottom-0.5 left-0.5 right-0.5 truncate rounded bg-black/65 px-1 py-0.5 text-[8px] font-medium leading-tight text-white sm:text-[9px]'
+    : 'absolute bottom-1 left-1 right-1 truncate rounded bg-black/65 px-1.5 py-0.5 text-[9px] font-medium leading-tight text-white sm:text-[10px]'
+
   return (
-    <div className={`grid grid-cols-2 gap-2 ${className}`}>
+    <div className={`grid grid-cols-2 ${compact ? 'gap-1.5' : 'gap-2'} ${className}`}>
       {PHOTOS.map((photo) => (
-        <figure
-          key={photo.src}
-          className="relative min-h-[148px] overflow-hidden rounded-lg border border-zinc-700/80 bg-zinc-900 sm:min-h-[188px]"
-        >
+        <figure key={photo.src} className={frameClass}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={photo.src}
             alt={photo.alt}
             className={`absolute inset-0 h-full w-full object-cover ${photo.objectPosition}`}
           />
-          <figcaption className="absolute bottom-1 left-1 right-1 truncate rounded bg-black/65 px-1.5 py-0.5 text-[9px] font-medium leading-tight text-white sm:text-[10px]">
-            {photo.caption}
-          </figcaption>
+          <figcaption className={captionClass}>{photo.caption}</figcaption>
         </figure>
       ))}
     </div>
