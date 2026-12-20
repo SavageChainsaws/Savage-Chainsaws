@@ -595,6 +595,12 @@ export default async function Home({
               Parts
             </Link>
             <Link
+              href="/order"
+              className="border border-zinc-600 hover:border-orange-500 text-xs px-3 py-1.5 rounded-lg"
+            >
+              Order sheet
+            </Link>
+            <Link
               href="/invoices"
               className="border border-zinc-600 hover:border-orange-500 text-xs px-3 py-1.5 rounded-lg"
             >
@@ -659,6 +665,12 @@ export default async function Home({
                 }}
                 action={updateCustomerDetails}
               />
+              <Link
+                href={`/order?customer=${currentCustomer.id}`}
+                className="text-xs border border-zinc-700 hover:border-orange-500 hover:bg-zinc-800 text-gray-300 px-3 py-1.5 rounded-lg transition whitespace-nowrap"
+              >
+                Order sheet
+              </Link>
               <OrderLinksPanel
                 customerId={currentCustomer.id}
                 customerName={currentCustomer.name}
