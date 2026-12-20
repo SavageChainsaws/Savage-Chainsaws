@@ -11,6 +11,12 @@ export default function AppNav() {
       >
         Videos
       </Link>
+      <Link
+        href="/merch"
+        className="border border-orange-500 text-orange-400 hover:bg-orange-500/10 text-xs px-3 py-1.5 rounded-lg"
+      >
+        Merch
+      </Link>
     </div>
   )
 }
