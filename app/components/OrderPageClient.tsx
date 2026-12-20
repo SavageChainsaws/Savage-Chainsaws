@@ -4,8 +4,15 @@ import { useMemo, useRef, useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { submitOrderRequestAction, type OrderAccessInput } from '../actions/orderSubmit'
+import {
+  ALL_SUBCATEGORY_ID,
+  buildSubcategoryTabs,
+  itemMatchesSubcategory,
+  ROPE_CLIMBING_SLUG,
+} from '@/lib/orderPage/ropeClimbingSubcategory'
 import type { AdminOrderView, OrderPageCategory, OrderPageItem } from '@/lib/orderPage/orderPageTypes'
 import { formatCostPrice, formatMargin, formatRetailPrice, isQuoteOnRequest } from '@/lib/orderPage/pricingDisplay'
+import RopeClimbingFrame from './RopeClimbingFrame'
 
 export type { OrderPageCategory, OrderPageItem }
 
@@ -27,6 +34,7 @@ export default function OrderPageClient({
   const isAdminView = !!adminView
   const isReferenceOnly = access.kind === 'admin'
   const [activeCategory, setActiveCategory] = useState(categories[0]?.slug ?? '')
+  const [activeSubcategory, setActiveSubcategory] = useState(ALL_SUBCATEGORY_ID)
   const [qtyBySku, setQtyBySku] = useState<Record<string, number>>({})
   const [lightboxSku, setLightboxSku] = useState<string | null>(null)
   const [view, setView] = useState<'browse' | 'review' | 'done'>('browse')
@@ -40,6 +48,23 @@ export default function OrderPageClient({
   const showInternalPricing = isAdminView && pricingMode === 'cost-retail'
   const allItems = useMemo(() => categories.flatMap((c) => c.items), [categories])
   const currentCategory = categories.find((c) => c.slug === activeCategory) ?? categories[0]
+  const subcategoryTabs = useMemo(
+    () => (currentCategory ? buildSubcategoryTabs(currentCategory.items, currentCategory.slug) : []),
+    [currentCategory]
+  )
+  const visibleItems = useMemo(() => {
+    if (!currentCategory) return []
+    if (subcategoryTabs.length === 0) return currentCategory.items
+    return currentCategory.items.filter((item) =>
+      itemMatchesSubcategory(item, currentCategory.slug, activeSubcategory)
+    )
+  }, [currentCategory, subcategoryTabs.length, activeSubcategory])
+
+  const selectCategory = useCallback((slug: string) => {
+    setActiveCategory(slug)
+    setActiveSubcategory(ALL_SUBCATEGORY_ID)
+    setLightboxSku(null)
+  }, [])
 
   const setQty = useCallback((sku: string, qty: number) => {
     setQtyBySku((prev) => ({ ...prev, [sku]: Math.max(0, Math.min(999, qty)) }))
@@ -198,14 +223,50 @@ export default function OrderPageClient({
             {categories.map((c) => (
               <button
                 key={c.slug}
-                onClick={() => setActiveCategory(c.slug)}
+                type="button"
+                onClick={() => selectCategory(c.slug)}
                 className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition ${
-                  c.slug === activeCategory ? 'bg-orange-600 border-orange-600 text-white' : 'border-zinc-700 text-gray-300'
+                  c.slug === ROPE_CLIMBING_SLUG
+                    ? c.slug === activeCategory
+                      ? 'rope-climbing-tab-active'
+                      : 'rope-climbing-tab'
+                    : c.slug === activeCategory
+                      ? 'bg-orange-600 border-orange-600 text-white'
+                      : 'border-zinc-700 text-gray-300'
                 }`}
               >
                 {c.name}
               </button>
             ))}
+          </nav>
+        )}
+        {subcategoryTabs.length > 0 && (
+          <nav
+            aria-label="Filter by equipment type"
+            className="flex gap-2 overflow-x-auto sm:flex-wrap px-4 pb-3 no-scrollbar"
+          >
+            {subcategoryTabs.map((tab) => {
+              const selected = tab.id === activeSubcategory
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => {
+                    setActiveSubcategory(tab.id)
+                    setLightboxSku(null)
+                  }}
+                  className={`shrink-0 min-h-9 px-3 py-2 rounded-full text-xs font-medium border transition ${
+                    selected
+                      ? 'bg-[#f05100] border-[#f05100] text-white'
+                      : 'border-zinc-700 bg-zinc-900 text-gray-300'
+                  }`}
+                >
+                  {tab.label}
+                  <span className={selected ? 'text-white/80' : 'text-gray-500'}> {tab.count}</span>
+                </button>
+              )
+            })}
           </nav>
         )}
       </header>
@@ -215,9 +276,37 @@ export default function OrderPageClient({
           <p className="text-center text-gray-500 py-16">No items available yet. Contact Savage Chainsaws.</p>
         ) : !currentCategory || currentCategory.items.length === 0 ? (
           <p className="text-center text-gray-500 py-16">No items yet in this category.</p>
+        ) : currentCategory.slug === ROPE_CLIMBING_SLUG ? (
+          <RopeClimbingFrame>
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#eaff55]">
+                {currentCategory.name}
+              </p>
+              {visibleItems.length === 0 ? (
+                <p className="text-center text-gray-500 py-16">No items in this equipment type.</p>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {visibleItems.map((item) => (
+                    <ItemCard
+                      key={item.sku}
+                      item={item}
+                      qty={qtyBySku[item.sku] || 0}
+                      onChangeQty={(q) => setQty(item.sku, q)}
+                      onOpenImage={() => setLightboxSku(item.sku)}
+                      cost={showInternalPricing ? adminView?.costsBySku[item.sku] : undefined}
+                      showInternalPricing={showInternalPricing}
+                      hideQty={isReferenceOnly}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </RopeClimbingFrame>
+        ) : visibleItems.length === 0 ? (
+          <p className="text-center text-gray-500 py-16">No items in this equipment type.</p>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {currentCategory.items.map((item) => (
+            {visibleItems.map((item) => (
               <ItemCard
                 key={item.sku}
                 item={item}
@@ -246,7 +335,7 @@ export default function OrderPageClient({
 
       {lightboxSku && (
         <Lightbox
-          items={currentCategory?.items ?? []}
+          items={visibleItems}
           activeSku={lightboxSku}
           onChangeSku={setLightboxSku}
           onClose={() => setLightboxSku(null)}
