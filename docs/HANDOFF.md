@@ -250,7 +250,12 @@ tables: no FK/trigger/view/union between `order_requests` and
 route can ever read an order (regression-tested,
 `lib/orderPage/hardSeparation.test.ts`). A pure, explainable anomaly
 checker (no ML) flags an unusually large order for Jesse to double-check
-before it ships - it never blocks anything.
+before it ships - it never blocks anything. The Rope & Climbing
+Equipment section on `/order` also has subcategory filter tabs: an
+explicit `catalog_items.subcategory` is used when set, otherwise the
+item is classified from its name/specs (`lib/orderPage/ropeClimbingSubcategory.ts`).
+That section is framed with a hi-vis yellow-lime braided-rope border so
+it stands out from the other catalog categories.
 
 **Public retail catalog (`/catalog`, added 2026-12-20, migration NOT
 applied yet):** a no-login page anyone can open, showing every active

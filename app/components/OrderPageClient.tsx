@@ -5,9 +5,16 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { submitOrderRequestAction, type OrderAccessInput } from '../actions/orderSubmit'
 import { submitPublicCatalogRequestAction } from '../actions/publicCatalogSubmit'
+import {
+  ALL_SUBCATEGORY_ID,
+  buildSubcategoryTabs,
+  itemMatchesSubcategory,
+  ROPE_CLIMBING_SLUG,
+} from '@/lib/orderPage/ropeClimbingSubcategory'
 import type { AdminOrderView, OrderPageCategory, OrderPageItem } from '@/lib/orderPage/orderPageTypes'
 import { formatCostPrice, formatMargin, formatRetailPrice, isQuoteOnRequest } from '@/lib/orderPage/pricingDisplay'
 import { formatCatalogPrice } from '@/lib/orderPage/quotePrice'
+import RopeClimbingFrame from './RopeClimbingFrame'
 
 export type { OrderPageCategory, OrderPageItem }
 
@@ -33,6 +40,7 @@ export default function OrderPageClient({
   const isAdminView = !!adminView && !isPublicCatalog
   const isReferenceOnly = access.kind === 'admin'
   const [activeCategory, setActiveCategory] = useState(categories[0]?.slug ?? '')
+  const [activeSubcategory, setActiveSubcategory] = useState(ALL_SUBCATEGORY_ID)
   const [qtyBySku, setQtyBySku] = useState<Record<string, number>>({})
   const [lightboxSku, setLightboxSku] = useState<string | null>(null)
   const [view, setView] = useState<'browse' | 'review' | 'done'>('browse')
@@ -49,6 +57,23 @@ export default function OrderPageClient({
   const showInternalPricing = isAdminView && pricingMode === 'cost-retail'
   const allItems = useMemo(() => categories.flatMap((c) => c.items), [categories])
   const currentCategory = categories.find((c) => c.slug === activeCategory) ?? categories[0]
+  const subcategoryTabs = useMemo(
+    () => (currentCategory ? buildSubcategoryTabs(currentCategory.items, currentCategory.slug) : []),
+    [currentCategory]
+  )
+  const visibleItems = useMemo(() => {
+    if (!currentCategory) return []
+    if (subcategoryTabs.length === 0) return currentCategory.items
+    return currentCategory.items.filter((item) =>
+      itemMatchesSubcategory(item, currentCategory.slug, activeSubcategory)
+    )
+  }, [currentCategory, subcategoryTabs.length, activeSubcategory])
+
+  const selectCategory = useCallback((slug: string) => {
+    setActiveCategory(slug)
+    setActiveSubcategory(ALL_SUBCATEGORY_ID)
+    setLightboxSku(null)
+  }, [])
 
   const setQty = useCallback((sku: string, qty: number) => {
     setQtyBySku((prev) => ({ ...prev, [sku]: Math.max(0, Math.min(999, qty)) }))
@@ -247,7 +272,7 @@ export default function OrderPageClient({
         <div className="fixed bottom-0 left-0 right-0 bg-black border-t border-zinc-800 p-4">
           <button
             onClick={handleSubmit}
-            disabled={submitting || lines.length === 0 || isReferenceOnly}
+            disabled={submitting || lines.length === 0}
             className="w-full bg-orange-600 hover:bg-orange-500 disabled:opacity-50 text-white font-medium py-3 rounded-lg transition"
           >
             {submitting ? 'Submitting...' : isPublicCatalog ? 'Submit parts request' : 'Submit order request'}
@@ -281,14 +306,50 @@ export default function OrderPageClient({
             {categories.map((c) => (
               <button
                 key={c.slug}
-                onClick={() => setActiveCategory(c.slug)}
+                type="button"
+                onClick={() => selectCategory(c.slug)}
                 className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition ${
-                  c.slug === activeCategory ? 'bg-orange-600 border-orange-600 text-white' : 'border-zinc-700 text-gray-300'
+                  c.slug === ROPE_CLIMBING_SLUG
+                    ? c.slug === activeCategory
+                      ? 'rope-climbing-tab-active'
+                      : 'rope-climbing-tab'
+                    : c.slug === activeCategory
+                      ? 'bg-orange-600 border-orange-600 text-white'
+                      : 'border-zinc-700 text-gray-300'
                 }`}
               >
                 {c.name}
               </button>
             ))}
+          </nav>
+        )}
+        {subcategoryTabs.length > 0 && (
+          <nav
+            aria-label="Filter by equipment type"
+            className="flex gap-2 overflow-x-auto sm:flex-wrap px-4 pb-3 no-scrollbar"
+          >
+            {subcategoryTabs.map((tab) => {
+              const selected = tab.id === activeSubcategory
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => {
+                    setActiveSubcategory(tab.id)
+                    setLightboxSku(null)
+                  }}
+                  className={`shrink-0 min-h-9 px-3 py-2 rounded-full text-xs font-medium border transition ${
+                    selected
+                      ? 'bg-[#f05100] border-[#f05100] text-white'
+                      : 'border-zinc-700 bg-zinc-900 text-gray-300'
+                  }`}
+                >
+                  {tab.label}
+                  <span className={selected ? 'text-white/80' : 'text-gray-500'}> {tab.count}</span>
+                </button>
+              )
+            })}
           </nav>
         )}
       </header>
@@ -298,9 +359,38 @@ export default function OrderPageClient({
           <p className="text-center text-gray-500 py-16">No items available yet. Contact Savage Chainsaws.</p>
         ) : !currentCategory || currentCategory.items.length === 0 ? (
           <p className="text-center text-gray-500 py-16">No items yet in this category.</p>
+        ) : currentCategory.slug === ROPE_CLIMBING_SLUG ? (
+          <RopeClimbingFrame>
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#eaff55]">
+                {currentCategory.name}
+              </p>
+              {visibleItems.length === 0 ? (
+                <p className="text-center text-gray-500 py-16">No items in this equipment type.</p>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {visibleItems.map((item) => (
+                    <ItemCard
+                      key={item.sku}
+                      item={item}
+                      qty={qtyBySku[item.sku] || 0}
+                      onChangeQty={(q) => setQty(item.sku, q)}
+                      onOpenImage={() => setLightboxSku(item.sku)}
+                      cost={showInternalPricing ? adminView?.costsBySku[item.sku] : undefined}
+                      showInternalPricing={showInternalPricing}
+                      hideQty={isReferenceOnly}
+                      retailLabel={displayRetail(item.price, item.notes)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </RopeClimbingFrame>
+        ) : visibleItems.length === 0 ? (
+          <p className="text-center text-gray-500 py-16">No items in this equipment type.</p>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {currentCategory.items.map((item) => (
+            {visibleItems.map((item) => (
               <ItemCard
                 key={item.sku}
                 item={item}
@@ -311,7 +401,6 @@ export default function OrderPageClient({
                 showInternalPricing={showInternalPricing}
                 hideQty={isReferenceOnly}
                 retailLabel={displayRetail(item.price, item.notes)}
-                quote={isQuoteOnRequest(item.price)}
               />
             ))}
           </div>
@@ -331,17 +420,17 @@ export default function OrderPageClient({
 
       {lightboxSku && (
         <Lightbox
-          items={currentCategory?.items ?? []}
+          items={visibleItems}
           activeSku={lightboxSku}
           onChangeSku={setLightboxSku}
           onClose={() => setLightboxSku(null)}
           cost={showInternalPricing ? adminView?.costsBySku[lightboxSku] : undefined}
           showInternalPricing={showInternalPricing}
           retailLabel={
-            currentCategory?.items.find((i) => i.sku === lightboxSku)
+            visibleItems.find((i) => i.sku === lightboxSku)
               ? displayRetail(
-                  currentCategory.items.find((i) => i.sku === lightboxSku)!.price,
-                  currentCategory.items.find((i) => i.sku === lightboxSku)!.notes
+                  visibleItems.find((i) => i.sku === lightboxSku)!.price,
+                  visibleItems.find((i) => i.sku === lightboxSku)!.notes
                 )
               : ''
           }
@@ -428,7 +517,6 @@ function ItemCard({
   showInternalPricing,
   hideQty,
   retailLabel,
-  quote,
 }: {
   item: OrderPageItem
   qty: number
@@ -438,7 +526,6 @@ function ItemCard({
   showInternalPricing: boolean
   hideQty: boolean
   retailLabel: string
-  quote: boolean
 }) {
   return (
     <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden flex flex-col">
@@ -453,7 +540,7 @@ function ItemCard({
       <div className="p-2.5 flex-1 flex flex-col gap-1.5">
         <p className="text-xs font-medium leading-snug line-clamp-2">{item.name}</p>
         {item.specs && <p className="text-[11px] text-gray-500 line-clamp-1">{item.specs}</p>}
-        {item.notes && !quote && <p className="text-[11px] text-amber-500/80 line-clamp-2">{item.notes}</p>}
+        {item.notes && !isQuoteOnRequest(item.price) && <p className="text-[11px] text-amber-500/80 line-clamp-2">{item.notes}</p>}
         {showInternalPricing ? (
           <div className="mt-auto space-y-0.5 text-[11px]">
             <p className="text-amber-300">Cost {formatCostPrice(cost)}</p>
@@ -461,7 +548,7 @@ function ItemCard({
             <p className="text-gray-400">Margin {formatMargin(item.price, cost)}</p>
           </div>
         ) : (
-          <p className={`mt-auto ${quote ? 'text-amber-500/90 text-xs font-medium' : 'text-sm font-semibold'}`}>{retailLabel}</p>
+          <p className={`mt-auto ${isQuoteOnRequest(item.price) ? 'text-amber-500/90 text-xs font-medium' : 'text-sm font-semibold'}`}>{retailLabel}</p>
         )}
         {!hideQty && <QtyStepper qty={qty} onChange={onChangeQty} compact />}
       </div>
