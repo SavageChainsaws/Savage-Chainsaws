@@ -260,7 +260,9 @@ tables: no FK/trigger/view/union between `order_requests` and
 route can ever read an order (regression-tested,
 `lib/orderPage/hardSeparation.test.ts`). **Chainsaw Upgrades** now live on their own page at `/upgrades`
 (STIHL / Echo make → model → compatible upgrades from
-`data/chainsaw-upgrades-stihl-echo.json`). Jess can text `/upgrades`
+`data/chainsaw-upgrades-stihl-echo.json`). After a model is chosen, the
+make picker and other models hide so only that saw's upgrades are on
+screen, with "← Change model" to pick again. Jess can text `/upgrades`
 directly. From a supplies order page the customer uses a pulsing callout
 that preserves a "Back to Supplies" return path (`/upgrades?from=/order/...`
 or `/order/<link>/upgrades`). Photos and specs only, never a price or
