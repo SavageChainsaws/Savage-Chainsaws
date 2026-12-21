@@ -1,0 +1,3062 @@
+[
+ {
+  "id": "339af674-4b0d-43fa-9988-f2ff04e50cf8",
+  "sku": "BG-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/847b4283-36ce-489c-a59c-5215002f3171.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2888df3d-c4a9-4cae-8341-e5c7aba87fa5.webp"
+ },
+ {
+  "id": "8730442b-19dc-4fa8-b21d-5b5cebe270e0",
+  "sku": "BG-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ec9d9ac7-ec53-4619-ab03-51e69f5885b7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/10842f24-9d6f-4f57-a810-c15975380b83.webp"
+ },
+ {
+  "id": "e7fdb360-3584-4cc7-99cd-d229ddc7ea6b",
+  "sku": "BG-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6dd260dd-9380-47ef-a15f-8cfd890fc4bf.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5d93efb4-78b0-48d6-98bb-342676d2d7fa.webp"
+ },
+ {
+  "id": "7993cbad-b8af-4ad6-bb49-9475d0c3ca36",
+  "sku": "BG-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/85ea7520-9304-424b-8c48-20e353ee4e0e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/09741f6f-ff08-4248-92be-6318f11503e0.webp"
+ },
+ {
+  "id": "a700111d-737b-41e9-abbe-aa08057289c1",
+  "sku": "BG-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/366938e0-b9de-450a-8b54-f14c6addbc51.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d9477edd-ad27-4338-9da3-4af10230e8c8.webp"
+ },
+ {
+  "id": "f76fbc27-6f76-4289-9887-43dd061107eb",
+  "sku": "BG-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/da9dbc62-d47b-43db-a73d-eaf0c985a687.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c06dbf19-bd5e-4a4a-8d69-021c5ee30868.webp"
+ },
+ {
+  "id": "8eb8f1f8-2e68-41e5-9442-5c5e3bd46b47",
+  "sku": "BG-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fba2e6c4-7dfe-448b-8910-fc5ab536af22.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6cd8b74d-e768-463b-978d-ae2ddc74f1e4.webp"
+ },
+ {
+  "id": "9c79f0c6-36fc-4dba-a497-69cc2c9dbc53",
+  "sku": "BG-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b2cb7cb8-1a51-40d4-b310-bc825f586d94.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d0d141e5-fa00-4663-8c11-40e3f47dd3ce.webp"
+ },
+ {
+  "id": "51c926f1-d57e-4aff-a455-c1b992584701",
+  "sku": "BG-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b63b3ba8-ead0-4338-9cfc-9e4755f9c3e6.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/899d25cf-6c3b-430e-aa84-1cb56deea8bc.webp"
+ },
+ {
+  "id": "0800477a-dcd2-4257-b4c6-837fdd294f1c",
+  "sku": "BG-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/43c01510-b9a0-46bf-a306-6560febd6c5e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6f0d7e4e-6661-400e-9685-10ab23616e7e.webp"
+ },
+ {
+  "id": "28922079-f9ce-497a-8e3c-f175806735c2",
+  "sku": "BG-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/24d9a492-3087-4b56-8c8b-84586ac47707.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a03dac21-3506-4a80-844e-471e1be498c2.webp"
+ },
+ {
+  "id": "fe0a6c72-1b6e-4bea-be24-7ca4ded13942",
+  "sku": "BG-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4eb108bc-c600-4e92-aa14-5c14f087d012.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e9264380-79c2-4e67-aa28-3b8964605e17.webp"
+ },
+ {
+  "id": "d09725d9-c72e-4fe6-949d-7176b5941082",
+  "sku": "BG-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6771f304-29cb-45ab-a67f-37ec4feca341.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b438c932-9a3c-4424-a568-70a5b5234627.webp"
+ },
+ {
+  "id": "e7acd841-a690-4f4e-8adc-39f8896b4072",
+  "sku": "BG-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ded61914-bdf3-4d95-88b4-1da09fa8a82e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/712998de-a4f0-4114-ae62-1ad1203871ea.webp"
+ },
+ {
+  "id": "26e77454-601b-4d07-840d-2888d958fcf2",
+  "sku": "BG-015",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2cf3b029-90c9-455b-9502-0ed22d8a8dbb.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3cd4b87d-3320-4f7c-8475-6185370dfbab.webp"
+ },
+ {
+  "id": "3105983f-6110-4a51-a356-2526f764e251",
+  "sku": "BG-016",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b599fe65-010d-49cc-ba53-8408934922b0.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/aac158ce-1d3e-4e79-bace-1d1a46ca2453.webp"
+ },
+ {
+  "id": "aa6415fc-5e53-4fc9-b940-09e7139dfb9e",
+  "sku": "BG-017",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9b834da0-2fd3-4246-af0e-69852785a32d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ea8082ff-6c2d-4388-bdd6-a5246a14bc0b.webp"
+ },
+ {
+  "id": "5e5aae65-9fb4-40d5-af94-60e7cc138274",
+  "sku": "BG-018",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6c4cf17d-9472-4fae-a547-e26d26f1e809.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f5c6a2c3-bb89-4073-86f6-dc1e45ce84a8.webp"
+ },
+ {
+  "id": "45b9e5e6-c1b5-4a77-af4c-9af0d1556bf1",
+  "sku": "BG-019",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/979a43e4-f6c5-4cea-b552-709802a251d4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/72c52038-3877-472a-8259-6e52c0e4af09.webp"
+ },
+ {
+  "id": "23d190fe-479d-4a4b-abaf-b2070abc552e",
+  "sku": "BG-020",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8e025948-21d8-4fe2-b4a3-ab60c0391e51.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b3c59efa-87e3-4fbd-a85d-a3ab1e1afc4c.webp"
+ },
+ {
+  "id": "a9e36f50-b34b-4592-bc99-cbd7368767c1",
+  "sku": "BG-021",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/af5c36c7-d7a9-4df1-8844-985248e4d265.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bdde0c16-fa58-44d8-adc1-75ed47e45ec2.webp"
+ },
+ {
+  "id": "6f3c1d56-b657-4ca3-9717-e5d363ab2b90",
+  "sku": "BR-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3d62aa04-4654-4fdd-87d2-6fddee96b026.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3c3cb765-2fd2-4f85-be8b-44944b0802d8.webp"
+ },
+ {
+  "id": "10d58fb2-58bb-4835-9637-9ac8f71e95e2",
+  "sku": "BR-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9b44a2cc-e9a7-4c6d-b571-1d03385cc081.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/face7a90-7de4-47c3-81dc-aca386b2114c.webp"
+ },
+ {
+  "id": "0477e920-096d-42c4-95e9-b46ebfc24bf0",
+  "sku": "BR-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/905099af-3444-4977-af79-42f14f175e97.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f0211455-d331-412f-8b93-5c0f9fe26359.webp"
+ },
+ {
+  "id": "7136800d-8b97-438a-8f7e-0a017319db83",
+  "sku": "BR-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b8c3e9e9-3c7f-44b9-8637-9d9d90fb1ac0.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2d82202b-f364-478d-9271-17b8c175cc92.webp"
+ },
+ {
+  "id": "3d26765b-9314-4fd4-849d-9d40eab7972b",
+  "sku": "BR-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/19e0d27f-ae3c-40dd-801a-593d4b869ad4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bcb6ba1b-1340-4ca6-9f7f-8b6b5ae61432.webp"
+ },
+ {
+  "id": "190d36de-8488-43f5-8b2f-e31ada0fcb58",
+  "sku": "BR-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c89c90e9-dbb0-46a9-a5e0-c8869c39f63b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/02219dd0-1e17-4c27-94bb-2451862f02b7.webp"
+ },
+ {
+  "id": "97ff11b8-7215-4e8d-b13d-11c52a75658a",
+  "sku": "BR-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5ed3f73b-9e0f-43d5-b292-37cbaf7a93c5.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e93a3bc4-961a-441e-812e-0652cbff2181.webp"
+ },
+ {
+  "id": "18653b85-1ecc-4be1-ac49-f91fc975b642",
+  "sku": "BR-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b040b98c-5b21-468d-a81b-d258fe405571.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/306b2aee-c372-47a5-87ac-645a1e65539f.webp"
+ },
+ {
+  "id": "28411346-86bf-48f6-8710-e1c606e1f432",
+  "sku": "BR-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/27e491ef-194d-446e-a81e-84b0bf5a87e6.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/04b040de-8c5d-48a4-b773-b301ef604385.webp"
+ },
+ {
+  "id": "3642dc18-8bde-43af-aa35-3a8c35073f18",
+  "sku": "BR-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/daa00bf7-8c61-4e70-8612-de1c147df68a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b1e7420c-94d2-4719-b82c-afd2edd4121d.webp"
+ },
+ {
+  "id": "10fc4271-9455-4196-b854-78a381a7fc73",
+  "sku": "BR-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7df3561e-7ca1-4af6-851c-6b06648b9f03.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bd25631e-f851-4577-a760-c834e2853c03.webp"
+ },
+ {
+  "id": "db9e2eba-b3d5-4af4-81f8-ac25e0a6f491",
+  "sku": "BR-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/107017c3-06b3-49c6-9fd2-2663e15679c3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/69b2cd2a-3571-4654-b450-787f4a2311fc.webp"
+ },
+ {
+  "id": "84c25f68-8659-4228-9427-036ec29d6e6e",
+  "sku": "BR-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d886b564-e904-482e-b05c-1cde3ae6e7fc.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d5c32ce3-544a-418d-a3cb-515c5fa1ad79.webp"
+ },
+ {
+  "id": "696b23c8-307d-41b8-87dd-47910b9df70d",
+  "sku": "BR-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0302e841-2f66-4c25-97ad-5e08dbb0df72.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/03cd015d-faca-4368-be4d-d0d8ccb53f64.webp"
+ },
+ {
+  "id": "f8ec4dd0-3729-4a92-aa96-d9357d5fa1df",
+  "sku": "BR-015",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ddfd1310-32a3-411f-9f42-cd70163e7e7f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/998dbdce-8c34-466b-a0cb-97d063540b82.webp"
+ },
+ {
+  "id": "9816022e-f189-4196-8298-14e208f60872",
+  "sku": "BR-016",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f889cf70-3083-4175-a282-6dcfcc228327.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3be2ae19-1e82-491c-a296-3383a0eb54a3.webp"
+ },
+ {
+  "id": "ebd4e244-7c6f-462c-ac48-16ec9530ac5f",
+  "sku": "BR-017",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/02792aa6-a5e9-48ab-84e2-f82bdfea46d0.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d7236173-f478-45b6-8750-96a2d8334d31.webp"
+ },
+ {
+  "id": "f94e79b0-07e5-42ec-95ec-476d97a23441",
+  "sku": "BR-018",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b4b51878-bab7-48c5-911e-eaaed72973e1.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e56531d7-67ad-4c92-a929-3f3a586a9aee.webp"
+ },
+ {
+  "id": "78825649-9821-4c45-a78c-09f23b8971f6",
+  "sku": "BR-019",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1709b2d0-0cd0-472e-be88-6489c96b9f9f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bfe689c6-23ae-43fe-b9d3-a1603fb30a26.webp"
+ },
+ {
+  "id": "526e9a82-276e-43d6-ac98-fcfceef77593",
+  "sku": "BR-020",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9bdf9134-d543-487f-8d43-302d13539252.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e07230c8-05d1-415f-bdca-892b80bdbe97.webp"
+ },
+ {
+  "id": "7ab5e204-0381-4b2a-99eb-e68ecf936f60",
+  "sku": "BR-021",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/64cb56e0-41ff-45e9-866f-8ed78b48dc84.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/764025b0-0453-495b-a8e5-da6bd45ca281.webp"
+ },
+ {
+  "id": "184c4c52-25c6-485d-8b08-0dffccccacae",
+  "sku": "BR-022",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a64e10d5-3126-4542-8cae-0941476e2fbd.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/23f6bd5d-f8f3-450c-94d0-79b5fc6b7834.webp"
+ },
+ {
+  "id": "04ade877-8013-45bd-af0c-da70866732dd",
+  "sku": "BR-023",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f8556ab7-5b63-458f-a0df-4991d8a1fbb4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9ab1cf39-bb56-4816-835d-ec7dd95cf0f6.webp"
+ },
+ {
+  "id": "7920b06e-fdf7-462d-a47a-d9fa42e93852",
+  "sku": "BR-024",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/255d0afb-e41b-488b-a4ff-59c6118587ce.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e4bb9c1f-dac4-41f6-a1fc-a315719d9878.webp"
+ },
+ {
+  "id": "213d019c-200b-42f4-9105-430feafd0756",
+  "sku": "BR-025",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c766aea4-e476-4c24-ae94-85e5b837d295.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c9f28e57-c1ac-44b9-884e-a39b174af479.webp"
+ },
+ {
+  "id": "527173de-2d95-42b4-b9df-d1f9a5293f01",
+  "sku": "BR-026",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/577fdd4a-5116-4632-a7a8-08f328bafcd4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e3187ea0-ff34-4403-b4f7-099fd4fcbc62.webp"
+ },
+ {
+  "id": "257b4d2d-83a0-4c92-a653-bfe56d21141e",
+  "sku": "BR-027",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e2aa3a30-1a72-4c14-b969-7e8591142a26.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/63791a2d-1e5d-4620-a95a-6a1ffe94b2db.webp"
+ },
+ {
+  "id": "43f16f15-0463-4f63-841c-46f8a901f9e3",
+  "sku": "BR-028",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/91212008-e041-4d20-b10e-29c7a5154bbf.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/232caebc-89db-436d-a7c8-6ac1dcd5148e.webp"
+ },
+ {
+  "id": "de929db9-4723-4b4d-8a23-092cb247dd75",
+  "sku": "BR-029",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6d5cac52-bb57-4c06-89e2-553a5293aa09.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6550f72a-aa09-40f0-9cf3-6276dd61f4ae.webp"
+ },
+ {
+  "id": "49d1546b-0dc8-405e-9ef0-de08cbca2810",
+  "sku": "BR-030",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/90958ee2-f549-4fe1-b252-94f22476e521.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f13f3a6e-5d1c-4ea0-b9fc-43651c61d5ed.webp"
+ },
+ {
+  "id": "ba94d9f5-be4c-4900-9645-20a6ddd57b0e",
+  "sku": "BR-031",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/71ab00a9-e51d-4875-aa99-f7799e747460.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ca174121-67d2-4a70-8039-92410f36652c.webp"
+ },
+ {
+  "id": "fa6483dd-84c0-4442-a04e-54a9e3650f20",
+  "sku": "BR-032",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/169af1c9-13dc-4d38-a1c1-8acc4172e1b8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0bcab791-8b56-41dc-a84a-bd4834bbfb17.webp"
+ },
+ {
+  "id": "c229fd8c-9077-47f9-8845-6a5229ad8eaa",
+  "sku": "CH-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9e2ee867-755c-4ab8-840b-58552b8c1a53.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d97b7f13-8b2e-4f0b-8992-2022c42b11ea.webp"
+ },
+ {
+  "id": "dc48f8aa-ca54-4a63-89d9-aa4a4c252444",
+  "sku": "CH-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f2f3656f-8757-4593-bcf0-c6f97a49ec85.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/beaa7d95-97c7-4538-9c80-71ebd869d15a.webp"
+ },
+ {
+  "id": "c83eb5ae-6b45-4fff-858b-671c86fa95c7",
+  "sku": "CH-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/924392b6-c3d5-4490-aa26-25f06608f3be.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/18a239b6-45be-4bf0-a09a-ce1a729c69b7.webp"
+ },
+ {
+  "id": "2a9efbd6-ea8f-4138-bb3c-1747d5b9d7be",
+  "sku": "CH-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/83aa1021-611f-402c-a31f-6c8e4f18eba4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7d4a4248-8ced-4eb5-9862-ef01ab34c608.webp"
+ },
+ {
+  "id": "abdf43b1-b34b-4714-98dd-3c364288b5fe",
+  "sku": "CH-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d2b4f23e-beab-457e-b415-d455c4c0c680.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/00093a73-4023-4a00-87f5-b0a5269e9905.webp"
+ },
+ {
+  "id": "f43c281d-9ddd-4aca-ac83-3f3c8703689a",
+  "sku": "CH-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/67e4a0c6-020e-4127-8a45-6c8bac003921.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/766a754c-59d3-433c-9448-dea7e5c058fd.webp"
+ },
+ {
+  "id": "cc6a1639-7f32-4c02-9dc5-e6545be0a16f",
+  "sku": "CH-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9f108205-e355-4f46-877d-1e5aea9f31e9.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e678f6d7-c06b-4bd1-87dc-2cf485943c48.webp"
+ },
+ {
+  "id": "91dc1dd9-7d10-4d8a-b6eb-e508f40d56a7",
+  "sku": "CH-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/57c9a9fc-fe5d-40b5-bf42-62a4dc3684ea.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8e5d1cfc-0df5-4e7f-abc6-06d62b1e5ef7.webp"
+ },
+ {
+  "id": "8d81570d-fbb1-4c8b-96d3-c2bd7f62c852",
+  "sku": "CH-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f69afcea-22e3-4480-bf81-b592aeaafce8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2311f4d6-6992-4f0f-939e-55768f310bd7.webp"
+ },
+ {
+  "id": "7fe2cf16-4515-4569-9bbb-866f7fdc199d",
+  "sku": "CH-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/664ef975-784b-4c8b-b748-e4a1bf332413.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8b9646b6-6b57-4929-9417-ac08638bce10.webp"
+ },
+ {
+  "id": "6dbae7e2-e87a-4246-92ee-bd382812b7f5",
+  "sku": "CH-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e54ee2c9-8a5b-43f6-8eb5-012b6289f4a5.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fa926899-b7a2-419b-8879-e5a90457bd2b.webp"
+ },
+ {
+  "id": "fc76f794-e31d-40a8-a7e3-9e561bd7af77",
+  "sku": "CH-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fcf600e6-b2a7-4779-be34-255d75ff9120.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/33b7fbd3-61cd-4c9a-b98f-1d9a62ecd5a9.webp"
+ },
+ {
+  "id": "ac248522-124f-448b-abd9-4d2168817569",
+  "sku": "CH-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/833d768f-888e-451a-bb37-549c19d9dbb5.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a99b795d-0f43-4c8b-bb0d-92a8e8f5f432.webp"
+ },
+ {
+  "id": "159325a4-3454-475c-b5f0-46f5958fef16",
+  "sku": "CH-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/74f44c9e-bfa8-414f-aaca-73c21f261d25.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1ee978d7-aed2-4582-b6b3-266c73135677.webp"
+ },
+ {
+  "id": "31757344-834d-4bd2-a0e6-83af2e4fc11a",
+  "sku": "CH-016",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bf15bb15-eee6-41c4-82d8-b8efaa780789.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/541cfb48-2b36-42f4-9d4d-a13ccd253ca6.webp"
+ },
+ {
+  "id": "c34c4201-b320-4647-b712-a26a0128c680",
+  "sku": "CH-017",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cce4e3d8-56cf-4fab-bc42-49f746b0e060.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d67a0085-312b-41db-80cc-d7f143d912dc.webp"
+ },
+ {
+  "id": "9c89805e-b660-48ff-a3c2-e6340dc3e179",
+  "sku": "CH-018",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c32fd582-31df-4996-a5a4-5572d918a479.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2ccf884f-897b-4d29-943f-addab0bfa833.webp"
+ },
+ {
+  "id": "04f35a16-641c-4160-96a0-e48f3e46bad1",
+  "sku": "CH-019",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/18c148d8-71a6-4990-ba13-c374e1ff496e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e85a095c-6be6-48de-901a-a0b7c5c28d53.webp"
+ },
+ {
+  "id": "e8e9244d-b2ff-4abe-869d-62b805c13dcd",
+  "sku": "CH-020",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b8bd7e99-8499-489f-a5c1-9fc072ea0c3f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5054ac7a-3260-4683-b060-71cc3a57426e.webp"
+ },
+ {
+  "id": "44d058f6-39d5-4e75-a49d-a41120b2b68d",
+  "sku": "CH-021",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/011b4aea-09f6-4608-bbce-ec4c9ba3aa9d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/606ef3a2-8944-4956-8def-baaa855a9a92.webp"
+ },
+ {
+  "id": "fc70b625-54af-4cb5-a7a7-3673a647fdf6",
+  "sku": "CH-022",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1dc8b7e7-8f5d-45f7-a0b6-b1e42cbc5853.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d047873c-a22d-4f99-9c8c-a6e29e22973f.webp"
+ },
+ {
+  "id": "76f476e5-65c8-42e2-9811-76ba78616b9e",
+  "sku": "CH-023",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5945f4f7-8b3c-478b-ba82-e749e52613fb.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e207caad-3f37-434c-998f-373bf7e5a3bf.webp"
+ },
+ {
+  "id": "2da11184-ed32-4ac7-9e76-cee14aa865f7",
+  "sku": "CH-024",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/94e60e2b-27da-4af7-8d63-aa163624ea07.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8d0087a1-840f-4095-851b-1855f6caf08c.webp"
+ },
+ {
+  "id": "7416c2bd-81f7-4c8c-aaf5-64c312a2d861",
+  "sku": "CH-025",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0ceaf6f9-e80b-43f6-98f8-bf7b0f4bb4e1.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/503f57f9-fa06-43d2-94d6-cd3df215e7bf.webp"
+ },
+ {
+  "id": "6cf31215-f043-4158-9382-dd8c2a520f7c",
+  "sku": "CH-026",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e1d4a401-e8aa-418a-bd39-65105f9fa15a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/affe4c0b-1634-4368-82d5-1956efe2147e.webp"
+ },
+ {
+  "id": "d6af33b6-06a4-42e3-9363-0f36840da46a",
+  "sku": "CH-027",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/12703b2c-e26d-4cc4-8784-811b26adb20d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/515b2ff3-6db7-46a0-81c9-0e2fccbaff77.webp"
+ },
+ {
+  "id": "41fcf943-2c3b-45f0-bd0c-73119821258a",
+  "sku": "CH-028",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3e5b18fa-5a0a-4d87-8046-664ac90f984a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/61d514a5-866a-4761-8a4b-1d354fbba0ec.webp"
+ },
+ {
+  "id": "4e446bed-4bc4-453d-8b77-176664d4c222",
+  "sku": "CH-029",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c9dd4d70-355c-4161-a254-e4a9f23ec9f3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/132f49fc-b983-496c-b042-243ef2439549.webp"
+ },
+ {
+  "id": "1781c5eb-5c6b-4aad-a867-a50552198d9e",
+  "sku": "CH-030",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e5d81bdc-f808-4439-a0c8-1f6c64e6122b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/af215558-4b4d-490d-92c2-fa10a1fa91e2.webp"
+ },
+ {
+  "id": "9050f1cb-04fd-417d-b4dc-8f82fdbdaf89",
+  "sku": "CH-031",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fbd6e39f-6598-47a7-a250-83fd659abdbc.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cca9c252-4986-49d7-a837-1e5c5a8d70e1.webp"
+ },
+ {
+  "id": "096f6bd8-9033-46d3-88e2-86a21e799cc1",
+  "sku": "CH-032",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/71deb5f7-1a9a-4e9d-b431-bf50333b145a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6479f801-da8f-419e-a3ee-08cbcefc7b94.webp"
+ },
+ {
+  "id": "92515080-5568-4707-aaa1-9c1f756ece92",
+  "sku": "CH-033",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/064330b0-aa7b-4864-bcc9-9f9d6796ef2b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/25509e9a-d317-4174-9d85-87d03a19a70a.webp"
+ },
+ {
+  "id": "829e166c-f964-44f4-aa23-0b3156872443",
+  "sku": "CH-034",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/34ad0a51-add2-40ee-bda3-2b6b6cda0b77.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0868faa8-dbca-45d3-a394-718fa6321e5c.webp"
+ },
+ {
+  "id": "53020c59-ab1a-4814-9878-7244feda532e",
+  "sku": "CH-035",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/33357a93-ab76-4c3d-9931-0bd102a9375f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ed2aa848-9fe6-46b7-b124-360c3162464f.webp"
+ },
+ {
+  "id": "55f600dc-00e3-45fc-8ba6-b647d5ed80d0",
+  "sku": "CH-036",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/258da292-ec65-4b73-ac88-28e89a59a40c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/386b8db1-7d16-43fb-8b7a-c1bffc5f25be.webp"
+ },
+ {
+  "id": "3fd7974d-4f4c-47f5-a863-0177e9739ac3",
+  "sku": "CH-038",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/47ce27cd-6b77-480e-9bf2-ff333cb2ff2f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a7b7b6db-f267-4b36-86d8-38ef6db223bd.webp"
+ },
+ {
+  "id": "1b345ea7-956a-43e1-ab33-e306b2a55133",
+  "sku": "CH-039",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9e6413ab-d36d-47cb-b02e-2667d57355f5.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/425d9c8d-ccab-495a-970a-a8a9e27e5075.webp"
+ },
+ {
+  "id": "6f47e2c5-08ae-4ed8-b9f5-4cecf5d5170c",
+  "sku": "CH-040",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/be86c367-d151-4165-8828-2d6d4ffb9c19.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/aef94510-bd02-4c42-a762-8ae3a4c9e1f7.webp"
+ },
+ {
+  "id": "f86b4698-894c-48ab-ad43-714d280b7920",
+  "sku": "CH-042",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/64e79088-712c-47a1-bbf6-4c2a1112c308.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/45ab3688-98fe-4feb-8837-285e69f45d31.webp"
+ },
+ {
+  "id": "2f0f1378-3487-43ce-ab97-9f005c0a7da3",
+  "sku": "CH-043",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/949f1ffb-8afa-4c2b-b7a8-664c736d1eab.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/dadd6c95-c382-4720-937f-dc9ab1c713e3.webp"
+ },
+ {
+  "id": "49244537-6086-4856-8d16-b5faa56d1581",
+  "sku": "CH-044",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c1faa80f-eb44-4294-94ec-12838633b5ae.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/59bed897-be0a-4f37-a6e2-ace9905c6530.webp"
+ },
+ {
+  "id": "9bd04458-fe37-4ee9-b5de-6c32ca9fc6a5",
+  "sku": "CH-045",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ef01943d-dfd6-4337-8a15-39e214ce2501.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/39610a97-2732-4753-b045-a1512ae7d68b.webp"
+ },
+ {
+  "id": "24b71fb7-5422-4ff6-ba7f-cf91e3d0d8f1",
+  "sku": "CH-046",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b174de1f-bc61-4dd5-8e93-763c2017f167.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0669f1f4-c353-4d48-8ff9-efe9b74dc8c5.webp"
+ },
+ {
+  "id": "7f25983e-555e-4a9b-9b06-9f82e229a407",
+  "sku": "CH-047",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/08c6b53d-83ca-45d7-a9f5-365b4b9e8b6f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/229b447a-bcb1-4067-95b8-a902155e1871.webp"
+ },
+ {
+  "id": "d0a70729-11e5-45f4-b8a8-604e0503f84d",
+  "sku": "CH-048",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/96f8e68e-56db-4e9a-8205-7d33e053f6cd.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d5fcd684-a99a-4997-a7ec-8ef0a5cfc435.webp"
+ },
+ {
+  "id": "bc5087f2-8448-4d2a-915b-2faac307dc63",
+  "sku": "CH-049",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b644abf9-d3b5-4223-a657-9dc357958c7d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1bf90428-82fa-49b9-9864-78be6147ff7c.webp"
+ },
+ {
+  "id": "31d2d4e2-97d9-41cf-b0aa-247adc903cae",
+  "sku": "CH-050",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/02174d4b-472e-46ff-b5fb-d13d01a275aa.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/794f8228-a4db-4810-9d09-ea415ea6a95e.webp"
+ },
+ {
+  "id": "d6f69c71-2add-4c7b-ab40-036d8050debe",
+  "sku": "CN-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/15d01d1e-744e-4b3f-996a-9b1b38183373.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3cc0fabe-93ef-4d08-aeb8-cc0cd6f7a57c.webp"
+ },
+ {
+  "id": "3ccf2b87-2907-4424-8ceb-56489e628e9c",
+  "sku": "CN-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/64c627ea-3a58-43f5-a8e6-09bb46604503.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3f0da247-4331-400e-b310-a67d4f64d723.webp"
+ },
+ {
+  "id": "593be372-2516-403c-8542-a522820a7c13",
+  "sku": "CN-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bd8a5571-0aa6-440d-a190-b16a2360a15d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f9baa43e-1a45-439c-a8a6-817794eb5d4f.webp"
+ },
+ {
+  "id": "3dbc8549-931b-4f00-82b3-7897552630dd",
+  "sku": "CN-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7702deb7-4109-4f2f-9cd7-6cbe5c630b5f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5bf5ea8b-1940-491f-8861-980bea6d3721.webp"
+ },
+ {
+  "id": "063e398d-5004-4f95-8cf7-82538d754c8a",
+  "sku": "CN-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6422c83f-96d8-492b-a486-adea75cbca89.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/08952a72-8790-416b-8db3-3cfe1048333f.webp"
+ },
+ {
+  "id": "bc3ec5ea-37f9-45d2-a278-7a03093bc8d4",
+  "sku": "CN-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f5e3dd8b-abb0-4e68-b5ef-8ecc06c67e54.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/719ef17b-efd1-4254-b8ef-e796e9cb3758.webp"
+ },
+ {
+  "id": "ef17b6a8-3fdd-4e73-8acc-d5f67160bef8",
+  "sku": "CN-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ce3bddc5-cea8-455e-b007-2f8dc7c660d5.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/50f80100-0e1d-4f00-adc0-a40094f9566d.webp"
+ },
+ {
+  "id": "0712c1d4-f1ca-4288-a93a-7c1ec2b1aead",
+  "sku": "CN-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/efcdb29b-cfc6-456a-8dfa-4a0d12ac1b27.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cb02f058-4dc7-4b78-b576-a254031e48e5.webp"
+ },
+ {
+  "id": "fd59707f-0c32-4e58-94c7-3dbf7212618e",
+  "sku": "CN-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/41fdbcff-c300-4b89-8206-91e2a9f93771.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8319f929-1002-45ce-9cd3-b11a266a262f.webp"
+ },
+ {
+  "id": "1a289dc8-a452-40db-b259-50ba6a07fba3",
+  "sku": "CN-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f995dd9f-3e9a-4296-8c8c-4f358f4fa6c3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/255593bc-5dda-4db3-a74c-6fc4556a9182.webp"
+ },
+ {
+  "id": "f54aa9be-2724-4989-893b-1b3eaa116d0a",
+  "sku": "CN-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e494b03e-1039-4491-8b70-4e9ac96f1e16.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1f60281b-d07a-4348-9cb1-a8f964607558.webp"
+ },
+ {
+  "id": "b21690ef-1855-4a67-8776-2d71be18b2e8",
+  "sku": "CN-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8a53812a-7d35-4483-9d54-03ccbbc35b02.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/beeb9212-dd6d-49d8-b469-382cdeb91036.webp"
+ },
+ {
+  "id": "0e630ebe-be04-41ef-89d7-0cb2b7e386dd",
+  "sku": "CN-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7159be05-d08f-4cd9-8b85-44925c0f40a7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9bd0355c-85d0-4476-9bca-ddbfdf71c50d.webp"
+ },
+ {
+  "id": "ec6d8e58-4b18-4c80-92e8-5a7b46898f92",
+  "sku": "CN-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/060cb65a-05f2-43ef-a895-df521ec8bbdb.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/59824379-e48c-4dfb-917b-7eb83efe3192.webp"
+ },
+ {
+  "id": "6b615d1a-c544-4ab9-b3ac-a55c25852fb8",
+  "sku": "CN-015",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/227cd817-f8a3-4791-9687-55c410473178.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/baec1b78-36ba-4dee-8913-0f3af0fa1fac.webp"
+ },
+ {
+  "id": "6b9a6850-af60-40a4-a73b-6a16b6c34949",
+  "sku": "CN-016",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/96a2ffd7-ddfd-4a03-b83b-f9b8bcd620b1.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d9f08864-1ad7-429b-a467-51982a1722cc.webp"
+ },
+ {
+  "id": "cc2f1b1b-48ef-4c06-98dc-6ab49b55f9c6",
+  "sku": "CN-017",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bc84ca61-b7a9-409d-b24b-a2458f991ebb.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4081d119-542e-490e-93c0-15e75bf0d1c6.webp"
+ },
+ {
+  "id": "4b663a12-0102-42ff-87e3-03b1f401f76d",
+  "sku": "CN-018",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e549a7ee-16d5-44a6-afb5-54b9f0bcd78f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/94faf21a-b56a-4958-adda-4c3204d90e65.webp"
+ },
+ {
+  "id": "6b9aa1cf-f687-456f-8ad6-9e1f11a96541",
+  "sku": "CN-019",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6d96c624-2099-4c56-b0a2-37e371f1efdc.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/20ae3659-c700-4edd-8607-ae553cfb9fc0.webp"
+ },
+ {
+  "id": "75d94b30-33c7-4a9e-969f-b2939be5dc95",
+  "sku": "CN-020",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e502162f-b5bf-4cc0-9ce9-f3bac1087be3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/77fec767-6655-4ff4-88d0-08dc31a774f2.webp"
+ },
+ {
+  "id": "014455f3-9ea0-4c05-8cca-6125261dff6d",
+  "sku": "CN-021",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/22eeba5c-277f-40e5-8fae-92e7d9ae027f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/eeedc828-f6ae-4311-95aa-0cb9f529678c.webp"
+ },
+ {
+  "id": "95ab2827-4f61-4cae-94d1-30ef3b2332d2",
+  "sku": "CN-022",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cfdf9470-623c-40c0-91f1-c2d62d132e51.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f17b9a76-2709-4b3b-ac27-54ae99ceac7c.webp"
+ },
+ {
+  "id": "9e3b4f6d-075c-4354-8737-991df9786535",
+  "sku": "CN-023",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2219583a-fed4-4b80-ba45-f65365500680.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2b1153b4-f328-4d67-b09f-2f9536c6c706.webp"
+ },
+ {
+  "id": "c562512c-2a43-4eb1-8332-bd183c6e0cbb",
+  "sku": "CN-024",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/350413f4-0c40-4774-b6fd-bbe01443c85e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/74f83ba4-fdd7-4206-b67e-353a3a59d9d3.webp"
+ },
+ {
+  "id": "9566454a-b101-4072-81cb-e9705bce70d9",
+  "sku": "CN-025",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/03e45863-7ac2-4e56-a9ec-a902b8d450a5.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/855c72e7-de77-47ee-a6ea-50d4eb0565af.webp"
+ },
+ {
+  "id": "8bc5ad88-8b58-47f8-b036-1dc76cd6fd71",
+  "sku": "CN-026",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1a0f19b6-bd27-40de-adba-abdfc12d77ab.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b429d8d9-0525-4d31-94bf-820b72e36fca.webp"
+ },
+ {
+  "id": "4fb3db73-1986-4ff5-bdf6-79a675ae80e8",
+  "sku": "CN-027",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3f757c2a-e0f7-482f-803c-cdb5131f3633.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ffeac0ad-cde6-44c9-980b-2173d1cc04d6.webp"
+ },
+ {
+  "id": "1d0afa31-6ac6-4dde-8af2-03d964ffc6d3",
+  "sku": "CN-028",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/23a5dd7a-97b2-4a26-b9cb-0f02b60cf0f8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b22fb496-dd9a-45ac-bc33-41359c049c86.webp"
+ },
+ {
+  "id": "16fb8e19-50d3-4bce-939a-976e2f65dfdc",
+  "sku": "CN-029",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/02ab54b1-cdb4-487b-8d99-a8213879a2d7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7ce8a49e-07d3-40b9-b9bc-c62fa709313c.webp"
+ },
+ {
+  "id": "fa5674dc-608b-41c1-83ad-cb331821ea80",
+  "sku": "CN-030",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/771e9c90-ab4e-47b0-9496-60ba5ec1f7a4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fc075410-aade-49f4-89b1-a715a4f20b07.webp"
+ },
+ {
+  "id": "86fab41f-17ef-42c8-b569-f255d9d9741e",
+  "sku": "CN-031",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/217f3021-4b95-47b9-9bca-897913888e65.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/381e8afa-0b86-42ea-9a44-e1fe0f29d240.webp"
+ },
+ {
+  "id": "5f455f9b-93df-4f3e-8b79-0d5f3c34d6dd",
+  "sku": "CN-032",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cb6cdcaf-720a-4754-a55e-2096486df842.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c41ae214-c028-4903-b91d-b42922a12bbc.webp"
+ },
+ {
+  "id": "b87f74ff-e7ed-4f65-b033-0361fd34abdf",
+  "sku": "CN-033",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/79ff06e2-99df-4b14-a972-914b44dee6dd.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1932a52b-0664-4e63-ad5d-91cd1f9484fb.webp"
+ },
+ {
+  "id": "37c8a455-09af-421f-9400-67b14f115c56",
+  "sku": "CN-034",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/007ff6e7-9cad-48bb-ad37-d159edaa092b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e695eb8d-699e-4dc9-b1dd-51fb5dcde239.webp"
+ },
+ {
+  "id": "a9e94471-8139-4b9f-981d-b4322afbf5bc",
+  "sku": "CN-035",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ac0a52de-5d46-4f1e-875a-2514e0159535.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4177212d-f6a5-43fa-bb87-15bf0183b51b.webp"
+ },
+ {
+  "id": "8e827293-7ead-4347-be2f-9c6a174df6bc",
+  "sku": "CN-036",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/69348780-3e94-43e3-a86a-2d3366079ab0.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a0400276-6595-4b9c-b5b0-f4c140ff0dd8.webp"
+ },
+ {
+  "id": "4edfeac3-56ee-4672-8f37-5bf45f67374d",
+  "sku": "CN-037",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d5771d1a-0538-4e4b-b004-0e39d560f3e3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/43ba4b61-876d-4c88-b56e-0378eeae4111.webp"
+ },
+ {
+  "id": "e0a84b7f-2d2c-4f00-8710-f1eba3babddb",
+  "sku": "CN-038",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/dab579b0-ad81-42e2-8caf-be74ba106d77.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/932162d5-8f95-4a35-8fc1-bc20a560c97b.webp"
+ },
+ {
+  "id": "acc0d6f6-ed80-4342-afec-bef46b2ab86e",
+  "sku": "CN-039",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3decd8f8-71eb-40d7-9e2c-2571fd8d7dae.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3ae3691c-d8f4-464f-b05c-8c0c9f1527a7.webp"
+ },
+ {
+  "id": "09a90dc2-acea-4c5a-8f75-a209d4b31612",
+  "sku": "CN-040",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/759bf459-e626-4e45-a0f5-da98c5b20b0d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0a35fcdb-22f9-46da-b7e1-c391cd654124.webp"
+ },
+ {
+  "id": "9a105176-a914-4055-b200-239548fbbfae",
+  "sku": "CN-041",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f55fd8f8-190a-4ce6-91a7-8bc31001696b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/77f49a82-1071-4163-8d0e-7fb5b85e5b81.webp"
+ },
+ {
+  "id": "b4474d7e-dda1-4b21-b17e-d1011cee6d99",
+  "sku": "CN-042",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/857755c4-6637-4f9a-aa4f-15bc8a9810a6.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ea1ee89a-0589-49b2-b7c5-4d8d547a6517.webp"
+ },
+ {
+  "id": "e0163381-edc6-418d-915f-4a48992d5d59",
+  "sku": "CN-043",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c254ac15-ebba-41ec-82e1-a78f15bfe9e3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f6f94435-1631-4a09-a7bd-57c2b0dcc5f5.webp"
+ },
+ {
+  "id": "6db5a3e9-8f10-4135-bf5e-7edc5f87f969",
+  "sku": "CN-044",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f6d36e50-b596-42f1-9e8b-c25b07bfb976.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9bd22c7e-e20b-4415-9950-86296a601aaa.webp"
+ },
+ {
+  "id": "99fd333e-a837-42be-956e-5bf48393ce1e",
+  "sku": "CN-045",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5db361be-7a11-4e4a-ac1a-c8c65aadbe71.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c4ed6465-bbb9-4162-9ea4-da5429d01cc0.webp"
+ },
+ {
+  "id": "7f83dcc0-7117-4446-9a8e-cd1df81650ab",
+  "sku": "CN-046",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/24504f9d-834a-48e4-8503-badc4f295f5b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d55d7b4b-12b6-4a31-b8e4-4e277b61ff99.webp"
+ },
+ {
+  "id": "c7078bab-4c56-440c-aed5-26a111bff4b9",
+  "sku": "CN-047",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/59b29753-72dc-46a9-a93f-9fe6ddcdb5eb.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2e1f71c3-9b8e-4c0a-a03b-e1562e192b9b.webp"
+ },
+ {
+  "id": "5be42f18-d92f-4fbc-8753-d9a78343f0d7",
+  "sku": "CN-048",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bd7dcc1e-eb75-446a-94e1-c322cb3ae3f8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cdc9038b-535d-44d3-8895-9c3b56f9aa5a.webp"
+ },
+ {
+  "id": "1ba398d4-54c3-4007-bca2-7a1a46370ce1",
+  "sku": "CN-049",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0eef52ea-e704-4aeb-bd15-079ca5792f90.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/dd0d9a5e-3921-4fa4-86df-fbf1cfb9bab7.webp"
+ },
+ {
+  "id": "bad3fa6c-3e21-4f08-b5f7-ef001d80ef18",
+  "sku": "CN-050",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ea9920c3-9e3d-44d5-b179-ee2f0eb2418c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/030d73e1-cbed-4af0-864f-cd40fcd521b0.webp"
+ },
+ {
+  "id": "2d26aed7-d36b-4193-9358-66f52b50ce0f",
+  "sku": "CN-051",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c0da8871-3c1c-4b80-a825-2cc88d8518c4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/13eb242a-d662-4ca0-9463-c30f24cec198.webp"
+ },
+ {
+  "id": "f37d34a8-1e58-4a19-975d-ab472e4dda01",
+  "sku": "CN-052",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b385de97-04c8-4b19-9231-8a3c96b06ea4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2978aeba-9c42-47f9-a048-960aa2894677.webp"
+ },
+ {
+  "id": "632330cf-85b2-43e2-bfc1-c877bcbc9e5e",
+  "sku": "CN-053",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ca791d9b-c867-43c4-b737-3da26f90c24e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/246f4e02-a860-44bc-b4a4-09e3baed6f29.webp"
+ },
+ {
+  "id": "b2a0003d-c091-4734-b751-ce66b3ef4f58",
+  "sku": "CN-054",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a2540337-dcc9-497f-b85f-97c0c2e87655.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/19564d27-1fbf-4b60-8908-426a566922bc.webp"
+ },
+ {
+  "id": "f59140e9-f0e4-4f35-a0f6-f8d99dae9530",
+  "sku": "CN-055",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c7571d94-78e6-4402-b2f5-58f855188821.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f1a7705a-5a2a-44d9-9107-c7cbddb867e6.webp"
+ },
+ {
+  "id": "08321118-28ae-4ea1-9261-ba016d57eb0a",
+  "sku": "CN-056",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d526fbdb-2dcb-4f3b-9e98-a2e546aec97a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9399aad3-daf8-4d7a-94b2-34a05d8304de.webp"
+ },
+ {
+  "id": "9187d737-d9ea-4f32-a3fa-1e03171cf16a",
+  "sku": "CN-057",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e663f1c1-a3bc-4ff9-ac1b-d05b59299e5c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f5da4325-79fb-44f2-8c6e-991aeb92c27b.webp"
+ },
+ {
+  "id": "8041477e-d22c-48bf-9d6c-e28c1245ecce",
+  "sku": "CN-058",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6cd61e84-d7d2-4470-863e-1a0a7287e38a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1bbec682-8341-4ac0-b5dc-25b651acd6d0.webp"
+ },
+ {
+  "id": "1b15510a-66ad-4c3e-a85f-d463960786a6",
+  "sku": "CN-059",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/78957422-b9e6-418c-8663-77b5426eafe0.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/99be6681-5190-4b10-b92c-17ca58bfec99.webp"
+ },
+ {
+  "id": "34800d73-fb7e-435f-ae26-79270353d589",
+  "sku": "CN-060",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/33a28770-0333-4e68-82a8-45b7d4db72a3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cedff78f-e69e-4992-b04b-6ca3423ce1e9.webp"
+ },
+ {
+  "id": "53deb8f4-3ad2-4d5d-a90f-8e772e1a78f8",
+  "sku": "CR-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/37d720bd-0d45-46a8-bc3f-a44ea03c6ccd.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/52735f25-f9a9-4616-91f4-1f604376bebf.webp"
+ },
+ {
+  "id": "d204cc64-e843-47df-8589-556a3df31496",
+  "sku": "CR-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/85c6c0fe-6b40-4304-9a83-fd26ff7666a9.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/effd7afd-e712-4bc3-bc3c-b48f8a3e67de.webp"
+ },
+ {
+  "id": "1420c834-74bc-468b-8d55-9cd4225ca828",
+  "sku": "CR-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a82d5f81-2ea4-45b4-bc1f-ef9688016dd3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f944ef9c-b254-4d77-aabb-14f5b44614ad.webp"
+ },
+ {
+  "id": "8e0e53a5-b408-4acd-af8e-f4386370f3fb",
+  "sku": "CR-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9621e95b-16d7-411e-bc94-2657cd7b4bbd.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d63182af-bbc8-4426-8ca5-303d03c7b1a2.webp"
+ },
+ {
+  "id": "a1a98822-83ed-4ea6-8e39-0b2684bea8b8",
+  "sku": "CR-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6122a06f-da3c-4cd3-8818-8f33cc833b99.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c3ea46d0-288a-46b8-8457-becf6363fce0.webp"
+ },
+ {
+  "id": "62f29775-1412-4e7a-ad5c-58a3697aa2d8",
+  "sku": "CR-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c713dcbb-7a8e-433f-a147-271191c5b56f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1026dd8f-fc22-4d3f-a933-8ec8f243afcf.webp"
+ },
+ {
+  "id": "ba0a00c4-760e-418c-abc8-acf0b91467c2",
+  "sku": "CR-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/83551ae2-9873-41dc-a159-5470ee5f55cc.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9df44b37-cfd7-4f35-8015-79051b54918c.webp"
+ },
+ {
+  "id": "29b23000-14f7-47f4-984f-7f580ba58ef2",
+  "sku": "CR-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e9aa07f9-1cdb-4251-94ef-148540a074b8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/886b875f-3cfe-439f-96f2-4f94964be23d.webp"
+ },
+ {
+  "id": "17ab339f-2ffd-4eea-bd51-49c274dfca71",
+  "sku": "CR-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ee3bc243-ce94-4287-b85a-90ef74d6f284.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/380adc44-edde-46f2-8e4c-db9bbfb49e4f.webp"
+ },
+ {
+  "id": "9201b19c-5948-4e5d-8f79-5b8b0702b7e9",
+  "sku": "CR-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/00226f80-104d-4893-935f-99e3206114c6.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7109f2e5-8fdd-451c-bb4b-2fe09bc8dc03.webp"
+ },
+ {
+  "id": "e0d03343-bc2a-4dac-9fd8-b5337ec558bb",
+  "sku": "CR-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/581e2461-a422-4ea3-a0c9-bff31943b6b6.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7a279db9-f096-4ffe-992a-35317c029a37.webp"
+ },
+ {
+  "id": "88604be7-0751-4e0a-9748-378c61290fde",
+  "sku": "CR-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bb66a128-b250-4e4f-86b4-0799e5b7ca44.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/97c3bd91-4d09-4b95-ad2a-505b34c89e64.webp"
+ },
+ {
+  "id": "6c19c45c-b28a-4bff-9022-bd84e1ef95f4",
+  "sku": "CR-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/55ea3722-395a-465a-9160-3b09863ec585.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/35d52de3-b468-45bb-9fa1-ab696a90137e.webp"
+ },
+ {
+  "id": "c64d34bc-f6f3-4f2f-840c-810668887032",
+  "sku": "CR-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/591c9c47-a57c-4a05-a012-6868fffd529d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/86b4a2a3-6620-4883-9cfd-f7e4d95a471d.webp"
+ },
+ {
+  "id": "e6ab8bef-fdd1-480c-bf32-7b126640600a",
+  "sku": "CR-015",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a455b658-f81d-4aaa-b2b3-87f67b5d282e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e0592588-6a9c-49a8-ac89-b6dccb21817a.webp"
+ },
+ {
+  "id": "2ea4ad3d-13c0-4fcd-ac42-529ceed7eefc",
+  "sku": "CR-016",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/25e1f1dd-7a9b-47c7-a485-2ad38eb28536.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/42eab184-9647-428b-ac99-68a09f1059f3.webp"
+ },
+ {
+  "id": "3b5153a5-5010-4265-92dd-dd5c89e6f395",
+  "sku": "CR-017",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d1c4ca64-4ba7-4623-ae01-393e0855fe0c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8333d229-2f19-4ab7-b25b-59d4404fa87f.webp"
+ },
+ {
+  "id": "a8f6ff84-7df0-457c-b21c-b7b5d0c23e13",
+  "sku": "CR-018",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c54da7fe-042b-43a1-af9c-01aff7a6a69a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e3978714-995e-415c-af0c-02a52c7f5f60.webp"
+ },
+ {
+  "id": "922e4813-ebdd-4e8b-af67-3374ab460407",
+  "sku": "CR-019",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a36be7bd-be0b-4b73-abb0-417d5d13ce96.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b00323b7-b61c-48c0-b6d3-00785fe206a1.webp"
+ },
+ {
+  "id": "b23552eb-6508-4bbd-82a1-db760ead6bf5",
+  "sku": "CR-020",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c3556a71-1efd-4216-98b6-1513b1d9f63b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/00cdae83-2fcf-4e74-9c76-188f05fda6c0.webp"
+ },
+ {
+  "id": "a587ab7d-d127-4fee-a9a2-1bc1bc3a1e09",
+  "sku": "CR-021",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0fb2eb59-6b8f-424c-a9a7-2b02018ccadd.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c7110ecb-e5c0-4f23-8489-b854b55a558a.webp"
+ },
+ {
+  "id": "a98d56d3-e16a-4f8c-9372-49a2dc2a53c1",
+  "sku": "CR-022",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2ab719c0-64c5-4a73-a4b6-56c87e787eb2.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f7a3949e-4841-4676-b6ef-abe23a568a0c.webp"
+ },
+ {
+  "id": "8f9e3689-6cac-4052-af6c-f46d8f65a4b7",
+  "sku": "CR-023",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f2253e7d-6fac-4929-aed4-d40d3cc512be.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4048ca88-ba55-4040-b8cc-344ad1706582.webp"
+ },
+ {
+  "id": "310c4db1-b2d2-4598-9f36-47869bb9461a",
+  "sku": "CR-024",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2d5ec411-e81c-4452-acc0-9cadf906aecc.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/676815d3-b494-41ff-9174-fd99c2867948.webp"
+ },
+ {
+  "id": "abbb3bfd-ee37-4868-8b26-621211f2b30d",
+  "sku": "CR-025",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7d353693-7d66-4340-8328-e0a96be8e55f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9901e5bc-5b36-44e4-afb4-b518527c84a9.webp"
+ },
+ {
+  "id": "cad30657-d8ca-44fd-ad04-be97638c6a1b",
+  "sku": "CR-026",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7162367e-2063-4882-93b1-bda595c0f944.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/80584abc-9fa6-4271-82e4-05ded647f062.webp"
+ },
+ {
+  "id": "4ffa3828-5b35-4b2d-8205-66d46b0442b8",
+  "sku": "CR-027",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/61351d25-4245-4c6a-ab76-c1305a77704d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/40be3700-3b74-436b-9016-66388eece4b6.webp"
+ },
+ {
+  "id": "e2c23034-e0fd-417a-9ef1-7a926d8a66e6",
+  "sku": "CR-028",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3ee9ca73-c5cd-4d95-9835-e4cb86154e5a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fe60d6e3-7302-4e4d-8f12-3bf271a29849.webp"
+ },
+ {
+  "id": "797effb8-e0e9-42b4-a269-ef5fd6394740",
+  "sku": "CR-029",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1927df95-4620-4edd-b9e3-3ed0155a50ef.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/921b30f5-245f-4e5f-9b9d-9da65fe22cd4.webp"
+ },
+ {
+  "id": "c289a090-63d2-49fc-b1a5-779b2b1b4e2f",
+  "sku": "CR-030",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5e3ad1bc-9308-40db-8025-dddacd8c0a5a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2a9b685c-e614-45ed-af27-7395af5c7ab3.webp"
+ },
+ {
+  "id": "f88ab264-7be1-4f32-a9ec-97e7f6943e59",
+  "sku": "CR-031",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/db1c3386-f9ba-40b6-890e-3518db5a60ef.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/751c563e-139c-4ac2-bd40-dd760417ad9a.webp"
+ },
+ {
+  "id": "ec01792c-62d2-400c-8f93-26d098afcfb8",
+  "sku": "CR-032",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/de0d4ae2-3cae-43a2-b766-3f16331ffca6.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4d2f4613-b47e-4916-a352-5a6e87257f8f.webp"
+ },
+ {
+  "id": "7b94b752-b52b-4983-b206-35288fc2a40a",
+  "sku": "CR-033",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b66175a6-b8a0-4df1-8ba7-f391dce28d13.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/53e27d1b-7aa6-4610-bfce-1e6678913cda.webp"
+ },
+ {
+  "id": "107c19b3-44b1-4c7b-b353-7d74f698843d",
+  "sku": "CR-034",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/808c25e4-1e0d-4373-a39b-820ca9ef6a82.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/87c671bf-89cf-42eb-8efd-3efd2dad6c2a.webp"
+ },
+ {
+  "id": "6c7d0010-8def-44f1-a3ee-3352aa652b2d",
+  "sku": "CR-035",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ad5ec990-a61c-4752-adbb-6b7accacc925.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/85b30d57-b6ef-4033-b035-3367bd2ed272.webp"
+ },
+ {
+  "id": "7eb86913-1bad-4d3b-b45b-e8a83dad98d5",
+  "sku": "CR-036",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4ec0576c-3141-464c-ba1a-00fe15999ae7.webp",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7b7920cd-cb44-4bc9-a350-928473e93b73.webp"
+ },
+ {
+  "id": "b5ef0c15-97e1-41f1-b107-6de104cdeee4",
+  "sku": "CR-037",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a4c9beef-a788-4b1b-bab4-59647ac0310d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b7db0a25-f4f7-4585-a487-d84db01dad6d.webp"
+ },
+ {
+  "id": "86dad8ad-995c-465c-a2a2-3074c11833f8",
+  "sku": "CR-038",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f2210212-5bf7-4e9b-a95f-dd123a76c62e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fac9d6dc-0817-47e2-89c3-b8315f2804ae.webp"
+ },
+ {
+  "id": "aaf74345-6bd2-4d37-ab4b-1f272b277507",
+  "sku": "CR-039",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3565942a-72be-4cd1-adb5-b2aa6ce6b4f9.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8212b6cb-9cde-428b-be47-c3d825bdca07.webp"
+ },
+ {
+  "id": "2665661f-f520-46dd-8ad2-6d652c452af9",
+  "sku": "GF-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/93176f77-8939-413c-8e2c-972da07245db.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/96d581ed-e997-4f39-8276-9e0c8a96cc2c.webp"
+ },
+ {
+  "id": "e299cbce-9f5b-494c-86c6-04d8a5de14f2",
+  "sku": "GF-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/75e4bd7c-e59b-4106-a4f1-b697a2027d31.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ed38e434-c87c-48ff-9095-f6963f638622.webp"
+ },
+ {
+  "id": "23eaf03a-b537-42e1-acb1-c0efe1d93d63",
+  "sku": "GF-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/927ce16b-576c-467e-9f47-53d47918094b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/31afe2ac-dffa-4cc1-8127-38e42bfe0aea.webp"
+ },
+ {
+  "id": "401ff09a-1ffd-45df-af9c-6dfbffdcdbc2",
+  "sku": "GF-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/47b257c4-d15c-4962-860f-2394c946573b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8de498a9-a5e7-440f-8c1a-e923bc66f84e.webp"
+ },
+ {
+  "id": "a2fdded0-18a7-4e56-8382-253f7a75b170",
+  "sku": "GF-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b9643d57-8183-4f12-96c5-c5b5fde49d50.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8f9cc38a-fff1-4009-8e7a-c90206f9338e.webp"
+ },
+ {
+  "id": "48b45d01-e1f0-4473-99c3-4f7f1997f714",
+  "sku": "GF-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4afdc4d6-4d2c-4822-8d74-53db0592a313.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/975ce63a-7500-43ac-9974-2801b6b9b6e2.webp"
+ },
+ {
+  "id": "efb215bf-c757-43d2-afaa-a6166903f7ef",
+  "sku": "GF-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7cd8ccca-b8ee-41a9-a59c-963cbcfc3258.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/161e1222-f147-4aae-a864-864fdb4b02e0.webp"
+ },
+ {
+  "id": "3329b9b7-0b67-4ee7-831b-de31ed6356a0",
+  "sku": "GF-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a38388d7-f389-45fe-afa5-c6336df314c8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/21d11b51-2d70-403d-8b5e-467ddb54c400.webp"
+ },
+ {
+  "id": "42b4b5e5-01a3-42d1-bb6d-8733e55c0b3f",
+  "sku": "GF-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a4719552-5044-4131-b554-388580631718.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4e2d2b5a-80e2-49c9-b1e8-acf3bf5aefce.webp"
+ },
+ {
+  "id": "522bf126-11c8-4123-99ac-759940f27b1d",
+  "sku": "GF-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/23edeabe-f1f8-4f64-a513-9b62e7cd4bba.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5dd208ab-e830-4f26-81d9-188fafffdbe8.webp"
+ },
+ {
+  "id": "5d952dc8-d678-49e1-9d9e-bdf92d7e827d",
+  "sku": "GF-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ff788bb9-bbd5-446a-86e6-3b28ec3e0b1b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/494f63f3-282e-48dd-9908-62850e79c9ef.webp"
+ },
+ {
+  "id": "7f2e6333-7450-404d-8512-a9743c03c4c8",
+  "sku": "GF-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2c9faf57-67c7-4f23-8523-2dd1ed9c7447.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bae51afd-4abc-427e-9d76-388b06812f5e.webp"
+ },
+ {
+  "id": "a17e6ce1-05c1-4c9c-bd53-348ab5ee83a9",
+  "sku": "GF-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f9fa9bfb-6f0e-44fe-9424-e9d2513e9751.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7478ceb0-7704-4a62-8317-b98eab88a2b4.webp"
+ },
+ {
+  "id": "ca3ca5f0-79f8-49c9-a78c-1bbb3030eb4c",
+  "sku": "GF-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/29c3ac46-554e-4def-93bf-475f0bf66c7c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e09a4ff6-f792-4c85-90be-940d7d17ea8d.webp"
+ },
+ {
+  "id": "668c7df0-240c-4e4a-96ad-d67ffa1cc606",
+  "sku": "GF-015",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e36a517e-bf32-4942-bac3-df996a9e2b84.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3e5111b2-4180-4d9d-b220-166e6defdc09.webp"
+ },
+ {
+  "id": "332a6d69-90eb-4f00-ac6f-d5339d4ca9c6",
+  "sku": "GF-016",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c319a61a-84ea-4913-8082-65a35c272dee.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/03302372-e850-4b2d-9c05-b5095bded1f1.webp"
+ },
+ {
+  "id": "120910e3-099e-4613-868e-158504749d43",
+  "sku": "GF-017",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d914cae6-9585-4ae6-ad7f-1570308607d6.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2531d780-90ef-482e-b3ae-eb6343a5b9d4.webp"
+ },
+ {
+  "id": "4782cb04-e1b5-4cdb-a606-6f49070d000d",
+  "sku": "GF-018",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/21047483-e993-4f7e-9ba3-edbbd6430c9b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/50ac4ed6-05d3-4cb5-8e6c-78a4b6a67c5a.webp"
+ },
+ {
+  "id": "814fe0bc-9fff-405e-9c3b-76a3ac2da45d",
+  "sku": "LF-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/35dffe7e-f7ba-495d-80af-bf22dc1a288a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/651a0c20-04be-4608-868b-891646404af0.webp"
+ },
+ {
+  "id": "655cddb3-8ccb-44fe-8f18-85c0882af4ab",
+  "sku": "LF-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d8463a4d-c9c0-4209-b07d-e4d53b55532e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0451f5b1-b26c-474c-b3e9-a6717f9dc020.webp"
+ },
+ {
+  "id": "46fd6c0e-b36b-40e8-bb95-6d233023e084",
+  "sku": "LF-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/31f88e4f-cffd-48d7-a8e3-1bebef43880f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5f94365d-839c-4a77-93df-afc7ec2b1473.webp"
+ },
+ {
+  "id": "4dcd43fb-a49e-4e92-8279-773a64c68958",
+  "sku": "LF-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e0e8b291-6e51-4f4e-9d86-16fa752f6b56.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d93af3d2-1967-439a-bb7c-9771814d9232.webp"
+ },
+ {
+  "id": "526cd7be-b453-488b-bd36-01057403c1cc",
+  "sku": "LF-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ab3ffa98-1625-43cc-b467-0353d71e82d0.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/30fc0b46-d06d-429d-acd0-4d63e9c17184.webp"
+ },
+ {
+  "id": "c9f95ae5-c04b-4f0c-9369-7add482821d6",
+  "sku": "LF-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0ae76c91-6a9c-48ae-ad49-e9983fe32321.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/32eb589f-8264-49bf-b723-c6010a39f11a.webp"
+ },
+ {
+  "id": "a3371814-6d9a-4d51-9a98-68fd74d88d87",
+  "sku": "LF-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/34ee2f06-1714-4fa2-a1ff-2e1fa540c708.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7b8f3512-0fef-4957-8db9-c9d2864d5aec.webp"
+ },
+ {
+  "id": "f38eced2-97f4-4feb-af39-2701770869b7",
+  "sku": "LF-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/040396e4-b075-4f98-8775-b940b54d5b90.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6cbcb1a9-9be0-4215-af5b-f4b59e32747b.webp"
+ },
+ {
+  "id": "7193ecb7-1752-413a-aa0b-2e57e8cb6c1b",
+  "sku": "LF-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1eb3c02a-1670-4275-b654-3ec48bf71018.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1ba53a1a-63bb-4132-9e4a-5ccd6b79d604.webp"
+ },
+ {
+  "id": "dbc1846a-fe1f-4385-8824-8b00fa4d58f0",
+  "sku": "LF-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d8c94e26-cefc-49c8-9c91-c137a6a36ba9.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/07fb6d9d-907b-4872-afdf-b92f5311e9e8.webp"
+ },
+ {
+  "id": "ee66062f-434b-465d-8916-60458092f534",
+  "sku": "LF-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5486b70f-9974-448f-9ca5-0a9c8f343a8e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/585382af-148a-483e-acec-ce222bbee5c8.webp"
+ },
+ {
+  "id": "978896c4-980a-4f00-aa54-2a5425d6b798",
+  "sku": "LF-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e9f2722f-174d-4172-83b6-4e9d4777b769.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/819ab42b-9af2-4f20-9584-071ee2e3b201.webp"
+ },
+ {
+  "id": "59aca3f2-6913-4aa8-a99c-31fb01fda9a4",
+  "sku": "LF-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c9e6fe37-fcf5-4e6c-85bc-9b13038ad093.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c4b58a3e-58c1-4b4e-a41c-523b031863d4.webp"
+ },
+ {
+  "id": "115e0344-099e-4779-afb9-c2669b364edc",
+  "sku": "LF-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d06444d0-3215-4b3b-8f62-a80482277b76.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/76c9391b-a484-4a82-8c5e-9e1098183118.webp"
+ },
+ {
+  "id": "e46874b1-cea0-45a4-a883-59406867b2a0",
+  "sku": "LF-015",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f831e358-9736-4b21-9770-a0b075da584f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8ef08ddb-60e2-4b9c-959b-a783343cb4b7.webp"
+ },
+ {
+  "id": "8c971560-f069-4243-a22d-805b2abf526c",
+  "sku": "LF-016",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/df1fe53b-b134-4283-859a-f2a75a04d4c2.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6b2cf2ee-8cbc-4c0d-a151-554c11b981d5.webp"
+ },
+ {
+  "id": "846eb0b5-c230-4936-a4db-66003b534c0f",
+  "sku": "LF-017",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/11037c5f-026e-4e4c-8f68-5fd11ed4b626.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/21cb38bd-cc22-46e6-b50d-e16c6001b541.webp"
+ },
+ {
+  "id": "5a48dbf4-1d32-4b65-b273-fa3ec413ab3b",
+  "sku": "LF-018",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e7a40d8c-09ca-44ef-9cf2-0f75614c05db.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/05f3580a-edd6-4f36-a9a7-d208476af491.webp"
+ },
+ {
+  "id": "02414277-446a-47b3-adc3-e4ff9980e195",
+  "sku": "LF-019",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1b25984e-9323-4570-b2b1-968fc2ff0c5b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c38b1162-aeb1-4f23-8b17-f876377672d5.webp"
+ },
+ {
+  "id": "e2e772d6-f1f0-493f-a01e-16521209b564",
+  "sku": "LF-020",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9f345995-b7ea-4ab2-a6fc-a112eb8479a5.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/344172a1-2639-4f11-b621-ba33f6ea2ea3.webp"
+ },
+ {
+  "id": "f89521a6-39da-4b4d-acf0-e8eace88f602",
+  "sku": "LF-021",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ff5ada8d-fd39-48c8-ba40-021f74a18124.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f922e386-cc42-48d6-aa19-22cf020df50d.webp"
+ },
+ {
+  "id": "98a594a6-722c-4cee-a3e1-fdf9e51742ff",
+  "sku": "LF-022",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/678356cf-4f82-4cfe-ba69-2f67bdc0efe2.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4c33259a-7733-4b1f-a3f7-facffe96c517.webp"
+ },
+ {
+  "id": "d838e760-3757-4cf2-b533-d603b3ff5f10",
+  "sku": "LF-023",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/84d499c0-baf2-418b-965e-319f3e218baf.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8918255f-d7a0-4827-ad4f-c192da605cde.webp"
+ },
+ {
+  "id": "a83592f5-8df8-4b9a-8c6e-f28fd9f87b61",
+  "sku": "LF-024",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9311091f-2707-4bbf-92b0-a8893e0f19eb.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ba60b8ae-c890-402f-96e2-52b299046f7b.webp"
+ },
+ {
+  "id": "0f6a2082-54ca-4c89-a38a-393c40b5ee09",
+  "sku": "LF-025",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2f0daded-6d0b-4889-96e7-3140e94f0204.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/400bba46-31da-4ba8-8132-79ebb768ba5a.webp"
+ },
+ {
+  "id": "61bcb40c-7616-4d49-b738-ed4107d0ced6",
+  "sku": "LF-026",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3e3c069f-870e-4b74-911b-a6a2f741e177.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/03ef1f5a-dcd6-46c8-b5c3-da4d9fe7c85b.webp"
+ },
+ {
+  "id": "3fe4400e-3692-407d-9952-4438babef00d",
+  "sku": "LF-027",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/89075d8a-a20d-497c-aea5-651879f75a1b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/94f57eab-1945-4187-aea1-8d2bfdeb6a4e.webp"
+ },
+ {
+  "id": "056935db-ff59-43ed-a8f9-8b3ce0b27d5e",
+  "sku": "LF-028",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/70546e68-32f6-468b-a256-edd28fbfb7f8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/afef4f65-a163-44fb-b901-b426b83d9750.webp"
+ },
+ {
+  "id": "8bb5583d-7cdd-4395-83b4-ede573ffc98f",
+  "sku": "LF-029",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d08f1212-cfd8-4ee1-a149-339b6e2bceeb.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a73eda1c-3bb7-4cef-82ad-12483461d48b.webp"
+ },
+ {
+  "id": "2870efe0-1054-4cfe-abf0-da2efe12348a",
+  "sku": "LF-030",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/89aa140d-5318-49ff-8a9f-5eab4c96bbf6.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/be770324-ee47-47fd-b39f-6ebdc9ae9ff7.webp"
+ },
+ {
+  "id": "207ccea9-28eb-44a7-893f-bb7f96347e24",
+  "sku": "LF-031",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/222f942e-0aa7-43cf-939b-2dd6cf17c2a8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/26d7aff9-eff5-43dd-88eb-55c10e9e561c.webp"
+ },
+ {
+  "id": "cc274e4d-d161-4364-b71e-18b0af0d3508",
+  "sku": "LF-032",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/36d1769a-88d5-4cb0-817b-c37ad9d749b7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b0501984-6188-44b8-978c-aa81b52196fd.webp"
+ },
+ {
+  "id": "8ff918ed-18a6-488d-909e-970a8855a386",
+  "sku": "LF-033",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a8a4a360-5bb3-4606-8ff1-2d544f753b6a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/21f62964-44bf-4d1f-b2cd-5ace67821cc1.webp"
+ },
+ {
+  "id": "c2a2dcc0-ac7f-4abb-96cc-a7a2b2ab504d",
+  "sku": "MB-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9655a7d4-f6d2-4879-8258-3d8baa4fafaa.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/79271d76-8a10-4106-8478-9c983917f18a.webp"
+ },
+ {
+  "id": "f77c44d8-7605-4152-af0b-5a40acb0b73e",
+  "sku": "MB-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ef7b5362-e59e-46a7-81e0-67cdf75d2c47.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/660dfbf4-012c-4888-84bd-7c6912e0c2ec.webp"
+ },
+ {
+  "id": "9f5bb454-ad2b-4c16-a879-f0d90221ff3b",
+  "sku": "MB-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9e8bb0f4-7a27-4da1-b902-98e61587fc06.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d7c1bab4-ee32-422f-befc-53dbbf654db1.webp"
+ },
+ {
+  "id": "cb9364b7-8806-4d4c-a1f4-64d914e3733c",
+  "sku": "MB-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/14f98c63-1ddf-4b1b-85e2-7977950f2bb6.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f81013be-59e0-47d8-bb11-03f31927bed4.webp"
+ },
+ {
+  "id": "d2fa5d2e-6090-4fe5-b1eb-49b00b916021",
+  "sku": "MB-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cdd080c5-83ae-4261-b977-861754d58feb.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2c5ec447-5fed-4a6f-927f-26d721a0c5cb.webp"
+ },
+ {
+  "id": "93da66f3-2ea6-45e6-ba44-656434ad46f7",
+  "sku": "MT-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/15754578-1e0d-4ab9-aa32-ae558049cf6e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/61d20c62-e876-4b3d-9a4b-157feb58f623.webp"
+ },
+ {
+  "id": "53d47146-f1b4-4e5c-b5da-0e6f817f0367",
+  "sku": "MT-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8168902c-dbc4-4578-b4bd-cb3e3fa773ac.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/34d0190e-6e0f-4b68-9960-81c5f6cfffcf.webp"
+ },
+ {
+  "id": "b9190dc5-079c-456f-9e6d-5030608291ac",
+  "sku": "MT-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ebe654e5-1b6e-445b-890c-7da81f438867.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bb3961c4-4385-4bb8-99fc-d3808e83f7c4.webp"
+ },
+ {
+  "id": "da9d7e9b-70ca-4cbd-bd7a-aa3089d53b71",
+  "sku": "MT-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3f0a9d34-851d-4524-adf9-dbd689a59e9d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4d84b851-86da-47bb-8919-85f43d5ebdd8.webp"
+ },
+ {
+  "id": "498424b6-a0af-41e8-bec5-99352fa6dec5",
+  "sku": "MT-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/586bb2fa-7fbc-4eba-9540-ec814dcbffed.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/45121aae-a7d9-4c3c-a182-2db24296424d.webp"
+ },
+ {
+  "id": "f4710f0d-c213-4b99-94b0-90edd3ac7161",
+  "sku": "MT-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0b24b41c-4b2d-4f82-aa83-4c306497c83f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/66631794-d023-4def-9f3a-cbefe5d3be9a.webp"
+ },
+ {
+  "id": "f71039d9-b909-4ba9-a3df-b8556d7bbd8d",
+  "sku": "MT-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/eb9ad092-0bf8-4d76-88c2-6c6fd03ecc22.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b46ea7bc-6cad-4cd5-9f4d-891461fddbde.webp"
+ },
+ {
+  "id": "321849ce-d1a1-4325-9250-36ef7ad3c323",
+  "sku": "MT-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/928c3f1c-5dec-4676-bc10-131a1ac78d2c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3b1c035a-4d4b-4a71-aefa-fafad9ac9184.webp"
+ },
+ {
+  "id": "911c0994-3c65-4e83-8bf2-1391c1427bf9",
+  "sku": "MT-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/67373ec7-7ac7-40c1-85d3-7a1a81fd6e90.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/dcbd96aa-1ae5-47b5-a278-e5f0e9c809c8.webp"
+ },
+ {
+  "id": "35b59046-960b-432f-8596-2f957583bd91",
+  "sku": "MT-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b49db59c-0aa5-4d2f-93a1-78d63bd7aa1f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6a736b4a-cf93-4c83-88b6-644d09bac5e8.webp"
+ },
+ {
+  "id": "7146cbf7-24ff-4312-93c5-bb3635a59e36",
+  "sku": "MT-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/58a9afaf-5446-4f8b-a580-75462873e1ad.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f0194e77-b2d8-4648-9a9c-e366ec3f9255.webp"
+ },
+ {
+  "id": "8da4d14c-6aea-461b-9f20-26cbd5510e37",
+  "sku": "MT-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5dc79f4a-434f-400b-a168-01b6fac63e73.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/48eda828-3d1e-46f7-8566-b1d2a57b1904.webp"
+ },
+ {
+  "id": "09b13a03-503a-4226-b27a-2d6d5c11421c",
+  "sku": "MT-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2459ee88-af77-45c6-b9cc-df119cd8f4bc.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3fbba4fc-dbf2-404f-8007-c65ea099b83f.webp"
+ },
+ {
+  "id": "8764d956-58d6-48d9-a0c8-c9ba711359f0",
+  "sku": "MT-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5c50b23a-0ac1-4aa1-b96c-ec3314dcfda3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a4490b4c-4f39-4cfb-886d-cb171886ab80.webp"
+ },
+ {
+  "id": "94c4d8ea-a56d-4723-8456-b96e2d768944",
+  "sku": "MT-015",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f51d5099-8830-4ee9-b30c-9fb84694157d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5b514a91-0e91-4516-95b0-c4ee59566fc9.webp"
+ },
+ {
+  "id": "70739617-651f-4d52-827c-47a29b1b0f8f",
+  "sku": "MT-016",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d06c1db9-5c1c-4669-9ce3-4989a9ab3c9f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c1c25409-64e6-4063-a5f0-6ce23e424cb5.webp"
+ },
+ {
+  "id": "e2e78de3-d242-49ca-9a87-42d4b63e9c93",
+  "sku": "MT-017",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3afdaa32-1578-4038-83a7-b62fd6180bd4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9d68ddb9-4d17-4f75-895d-ee10959f56a4.webp"
+ },
+ {
+  "id": "029ebfaf-f2a3-4f5b-bf36-912aeec579de",
+  "sku": "MT-018",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6555193b-4088-46e6-ae78-99ab9147a7df.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/07ef214d-ca2d-4b19-a6af-64ae4d7a6474.webp"
+ },
+ {
+  "id": "b99f4184-5029-42c7-94f8-8451da566a5a",
+  "sku": "MT-019",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8b80313f-db56-404c-9285-f3aafd33cd59.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e708ca52-5289-42b8-b2a4-0b561633fbb1.webp"
+ },
+ {
+  "id": "f78fef4e-3233-4a0e-b1e0-78a139cdfdd3",
+  "sku": "MT-020",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d9c74be4-28c9-4069-addd-27f0a4d42fc7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0dc63c57-e576-4b2a-904e-625bc397bd41.webp"
+ },
+ {
+  "id": "1c56ac86-7e96-4cdf-8803-bcae31daa22d",
+  "sku": "MT-021",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3d471dfc-3ac3-441d-97d1-35aaa9f2cf2c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/49127fea-09a2-4c5e-85e3-71f98dfe11fb.webp"
+ },
+ {
+  "id": "7f9bc950-3640-47c9-b94d-ac07d9e6fc2e",
+  "sku": "MT-022",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/370d8c15-cec0-4772-8eca-74d658cfe9d8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d8563ba9-dbfa-4b85-991b-b159796812fd.webp"
+ },
+ {
+  "id": "d92b2129-4bfd-4c97-aa91-196b395fb45c",
+  "sku": "MT-023",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e5b3464b-d244-4b87-9e64-1e6ac4578d83.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a4790dc6-ce03-4b88-9860-612fadab0230.webp"
+ },
+ {
+  "id": "15a2071d-c15e-4103-ac77-0616f5bb7568",
+  "sku": "MT-024",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/86ebf0fa-be3f-4838-95c1-29e257bff95c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a86c5412-68a4-488b-b921-b83443c1a72a.webp"
+ },
+ {
+  "id": "030d786c-bc06-403b-abf5-d3f63ec15db3",
+  "sku": "MT-025",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bf4eaf19-710e-4a6c-9b9f-d9f81d5ae90a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/61ad9e2f-6a62-48c8-9062-12014a479801.webp"
+ },
+ {
+  "id": "7df12a07-6692-4aa6-96dc-0991c7991c51",
+  "sku": "MT-026",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5776128a-c0dd-41ad-bada-b6befa3a614e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4a64b857-e371-4cd7-b222-64d55a19decd.webp"
+ },
+ {
+  "id": "49802e59-f2e9-4100-95b6-c3c64ab6dc3c",
+  "sku": "MT-027",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/38d23102-ffae-4105-b24c-690f91599035.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fbe5a086-fe36-4036-91dc-c9d1a2e09498.webp"
+ },
+ {
+  "id": "d69e05be-4003-4700-9fe3-a6cc242cdde5",
+  "sku": "MT-028",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0189c757-c05b-48dd-b555-d30f0f395b0d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/de0b3015-b302-495e-b5d5-71168e33f8a9.webp"
+ },
+ {
+  "id": "39687236-1bde-4d1c-81e4-d168fdf09124",
+  "sku": "MT-029",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4266af63-148c-47af-bacf-3dbfbed93b66.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/53cfd2af-a4fe-4c80-9a51-96ede9601304.webp"
+ },
+ {
+  "id": "9396ec3f-4175-4506-8aeb-d05624e1edf8",
+  "sku": "MT-030",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a3ec4933-cfc8-4c63-97b1-d145398b8504.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7efdc6f0-84ac-4987-977b-81179481142c.webp"
+ },
+ {
+  "id": "49c4d6ef-8e23-40fe-acb9-c281d2ef643c",
+  "sku": "MT-031",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/21407614-1002-4fcc-a2be-787cf97bce36.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/18e52e38-1a35-4ed4-aa6b-682276f3c953.webp"
+ },
+ {
+  "id": "d97f8d30-f373-4dde-8c70-8cecbb0524ed",
+  "sku": "MT-033",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/407ee0ec-75d1-4f35-8119-50c2432dcb8e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/edb6b355-76a0-4845-af74-6701631e405d.webp"
+ },
+ {
+  "id": "2409025c-c615-4632-a0f3-611edf541634",
+  "sku": "MT-034",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b6cfb08e-1569-4943-85bc-66a915ba0ecf.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b5fd7b9a-5965-42f9-8a5d-77b6cf3a925c.webp"
+ },
+ {
+  "id": "6346468d-087e-4f41-82dd-a0daa3255bbd",
+  "sku": "MT-035",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/48644e2f-030b-4b69-834f-19d7d0b9b81f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bdbf442e-e176-4c3e-8db8-03b713f80b92.webp"
+ },
+ {
+  "id": "c7a0ff90-a228-43e2-a299-0c5d28c40621",
+  "sku": "MT-036",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/46db2446-bd13-4515-863a-09ce96eccef9.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1c7ebad7-b1b4-47b9-93ba-bc38669463af.webp"
+ },
+ {
+  "id": "a3a10ea4-b5ba-455e-a287-adc253a23ae9",
+  "sku": "MT-037",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/08586089-ec86-47f5-a410-23a3b712fd30.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/06bec0f3-5e52-4556-8903-350171613940.webp"
+ },
+ {
+  "id": "40b633b2-d91f-4a0a-8609-9505e8c4bbbc",
+  "sku": "MT-038",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/683e18ca-1e52-4c84-b0de-6890f5d3751e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a97982a1-2b16-4296-b8b0-c07d2746ea6c.webp"
+ },
+ {
+  "id": "8f650467-8aa3-4de8-a880-0e8eb1a84f0a",
+  "sku": "MT-039",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8979cbd2-047a-4840-a408-1f09ca50eeb1.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ebab63c4-bdc5-40cf-82be-10eb7d8e278d.webp"
+ },
+ {
+  "id": "e1a1616a-cabf-41a8-8013-1a3730f8d100",
+  "sku": "MT-040",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3ad8c1b0-6f03-4b24-bb35-71c3f060a81c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b35ab590-6bd7-4993-8af4-7a57226866b9.webp"
+ },
+ {
+  "id": "20075e3e-0209-4dd5-874a-52a032528bb9",
+  "sku": "MT-041",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/de569d2d-91cd-4398-8c20-dd6f6a95ef24.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9302651e-fb07-4a80-a3fd-ca7c02d84672.webp"
+ },
+ {
+  "id": "59edf4e1-e4a3-40ce-b086-23774c38a4d7",
+  "sku": "MT-042",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4ecb273c-8d7e-4d27-8657-d45c8b96a554.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b48f4ba8-f27e-4ee6-b54e-3d282eb34e0b.webp"
+ },
+ {
+  "id": "dadef12b-9759-463c-b7f8-d33bc138b525",
+  "sku": "MT-043",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1f4bb631-df77-48cf-874c-1ce1fdc33e51.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a484c72a-3628-46de-9673-83bd89dd1e2f.webp"
+ },
+ {
+  "id": "f49fcf7f-4762-4ebe-82a3-501189eef7e0",
+  "sku": "MT-044",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a647fda0-2498-4acb-9c46-7524d534a306.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c7b402c5-74b7-49dc-8b30-d07640e8a370.webp"
+ },
+ {
+  "id": "bfe4d3a8-2507-41fb-95f7-9bc07eaccae0",
+  "sku": "MT-045",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2543849b-2221-45f8-ab56-530b2b2f276f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/931d77f2-27dd-4b26-96d5-6708476e063b.webp"
+ },
+ {
+  "id": "8de3293a-2f27-46aa-aa0f-a2d113c4f62d",
+  "sku": "MT-046",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/992d92c9-b637-4b9e-8cf7-48e333c49669.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/54a8d920-8966-4d13-bb9a-965511ee62e9.webp"
+ },
+ {
+  "id": "8e500366-686e-4775-b337-b96b9d4443f8",
+  "sku": "MT-047",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7000eda9-2c16-431e-a6be-8a853712aae4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e9183cae-055a-4c6a-ba37-d2b9ed489725.webp"
+ },
+ {
+  "id": "471ad86d-91a8-444a-b693-139604b9b027",
+  "sku": "OL-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/dc55c32a-f5c5-4782-a53d-0d36db80c031.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a8162823-5224-441d-9f9a-c5368b41622e.webp"
+ },
+ {
+  "id": "86ef0c6a-3bf8-4c1e-a844-63a15669f305",
+  "sku": "OL-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b0b85189-5ce4-43ce-8718-cae76957faaf.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bf33cdf1-c56d-45ba-94c5-2e015d62c190.webp"
+ },
+ {
+  "id": "b53d4563-b56f-4877-bb90-68feb4840dc9",
+  "sku": "OL-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fa689113-9505-40a8-80d7-8612a3c596d5.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5aaa54a7-ba44-416b-a586-340a86ae0704.webp"
+ },
+ {
+  "id": "7bd55e04-9d7e-47af-ae34-8220f31542c1",
+  "sku": "OL-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/efc42e89-3ac2-404f-8bc4-f2ee84e1a014.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/70fc1e4e-75f3-4323-9672-6f2b46d412e5.webp"
+ },
+ {
+  "id": "c7c40131-f4e6-4e66-b984-abb6181c9311",
+  "sku": "OL-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bfe37824-7a1c-421e-81e8-0e05a3e9e306.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/50e81ef0-2317-4745-96be-71da2f7ef931.webp"
+ },
+ {
+  "id": "96cb67ea-9d5c-4925-9df7-b0488755bd94",
+  "sku": "OL-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/99dbb8d6-cc74-4308-9e88-9017a5b31ca6.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6dbc13df-54b4-402f-b3ea-e3df7bf64098.webp"
+ },
+ {
+  "id": "f14477aa-dc70-4a80-983c-b4b3cb4af6df",
+  "sku": "OL-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5166f77b-c039-41e9-bde6-b6fb8e72f915.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/234cf4f8-9155-4ad9-8292-d14f2bc35352.webp"
+ },
+ {
+  "id": "485186b3-29d2-4a7e-9154-41788f01ffb2",
+  "sku": "OL-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/78e2c6a9-e103-42bf-933d-f8f2e0b371c7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8544db4e-ab9f-474c-a625-e38077102a09.webp"
+ },
+ {
+  "id": "3e015686-2027-4fab-8c36-3126d8c878c8",
+  "sku": "OL-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8db4005c-0e66-477c-9c39-11d0951e61ea.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c4b9e9cd-555b-441a-9032-6e475195d22a.webp"
+ },
+ {
+  "id": "1af65a47-e6aa-4bc1-92a6-8113c8b80094",
+  "sku": "OL-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d144574c-d6be-4f66-881e-5d34d0103e2f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d92518a0-e9ae-4e89-b680-8be6151bf8df.webp"
+ },
+ {
+  "id": "41db0c15-bf26-44bd-ba75-a3d01dbea841",
+  "sku": "PB-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d1dd13a6-4b03-4716-95e1-30984fd34f09.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ddea55b6-d883-4089-b624-3ca92de24225.webp"
+ },
+ {
+  "id": "9427fd7f-a15a-40fe-8cde-f072a4d723c0",
+  "sku": "PB-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/80d25505-ae2a-4167-bd91-bba810e15fad.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/50fc0ab2-8ff3-4a59-9e1e-3c947f8c2a94.webp"
+ },
+ {
+  "id": "3b8f9ed8-b0b9-471e-b506-013e1e3a2183",
+  "sku": "PB-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/977f776e-3615-4c96-809b-2bd938b47234.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/696cbb9f-0bbe-47d3-b107-93b1d167801f.webp"
+ },
+ {
+  "id": "39e15fd0-ba3d-44c9-8c47-8b9563041ab4",
+  "sku": "PB-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6d9c89c8-7fbe-47aa-98b2-46bf9f757fd3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b22760f2-f1dd-4145-a682-110fd679a409.webp"
+ },
+ {
+  "id": "e5723dbe-24ca-43b3-bb4b-1fa7eb2a547e",
+  "sku": "PB-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/217631ed-e675-4edf-9fe4-c5727ce5e83f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/23028670-427c-446c-8282-c296c14a0f98.webp"
+ },
+ {
+  "id": "e060e691-389b-40aa-b20b-2c8424556bbd",
+  "sku": "PB-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/de958c50-a6bc-4697-b81e-6ca6d727a520.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cac359ab-d33b-4372-9b1b-7b14bbc585f7.webp"
+ },
+ {
+  "id": "d1fdadd7-ab98-4815-90ea-5a4ce8c84bf8",
+  "sku": "PB-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ab14dc17-56e0-4c8a-8f08-042334b3572b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/839ae333-438e-4d56-9a09-8bf90525e139.webp"
+ },
+ {
+  "id": "54c52426-63bc-4482-adba-b70f89968580",
+  "sku": "PB-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9c558654-52fa-4553-bd65-f0c678e3b0e8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/12d49a1f-572c-420a-842e-b08593c07090.webp"
+ },
+ {
+  "id": "06bb7acc-4aa6-4e9f-a70d-811a9cb13894",
+  "sku": "PB-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/88fb3bc5-99fc-4553-941c-001f0c05e530.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/52217714-1702-48e3-894c-95daf508cf10.webp"
+ },
+ {
+  "id": "ada88cb1-e48a-4d6f-96a7-a46af170c833",
+  "sku": "PB-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b39ce9eb-b5b7-4156-90e1-c326fa1a7758.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/92c6dfda-ae94-4a1f-8e0b-b780f7839e26.webp"
+ },
+ {
+  "id": "cc4cb37d-b115-402c-8c24-da908251a62d",
+  "sku": "PB-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4e9ecf62-3d89-4d70-857b-3454763b3d6e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1404c2eb-c39a-462d-a6a6-7c00c11e9680.webp"
+ },
+ {
+  "id": "17a5c1dc-c41c-4b53-8d93-0d49b83bda88",
+  "sku": "PB-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9dbe2117-5e2f-41ae-8345-d43c2b7d0cc7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7137d182-27f2-4d1f-a1b8-813918ebd402.webp"
+ },
+ {
+  "id": "37013de5-d32d-438f-9f71-98fa83e3dbe1",
+  "sku": "PB-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f918c21e-6e87-49a2-8af0-ffb7f6e35cb0.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8971b936-b93c-45d2-af18-79da572383e9.webp"
+ },
+ {
+  "id": "a27f13a2-9461-412f-97c5-f94bce684860",
+  "sku": "PB-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4c6602a2-3522-4029-a0bd-ce34fef1e9c4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c41eb740-0e78-4f42-a872-f3eff2bc0c2f.webp"
+ },
+ {
+  "id": "f588d918-aded-4295-bc90-3f151e87d7b0",
+  "sku": "PB-015",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3410f9ec-c5d9-4e62-ae16-70b3730f4ad9.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7006856b-66e5-4746-9c51-9f969c574cbc.webp"
+ },
+ {
+  "id": "9efafd95-2b64-40bf-ab9a-3953b3ab71a7",
+  "sku": "PB-016",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a9e1d2a6-98da-4704-b5bc-d0370a08a7c8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f91ea54c-2527-4e07-99a0-5da1f9c58216.webp"
+ },
+ {
+  "id": "a033500e-93e7-45e2-9c86-142f51f2a1d1",
+  "sku": "PB-017",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c2e90d45-eefe-47f6-9106-ad4fb0e1a431.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/94ebaf95-773d-4a45-9afd-2bb551cf5694.webp"
+ },
+ {
+  "id": "ca13ab71-1fc7-45d1-8bd5-8dc8d334a413",
+  "sku": "PB-018",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1ab6b716-c02d-40cf-88eb-f21acfb88ae5.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f781807f-b7e6-4317-83b5-a6915c418b98.webp"
+ },
+ {
+  "id": "c6522bea-e1b7-4ecd-aeba-13215811e917",
+  "sku": "PB-019",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/12532a74-11b2-4771-b989-ddd025acc163.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b5b9c959-db60-403b-bc08-5bec172b67e3.webp"
+ },
+ {
+  "id": "db9a402d-1378-41fa-b038-a79a74d1d633",
+  "sku": "PB-020",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5696859d-f673-413a-9279-260bccc4f9da.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ae153a9a-fcdc-4264-a857-dc80c2ddeee6.webp"
+ },
+ {
+  "id": "425898f8-802b-48ab-916e-99df970dcfd9",
+  "sku": "PB-021",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3b9148d4-0c73-4f29-98bb-1c4924d1219f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9892b9a1-7371-4b5c-a4a8-e7e4b886acdd.webp"
+ },
+ {
+  "id": "eef0de18-56f6-46c2-99f0-c6570e4d7ea2",
+  "sku": "PB-022",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/182323e8-f876-4976-88dd-1c83bcd86d4e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/672b79be-ee78-4a62-bd2e-f84742982f0d.webp"
+ },
+ {
+  "id": "2b701bb8-04a2-4c5f-860e-f776475ccd65",
+  "sku": "PB-023",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/860a124c-309f-4f53-9fa1-c2a58089bae7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2c42b1b2-7554-44ac-9df4-80857022b64a.webp"
+ },
+ {
+  "id": "00da9018-a009-456d-9e08-f7743a5c61b4",
+  "sku": "PB-024",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/05a69d50-494d-4c4f-b262-0b394cedcb0a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c9e9ee99-8aaf-487a-9980-9f31606289d8.webp"
+ },
+ {
+  "id": "980b0092-4fd5-4d52-b5a4-f66942ff7868",
+  "sku": "PB-025",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/00abedce-dd5c-482c-b4f5-ea92bba662ed.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ca9d7117-aabd-4da3-9791-71c15d86509d.webp"
+ },
+ {
+  "id": "6a6bd395-87bf-4665-9a97-32cf4fbd0aa5",
+  "sku": "PB-026",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b6069fa4-b4c1-463c-8a10-43eb7778dd87.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/98be57d9-3843-4b6c-b115-8b687d58acb2.webp"
+ },
+ {
+  "id": "d09afdf3-3ae2-483d-924a-1503e42c6756",
+  "sku": "PB-027",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/099ce6a0-9b7f-49bf-9260-b9fedf00f193.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/febb4456-422f-448e-97d9-b379945475f6.webp"
+ },
+ {
+  "id": "2ae560f9-27cf-4303-81d6-1399332aff48",
+  "sku": "PB-028",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b303b021-07c1-4edc-9da6-76c46f537412.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/955e9733-8e0a-4eed-80fa-fc44dbe49d21.webp"
+ },
+ {
+  "id": "f8c6270a-6cdd-402e-8c83-cd600b19908c",
+  "sku": "PT-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/aa8287f0-b467-42b7-8f94-bcff9cecf836.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/af518343-4821-42f8-88c3-c925d07419e2.webp"
+ },
+ {
+  "id": "60366254-6a26-4273-a74c-fc2ce1d92332",
+  "sku": "PT-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/240d2783-fe43-4de2-a75c-5481fe78555f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f6095047-1ea8-40a0-88d9-e3407bcb19e1.webp"
+ },
+ {
+  "id": "0e29317f-0746-4499-b10c-e7891273dbf8",
+  "sku": "PT-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3de937b2-b02f-48d3-8856-efa129e68fd8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/278c8ac6-96e0-4af1-bfd8-4b808ce4b23e.webp"
+ },
+ {
+  "id": "5b60e1ff-0f87-4eec-b8ab-4411cf396940",
+  "sku": "PT-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bd69ec0f-5fe2-4451-955a-f2a415189ee0.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5685a826-7f75-4259-a16c-671c12bb6fde.webp"
+ },
+ {
+  "id": "a54dfcef-1610-4f33-948d-3b5a29066e84",
+  "sku": "PT-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ae4dc285-52f7-400a-9968-546a31e9fab5.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/97c25acb-391d-4f6c-94bd-26c96181f9e9.webp"
+ },
+ {
+  "id": "f23072c4-bb09-4665-8571-206b25e69dec",
+  "sku": "PT-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/337f28aa-bc00-417f-9a6e-f8781bb82ad1.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d6629909-77cd-4ff0-9c31-5e4be6263d13.webp"
+ },
+ {
+  "id": "a331fd06-1021-4369-97c6-0d6217572a13",
+  "sku": "PT-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d317982a-8371-4392-aed3-2010fca91195.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bfb10e79-e56d-4407-a09b-8ecd4f4e9712.webp"
+ },
+ {
+  "id": "d8fefb75-4d45-4547-b0bc-ac2dd13772ce",
+  "sku": "PT-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/153aa8e7-08a6-4d13-abad-2fedb5f54e7d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/967aef16-03a3-4fe1-a99d-182e2a01a5d7.webp"
+ },
+ {
+  "id": "3df3fcb1-4d71-4434-a105-4aea23d97872",
+  "sku": "PT-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/77152b58-2c43-468b-b9d1-c6764e19e794.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0464de75-c4cd-4428-a255-050cec3e664a.webp"
+ },
+ {
+  "id": "1a9c57d7-45c0-4cb8-ab59-bdfc51773132",
+  "sku": "PT-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/88553b9d-2376-4162-b85d-6dad1231949d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/08ca82bf-8327-45de-bd24-07b1e430ee08.webp"
+ },
+ {
+  "id": "0f916ba6-dd5c-476e-b2ff-4d6ecf41c72d",
+  "sku": "PT-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9533b9ae-9493-418d-a623-944298874193.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/19998170-8ab1-4d09-9c5a-442c2d478cec.webp"
+ },
+ {
+  "id": "734960f5-3dac-47c8-9c59-e55e16afc267",
+  "sku": "PT-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/272aa0c5-0ee2-400f-af9d-975663a46e97.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f3e41fdf-d971-4a47-a2a6-7fcfdfdc7dab.webp"
+ },
+ {
+  "id": "c61b3882-470a-418d-81fb-2918b1256b58",
+  "sku": "PT-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3bccfb39-11d4-4a44-8fdc-7f37db2bbec4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8fba4dd3-def0-4102-9cc5-6f462d07580a.webp"
+ },
+ {
+  "id": "ade72d1e-05e8-4a50-a6af-5c91d0f3a217",
+  "sku": "PT-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/66286ad0-78f0-45d8-97ff-5dd2a3ba9a33.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ce8658ec-43a5-4c21-8630-d2ce15f81973.webp"
+ },
+ {
+  "id": "76b81939-782b-4659-845e-29783a56d30f",
+  "sku": "PT-015",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f74684fd-447b-4c6e-892d-74bf12283034.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8b03884a-f426-40f8-ad4d-dbeb39d624be.webp"
+ },
+ {
+  "id": "0aeed46e-8d4f-4dc9-898c-5b52c8fc8dfe",
+  "sku": "PT-016",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c8848950-dd3f-4ede-9da4-bda33c67d5a9.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/238f0de1-8b39-4601-92fb-b0e43da2a6eb.webp"
+ },
+ {
+  "id": "3cbc04ba-15d4-444b-8834-639e843308ec",
+  "sku": "PT-017",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/daed04e8-97e9-4884-b7ad-bde668702a2c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/65bfb48d-7ffa-486f-9031-17461faf50cc.webp"
+ },
+ {
+  "id": "0d5e4c6a-f37c-43da-9629-38c67689837b",
+  "sku": "PT-018",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/08b6d753-b90d-4311-a62f-fbc29cf1396d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e0d9cdd7-d549-496b-9f94-2cab630b7c0f.webp"
+ },
+ {
+  "id": "621b11bb-23e2-47ba-9c8f-a52320dba1e8",
+  "sku": "PT-019",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/02525753-f96a-44cc-badb-90c7c6887dcc.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6b2f8f65-5488-4e26-b057-1a5ed39d8de4.webp"
+ },
+ {
+  "id": "f8c9cc58-c360-48db-9da8-47a06a2d6c68",
+  "sku": "PT-020",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b01a59a2-d940-4b24-ba8c-4c8dc1ba25f3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ea781a1e-cfbd-4d61-922b-36634b0c879d.webp"
+ },
+ {
+  "id": "8fafbe9e-86bb-4add-a7e5-83ff1c306805",
+  "sku": "PT-021",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8f299548-47b9-4e5e-8fd6-ea54565539e3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d25b4535-d9a2-4de2-ad43-9da5dcf0d248.webp"
+ },
+ {
+  "id": "433980d4-09b2-43a1-b693-5291343e40d6",
+  "sku": "PT-022",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/40b1ff70-8cd2-4787-8ea8-c55033ba6024.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3f90d8e2-ff81-443c-ab5c-e47806e10463.webp"
+ },
+ {
+  "id": "bc34fc55-20c7-4186-81ca-e9702930da64",
+  "sku": "PT-023",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ab365e21-63d2-4edd-9367-dcaa42cbea24.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a0c9ca64-bd60-45ca-9db1-5ba64a71e9bc.webp"
+ },
+ {
+  "id": "5269391a-19b3-46a4-ada3-541de4f6a0ff",
+  "sku": "PT-024",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/dc238215-548a-4acb-a67c-954ea6a8022e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/67896917-a9c3-4f14-892c-88c099a199ba.webp"
+ },
+ {
+  "id": "dd668184-d60c-4a53-904a-b7fa44d1c7d2",
+  "sku": "PT-025",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/79b02362-111e-40fc-bcd6-d8b59a7acd45.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/addb4f36-6f13-485a-b953-3f9e27dbe11c.webp"
+ },
+ {
+  "id": "cba02872-2dc6-42d4-9c47-d1c1bb5edec3",
+  "sku": "PT-026",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/54634092-3c73-4e96-bf69-7f973430579c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/95fa60ba-0eab-41b6-83d1-d106232a0ee2.webp"
+ },
+ {
+  "id": "f7e2c067-c687-4700-a373-fd92d8a0deb9",
+  "sku": "PT-027",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a0ab327d-907e-4867-8b3f-ee3c72d66e2c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/797c51d3-bf1d-4dd6-8a21-8301c443be57.webp"
+ },
+ {
+  "id": "0f1cd03b-b2a1-4154-a33c-046c32ed20c9",
+  "sku": "PT-028",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a5d29cfa-149a-4f2b-9bd4-f8c460af870c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/02a92ee3-3f76-40a6-a12c-8cc37ffd72ea.webp"
+ },
+ {
+  "id": "cdfe0a11-8c0e-44db-9f2c-6716103af42f",
+  "sku": "PT-029",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3c74e660-ea68-4534-9d3d-f3f2ea84a5fd.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/db1d63c6-f580-4eb4-ba19-ce517f30f8df.webp"
+ },
+ {
+  "id": "029c0f27-519a-433c-b377-d24ec6b73a5b",
+  "sku": "PT-030",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/676fc796-ba53-417e-ace8-f1d688ec984c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2ebc4d80-054c-465b-97b5-3c79a1ce2e23.webp"
+ },
+ {
+  "id": "5647211e-6bb1-4a85-90fb-4969b0253761",
+  "sku": "PT-031",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a6d10a7d-a18c-47b4-8898-91322627f6a9.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/75fb6f39-003b-4242-8863-0def286cfb21.webp"
+ },
+ {
+  "id": "74ebc0a7-435d-43ba-84bb-8f9a6c8c1574",
+  "sku": "PT-032",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a3912776-3491-474d-9a21-2e878b0e9e9a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0d04dd7e-c69d-4f6f-8783-6aab7ea3e159.webp"
+ },
+ {
+  "id": "75722905-69f2-4241-8ca4-23382efe69b5",
+  "sku": "PT-033",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/249e6d02-a8f4-450b-a5f9-dc179032d1f7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/dddba407-269b-44e8-abc1-76ee4545b46c.webp"
+ },
+ {
+  "id": "b469d6ef-2a86-490e-b3b8-855ba88ebb65",
+  "sku": "PT-034",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c2b40631-fb7d-44a7-95b3-5d0674ba9dea.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c37b1c54-7966-45fe-9d4a-46d5f9c3453a.webp"
+ },
+ {
+  "id": "73ba3e87-4cef-45fd-a30f-fe240696b09d",
+  "sku": "PT-035",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b81a8acf-036d-42d2-9dab-7d62b7da4806.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5fd6bbed-1c1b-4a64-ac4e-af52c492aa9c.webp"
+ },
+ {
+  "id": "3cb52c4e-dc2b-4cce-9da7-04e71dbe2695",
+  "sku": "PT-036",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a8121f99-904d-4349-90c9-982bc9d39d00.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/647eff2b-0f02-453a-8860-57fd16c7a6dc.webp"
+ },
+ {
+  "id": "bdc886d8-8373-495a-9ec8-c7277ccca1be",
+  "sku": "PT-037",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cf941d79-700c-4f03-9c9c-f9a3c5f34201.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/368b7cb0-fb22-4d03-a551-db57f66418fe.webp"
+ },
+ {
+  "id": "14e09732-f728-4018-86c3-8c53bdf2cd21",
+  "sku": "PT-038",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/60a513e6-42e2-4ffe-8b59-7db640373351.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e01abe5a-d985-4208-95f8-8697d9c617c7.webp"
+ },
+ {
+  "id": "dbf48fe2-afc0-4892-9842-e0bf068d2ee5",
+  "sku": "PT-039",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cbc6f5e7-b59c-4ad4-b718-b563c28ac5ad.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/24284f06-79e7-49dd-8244-3a61b82ae8e1.webp"
+ },
+ {
+  "id": "00e61f56-52ff-466b-96bd-3bf740e68080",
+  "sku": "PT-040",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3056f6e4-d7b2-49b9-9b4f-d464536dd5c5.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fd3e1cb6-4fe8-4cfe-89c9-98d42857f0b9.webp"
+ },
+ {
+  "id": "6ecbab17-1acc-4499-b1b5-1b721fb9ceb1",
+  "sku": "PT-041",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c5442adf-b4ef-4eab-ab50-13182e22b6ba.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8d2b823c-8369-43ca-93ad-92b71c37659e.webp"
+ },
+ {
+  "id": "45e1dd5c-e6bc-40c8-80b2-ed27864172b4",
+  "sku": "PT-042",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e3fe8a56-b4bc-4720-8657-f060952b744a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b4cfab2b-cade-4078-b2ec-77dec2170c2c.webp"
+ },
+ {
+  "id": "828b4657-9810-418b-bd58-645691b49f69",
+  "sku": "PT-043",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4aa9099e-09ea-4b11-a5bb-b2a05a0982f1.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/50668774-72e9-4edd-908f-ea8e7f14ef09.webp"
+ },
+ {
+  "id": "2c0073b3-9878-4450-867f-f4b5dd52bae4",
+  "sku": "PT-044",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e3a0c183-4884-47f9-b1c9-f4b5f0578f6f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9179cab8-3f37-42d5-88af-79d515a156b8.webp"
+ },
+ {
+  "id": "c79ee6e6-5a9e-4568-bcba-a85c8843542c",
+  "sku": "PT-045",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/79633966-4c19-4959-90b9-3ec5f02e9a12.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ae101cbd-9716-4814-b742-09f428efa1cd.webp"
+ },
+ {
+  "id": "4b1a51fe-54d3-4f90-9705-55efe7607f84",
+  "sku": "PT-046",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/65ab2dce-c8eb-47e5-9113-22cab7a3c577.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d7c29bda-c0e8-4151-b9a4-9e9fe0547eb0.webp"
+ },
+ {
+  "id": "70e8830e-8db7-4c1f-bd4a-56ceb9760d93",
+  "sku": "PT-047",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b99a5db4-943f-44c0-9a1b-471475cac94f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/865c33fe-12cf-4960-88e9-6060327fe7e9.webp"
+ },
+ {
+  "id": "46d4e414-984e-4306-b9b6-d469de1941b0",
+  "sku": "PT-048",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/26055580-6d2a-40a0-b368-5b11a258e2d0.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/02788dc5-79a1-4cb9-9fd8-92a204510e14.webp"
+ },
+ {
+  "id": "88efce0e-3ebc-4bbf-8968-00c0067adce0",
+  "sku": "PT-049",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f9a53dd8-9f3c-45b5-9e8a-68f1d2ab777e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/00c148a7-0159-4b77-a0ea-de4edf75d915.webp"
+ },
+ {
+  "id": "774d93ea-55aa-4fd4-b906-b12f693c229f",
+  "sku": "PT-050",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/15b8521f-c1bf-40f9-a8d6-99c3fddd77ab.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d4d2b5f1-3458-4d7b-b1c9-de2ece3e4a1f.webp"
+ },
+ {
+  "id": "5dd6aac4-e6ae-426d-9669-6741c2c3f722",
+  "sku": "PT-051",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7f4c6143-4ab6-4a31-beee-68f4caa57fc7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/70990cc6-1aea-4ae8-8bd0-f7f075468066.webp"
+ },
+ {
+  "id": "0bf82984-fcb5-4e17-847b-3ef01066a0a1",
+  "sku": "PT-052",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a7c1073c-da11-484c-bf43-89c4b2e60c2f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8438b938-8847-48ad-a612-d241471c54a9.webp"
+ },
+ {
+  "id": "260c04b5-d3bc-41b7-bac5-640e59b4eecd",
+  "sku": "PT-053",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b56eb088-620a-4f7a-af69-8fc25c003fb9.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f7c3d19b-8117-4e75-a916-685921967722.webp"
+ },
+ {
+  "id": "9adf5883-4a0e-4663-adf1-7533ab7b9e15",
+  "sku": "PT-054",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/acc46fcc-8f00-4bb6-b9c8-abbfb5652f70.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bc6263ab-189e-4fce-8c81-c2fec95d7bc1.webp"
+ },
+ {
+  "id": "dc46074f-416c-4ad8-a49c-16f5faddff6d",
+  "sku": "PT-055",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7b99fab6-b5ba-4e46-9b49-a1ae6d7e5d25.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cebbc1d9-39ff-449d-9305-90d0ef9f1f4e.webp"
+ },
+ {
+  "id": "3a598e37-9cf7-4213-b686-52f18c0bc9a6",
+  "sku": "PT-056",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/864972b8-8197-4cda-a94a-cfcd6860e9f4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9253607c-1b85-4a5b-b260-71cea92d6686.webp"
+ },
+ {
+  "id": "abeda7bd-1e71-4356-9665-84da87302f81",
+  "sku": "PT-057",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c3045ef1-582a-4951-adfc-dae18fa7e53b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ec10743b-63fa-481c-ba04-5d4e21547585.webp"
+ },
+ {
+  "id": "612dc316-765e-4df8-a4e7-733976591893",
+  "sku": "PT-058",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/36778884-531a-4058-8384-80ad1b2cf0b3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6cc4becd-9c3d-43f0-9590-180fb4f25309.webp"
+ },
+ {
+  "id": "8639f1ba-25c6-49c1-b05b-9a8018393b2f",
+  "sku": "PT-059",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b6ce8fff-b980-4274-93fc-f845a66388ac.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d3b2113d-7725-4dae-8ff6-f3e97e3e7f7d.webp"
+ },
+ {
+  "id": "39197a17-ffee-41eb-bb2e-8678668876de",
+  "sku": "PT-060",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4ba43cb1-518f-442c-be70-0700dbc9a675.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/042c76a9-9c52-40ca-b367-71494b74a10a.webp"
+ },
+ {
+  "id": "52d5f0de-ff35-440c-a5d7-a1ebab475c96",
+  "sku": "PT-061",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5c2069d6-899c-4c3c-9c79-6a69bddc48e3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/00f0ea1f-35a8-46a9-b876-d3f081688ccf.webp"
+ },
+ {
+  "id": "daf43b92-bd15-426d-9e99-b02624c6df80",
+  "sku": "PT-062",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/756b1623-845d-40b8-b2da-849bbfe80c1f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/102f612a-ce0f-4aee-8a43-ef820ea0142a.webp"
+ },
+ {
+  "id": "25da87da-e416-43f7-9047-b5674c9ff40b",
+  "sku": "PT-063",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b6f239fb-9649-4796-bd46-8be0b43da684.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fb5b0cd1-5c5b-4de8-8f11-3bd45acd9e6b.webp"
+ },
+ {
+  "id": "e3ef030b-7959-4130-8be8-f37dc7ed6d6a",
+  "sku": "PT-064",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/980d4493-2f4f-40bd-a532-c50a22a4dc1e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ab769d57-5918-4b86-8510-e486fa977906.webp"
+ },
+ {
+  "id": "baa78f1d-c1a5-483f-9dde-ee2fa902f222",
+  "sku": "PT-065",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3971af59-ab0b-4058-a87b-80ffff2d4b93.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5e4d77b9-ebb3-44ce-a669-040d3ba08ad1.webp"
+ },
+ {
+  "id": "c58eb779-b06e-422a-880f-83b1e53303fa",
+  "sku": "PT-066",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1608632c-ff52-4e68-b2da-053851554225.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2ede3ae6-88eb-4c12-95b7-2e90528d58d8.webp"
+ },
+ {
+  "id": "484ceae0-a661-4893-a537-5617b63a1959",
+  "sku": "PT-067",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8dc97928-1d1f-48a1-9405-3587f0de1086.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/17e97167-8b61-47e6-a1ed-0e2ddc8812c5.webp"
+ },
+ {
+  "id": "a54be45f-770c-42be-841b-bb5bc2eba2e4",
+  "sku": "PT-068",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c8bcce76-19be-44f9-bb18-bfcdd6e970be.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8d214325-6323-425e-b92b-d9a6b3e37759.webp"
+ },
+ {
+  "id": "235eb95f-2829-4455-81b8-2b75aa4ad8bd",
+  "sku": "PT-069",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/015ee0f1-59ac-424f-b112-0979e7ccac7a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9768585e-8d5e-4b39-9205-b5f931bd4f8d.webp"
+ },
+ {
+  "id": "08f8d3b9-becb-481d-9556-c2aef3f41501",
+  "sku": "PT-070",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6f99b54f-78cc-49ea-ab02-80c82a4e2a78.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/426944fc-efef-4ed2-9241-4da511739796.webp"
+ },
+ {
+  "id": "7da1e656-5a1a-4061-ad30-e4d297b0b7e6",
+  "sku": "PT-071",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f109bcb2-c6f3-48c7-ad06-4cab18ba607e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/11e09a0b-7a69-4767-b23f-d46a02ee2715.webp"
+ },
+ {
+  "id": "3d6fad88-fd67-4429-9a23-818e68e72fe4",
+  "sku": "PT-072",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7106c55e-f8f5-407e-a250-e48e5c8c28aa.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/75b3e063-33e3-43fb-8c52-f1397303149f.webp"
+ },
+ {
+  "id": "203d703c-7e51-4fe4-a5cc-047e41c83734",
+  "sku": "SD-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/953fb065-c442-4de9-80c5-962dabde287e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/29c7878a-dcfb-4527-9165-2e6922e66dc7.webp"
+ },
+ {
+  "id": "a4cb3521-4cfa-4696-b3d3-61c829aa882e",
+  "sku": "SD-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/04035ac1-65ef-4766-88d7-84a0ed05db18.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a1fb2d15-31cd-4ac8-bd76-02513e836920.webp"
+ },
+ {
+  "id": "6c2db526-99aa-4cb0-a252-2dc9a23fb3a2",
+  "sku": "SD-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/39d255de-8c1a-438b-b505-4cdd8abdc7b4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1f11e65c-dd0c-420f-91f6-03c23891f7dd.webp"
+ },
+ {
+  "id": "25f78725-77c5-4afb-9f7a-64fef928a21e",
+  "sku": "SD-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ca8674be-3f3f-4a6d-8e32-d3431ff50d76.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e436d37e-ec50-43cd-af00-615801133049.webp"
+ },
+ {
+  "id": "9f423d14-bcd6-4b92-b6bf-a0bc54cd4aaa",
+  "sku": "SD-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/685ad26a-4bc3-4e77-9479-0cbb0c483fb9.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5cc0aa9f-2919-439e-a15b-f752066acef6.webp"
+ },
+ {
+  "id": "e0e8bbb5-fba9-429d-a042-b7d9450767dc",
+  "sku": "SD-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/89bb4c37-4d94-4bfb-a7bb-e1a489e2f9b5.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/31801267-19c2-4b47-982f-769bf1331fa9.webp"
+ },
+ {
+  "id": "cd612c6b-7b64-434d-a67b-79419c846dd0",
+  "sku": "SD-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a0919014-d8ab-4bf3-8052-f48804654b44.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d5260beb-0707-480a-bb6a-e472c83ee08c.webp"
+ },
+ {
+  "id": "d4972cd4-1d62-4610-8a4b-e8aaf739d281",
+  "sku": "SD-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d90c3e3c-a515-47c2-9d97-cb096c6fce34.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/75fa399c-2dd8-4683-b42a-704094b8ff45.webp"
+ },
+ {
+  "id": "fa3bb2b3-fcdd-4942-89f7-60f2b6e47995",
+  "sku": "SD-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6361dc59-cdd3-443e-a5e6-09d0cc9b2ef3.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3edc3e0a-5a40-48ae-be9b-ee4a2b216147.webp"
+ },
+ {
+  "id": "3adc6364-750c-4aeb-8761-3708898c2f3d",
+  "sku": "SD-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c599ab91-0973-4673-be40-176fb1bb90d5.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a52608fa-5816-4637-bc06-b714d31f68f2.webp"
+ },
+ {
+  "id": "d106054a-c05b-4fef-998a-c1b4e17c8470",
+  "sku": "SD-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2375f0e6-2b43-4743-a426-5ddb759085d6.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f6c1c304-baa8-40f0-9575-37aa33996bf4.webp"
+ },
+ {
+  "id": "018f7d00-6c4b-4f79-ac6b-7ec62eebd54b",
+  "sku": "SD-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b3e65ef6-7e8f-434a-bdbb-1dc1a5e15ed7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/57cfb7ae-20ff-4218-9668-52c229e98402.webp"
+ },
+ {
+  "id": "be5e1b10-c746-4767-95c8-7b33d672fc87",
+  "sku": "SD-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6e134e3d-b2d7-4f78-917e-f6fcf284fb4c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3184812a-1f1b-4001-be51-493d2013acd7.webp"
+ },
+ {
+  "id": "cae32693-677e-48d8-8d66-7e27aa4da405",
+  "sku": "SD-015",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a82f23a4-c230-4e69-8a5e-5331752bcb48.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c7047894-8902-482a-bf59-c42894779aaf.webp"
+ },
+ {
+  "id": "73383a54-0f62-4915-9e27-0cc8dd7cfeb4",
+  "sku": "SD-016",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0306a805-5636-4692-a4bc-b888d320f488.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/40dd87ae-e208-483c-ba60-9a9fc072582a.webp"
+ },
+ {
+  "id": "4fdf66cf-2978-415e-b433-c771681bca4e",
+  "sku": "SD-017",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/63bb5d07-c16d-4213-851f-b228a7f5131e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/37fa59e5-4e59-467a-bbb3-715b4cabd2f8.webp"
+ },
+ {
+  "id": "39c73d78-bf98-4330-87d0-b6640973dd5a",
+  "sku": "SG-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/12d8ea2a-30e4-419a-aa59-322d90102d09.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0e36b78a-fcb1-4fce-8cbb-13872800edbd.webp"
+ },
+ {
+  "id": "b225d309-ae30-4a9e-a40a-5568d7383657",
+  "sku": "SG-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d5ab595e-08db-414e-a35a-74f239f10456.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2eeb6c1e-4d28-4160-af4a-65f3034feb13.webp"
+ },
+ {
+  "id": "7c2e32f0-d775-40fe-aaea-dede49329019",
+  "sku": "SG-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2e60fb5d-4b18-4611-8059-2b20f9072f10.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/069e9558-5bdd-47bb-9f39-7a59f68a255d.webp"
+ },
+ {
+  "id": "36297460-5a4c-4ac3-8044-0d6a36c8c9ca",
+  "sku": "SG-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cd0e444e-a826-44a5-acda-54430d72f643.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/80e9a718-526a-4463-a2a1-944adf4a23bf.webp"
+ },
+ {
+  "id": "f061e33a-95a2-45cd-a8df-6a6999f267bf",
+  "sku": "SG-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/374ecff3-3b9e-428f-b2e9-4d17cf68be50.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c967e83c-525b-4eb6-8c3a-c7877d5415b8.webp"
+ },
+ {
+  "id": "23fa8fd7-5300-4f6b-a461-0e7b0a5c0913",
+  "sku": "SG-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a16d2567-d0d5-47d7-900f-72ec38c0d462.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d02f7f84-4f8b-41e5-9786-76bfb0510ddd.webp"
+ },
+ {
+  "id": "2b6543bf-b346-44b2-a5b8-e19644958c8d",
+  "sku": "SG-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8e326684-2c0b-41d4-871b-1b4136335b8a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/028e10ba-6d0f-4cb2-ad9e-c2f71a9358d1.webp"
+ },
+ {
+  "id": "e387c4d4-f235-448e-9d71-14ad31f6d5ec",
+  "sku": "SG-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/41a0e93e-51c7-49ec-8f87-dfb07bc29407.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b97450de-e74f-4f35-8879-66dd266475b8.webp"
+ },
+ {
+  "id": "6d790ae1-7392-4b7c-ba53-c3c8540b787b",
+  "sku": "SG-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a6b51eaf-f344-4267-8dba-1fb8ca6b615c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c18cec68-f553-4602-bb47-1446c666959d.webp"
+ },
+ {
+  "id": "b7667de8-30c1-44ea-b0f3-3cc9d299ff2f",
+  "sku": "SG-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6bf2b800-aede-45e4-8286-b8f75edcfcce.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/03b164c8-d9e2-4d8d-8135-6508e02ef8c4.webp"
+ },
+ {
+  "id": "fead62f3-cd0e-49ee-977f-facafb8e26ca",
+  "sku": "SG-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/be60ff51-dcf1-41f3-90c2-38bb7122bf50.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/98b8925a-7ed3-40d5-ae35-e90f599525e4.webp"
+ },
+ {
+  "id": "6b04f4c4-671f-4279-b021-c523fcae0209",
+  "sku": "SG-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/34bfa8cb-b4a6-4874-8fc0-e4f2356840f8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f543e9ed-0c76-4615-a3f8-cbbbee98884e.webp"
+ },
+ {
+  "id": "ceb979a9-3af6-4414-a430-cdb2f645e73c",
+  "sku": "SG-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a3edfc7b-3a33-4e4e-ad05-c0972f622bff.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cfc3d9c3-2bd7-4e10-8b60-3f3545be74b9.webp"
+ },
+ {
+  "id": "8c40c38c-35c5-4fea-a899-7b62c8da6903",
+  "sku": "SG-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8331e1a1-0525-4eff-8469-b2e91946908a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9db41943-0d9c-4b8d-82b0-76bd58e251dd.webp"
+ },
+ {
+  "id": "62016c2b-1db2-449c-be27-28eb826188d1",
+  "sku": "SG-015",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/eb30273b-4c01-47ff-800e-0a0414028353.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/31fd17e6-085b-4965-a083-e5174d53beae.webp"
+ },
+ {
+  "id": "d78baeda-bbe8-49a8-ba9f-e4041fc8e048",
+  "sku": "SG-016",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/47415128-675b-45a7-ada6-c1a4935b88c0.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/56864652-9e9a-431d-a62d-4ee4f3c7a645.webp"
+ },
+ {
+  "id": "9dac4da3-90e1-4d7c-a607-652c7962430f",
+  "sku": "SG-017",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f1da56d7-6c94-422f-8a28-4cf407f0cc47.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1270bc44-259b-4c79-a030-a6422ace3c86.webp"
+ },
+ {
+  "id": "d6e4bfe0-76aa-452e-81aa-29af4f892602",
+  "sku": "SG-018",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/42bce9ad-9a38-465d-9c98-102454c71e92.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1071477b-1994-49c5-9e7e-4e9d1024f17e.webp"
+ },
+ {
+  "id": "6ea79ec4-73e3-412b-aaf9-c6c0a9d69c47",
+  "sku": "SG-019",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0d63d439-3739-408d-b7ba-0393239aacd9.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7c236d13-275a-45ff-9bbc-c827e21ca70a.webp"
+ },
+ {
+  "id": "10328e78-b6cd-4219-8b24-0b23c336cba1",
+  "sku": "SG-020",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8a71654d-126c-4732-9eb7-9a4c79f36ea7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d2c49e9a-2bb2-4809-bb8e-b6c637f84f9c.webp"
+ },
+ {
+  "id": "d842d305-5025-450e-b2ff-058dd9e2372e",
+  "sku": "SG-021",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/955a2d5b-6404-4839-9361-d858fa9780b7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c3ba9ea1-5bd8-494e-b3d2-8477618af265.webp"
+ },
+ {
+  "id": "52144f87-ab19-4684-9a4d-63f93bd90c04",
+  "sku": "SG-022",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a5eaf0b1-5012-43dc-84c0-0e1c29114b00.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f2132e45-24ab-42e2-96f5-86573cb48287.webp"
+ },
+ {
+  "id": "9b80d88a-1001-47c8-a08b-c7c0fa581573",
+  "sku": "SG-023",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/52ee2f85-1017-4678-b3cf-47038f2a9076.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/047a43a7-40f0-4ca8-8e77-2c588e476611.webp"
+ },
+ {
+  "id": "9537842c-7ec7-489f-881f-49f5db02bd34",
+  "sku": "SG-024",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/38cc433a-0ff9-491f-a349-dc82dc682382.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/526295bc-67ce-48d9-b593-8780b77243f0.webp"
+ },
+ {
+  "id": "0b08cb72-99cc-42f7-b97e-08d8effd28bb",
+  "sku": "SG-025",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/058c4d3c-c601-4200-ad68-db42997d88de.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/220258e8-be7f-449c-9026-a71fa102c5b4.webp"
+ },
+ {
+  "id": "e903d589-72e1-4f1c-8de5-61b7f8a7d7f0",
+  "sku": "SG-026",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/42d16c90-6310-4f65-8161-11224550cced.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7136030f-c34a-4a8b-b920-7daf5862696c.webp"
+ },
+ {
+  "id": "d95127b1-6e7b-45d4-bf74-1b26b3ee1363",
+  "sku": "SG-027",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e7832816-4c51-41c5-8195-3b7dbd655c93.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8c1243fd-0381-4dde-a39d-92545e700fcf.webp"
+ },
+ {
+  "id": "46c627db-101c-4ffb-a7bd-bfe63e53464f",
+  "sku": "SG-028",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d3dcb064-ebd5-4677-8d4e-838d0a018718.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/775778b7-92ba-4f26-9335-c62a952de555.webp"
+ },
+ {
+  "id": "5eb1194e-52cb-482a-a96c-6cc088e510cd",
+  "sku": "SG-029",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/57a62c71-5ed6-4b99-88ec-9c7f0beda65f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ede51800-aa68-41af-a338-3f83510ec12e.webp"
+ },
+ {
+  "id": "ae01e32b-d152-4468-8749-aa65835d0b88",
+  "sku": "SG-030",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/007f0a24-c597-4ca8-ac36-6661730c6fe4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/496301ee-5f2a-4920-b1f3-de9e44bc5146.webp"
+ },
+ {
+  "id": "4f3514e3-61e8-4767-bedf-584b6eb1b15f",
+  "sku": "SG-031",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ba4d5c8a-4f73-40a2-90a4-6e4162a3869f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7b26e256-4ff5-4970-9f47-c2d1dae84353.webp"
+ },
+ {
+  "id": "bc80a2c1-4746-4df0-98b4-36644cd4a337",
+  "sku": "SG-032",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a4e3c5b4-9a85-4aee-8d8e-5f8eec736cff.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c2e1d68f-9bd1-45ec-bf24-3fd4d6984a31.webp"
+ },
+ {
+  "id": "88690b9d-23c3-4dec-bfdc-3b6e6bea89f8",
+  "sku": "SG-033",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/89107b60-f75a-4c12-aafa-969501ffa36d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a35563e8-72dc-4bbb-a5b9-5b9c8e5407a1.webp"
+ },
+ {
+  "id": "7cbc476b-ba55-4f7b-93e0-fb632813ac36",
+  "sku": "SG-034",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c7ee3e8d-47fc-4df4-a9f5-3158c638d652.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/77224481-18ae-4b95-ba6d-944be7164935.webp"
+ },
+ {
+  "id": "fb2a8774-7acf-4c4c-86e9-11e6d89094da",
+  "sku": "SG-035",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/dcf7a6b1-71a1-405f-ad4c-0d77ad8c9f4e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/71c44219-db86-4b6e-980f-353fdc569c2b.webp"
+ },
+ {
+  "id": "393fbf2e-f837-416f-910d-ff0d76204992",
+  "sku": "SG-036",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fe963f3c-f53b-420b-a5e6-779ef34faef4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/95969adb-4fab-4718-978b-8636730d1678.webp"
+ },
+ {
+  "id": "8818e849-6f92-4b45-a814-cd148fedd8c5",
+  "sku": "SG-037",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/abe49b61-752a-479f-9878-bdfb7ad1f269.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5673dd8c-a40b-4851-b085-69e11244cb70.webp"
+ },
+ {
+  "id": "fe9bd69d-4cb9-41f3-b837-35f5230383a9",
+  "sku": "SG-038",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/12414548-56b7-4e3c-af70-893febd96022.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7f456e3e-3651-46b5-bf26-0e0b753eeaa9.webp"
+ },
+ {
+  "id": "5b21d31a-ca09-468b-a7d7-e97c1e88b41f",
+  "sku": "SG-039",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/81c6f8d6-532e-4f6c-83a9-36999097d189.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ee91bffb-5c1d-4773-bae6-5d78b643da6d.webp"
+ },
+ {
+  "id": "d59c43eb-4621-41ad-aac4-cd78351247bb",
+  "sku": "SH-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/540870a2-9f53-4b67-ada6-899a7bdb82d2.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bb3c4ec8-2ae1-4896-9f5d-cfd6707269ae.webp"
+ },
+ {
+  "id": "06321fc8-6500-4609-b4b0-733414464a47",
+  "sku": "SH-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c4b74a65-3030-4131-9594-b740db8980ce.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e0a5f669-e24c-4ed1-9b22-22d5ffa6b917.webp"
+ },
+ {
+  "id": "1a5f23e3-26a0-48ef-a84e-99c8ec9fad7a",
+  "sku": "SH-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4b843ceb-2d76-4db4-bd37-641a5031a8e7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/721115d7-8f46-43a5-9319-c020f56a4bfe.webp"
+ },
+ {
+  "id": "6c2e41ff-45cd-45fd-a18d-0590ff5f8dfb",
+  "sku": "SH-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bff5805f-2ed0-4beb-ac13-321bfb12a32d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/86e42e43-6cf3-44ec-abb1-e2099880deb0.webp"
+ },
+ {
+  "id": "332510fb-5c73-4078-9efd-8caab3a88185",
+  "sku": "SH-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6af41891-a170-4375-b9e9-b7c83025f2c9.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/441b32f0-f12f-46c6-b69b-da911849a32c.webp"
+ },
+ {
+  "id": "90a6ee37-2ee0-4da4-8da7-06b78c0d5b2d",
+  "sku": "SH-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a799b91e-8f44-4b52-8ca2-5caa30568044.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e938f7c4-d4a8-49ac-8114-3a1fbcba13f5.webp"
+ },
+ {
+  "id": "fea807ea-514d-4a61-8be4-6a5938f02cb5",
+  "sku": "SH-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fa42900b-17b2-4ff6-9ebd-6c1d5f133b2d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/24156c91-e933-4df6-9150-1289bf55497b.webp"
+ },
+ {
+  "id": "16d2b40c-eba4-413d-b48b-ee78de3e2182",
+  "sku": "SH-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0b46a857-83df-47fe-a436-746b705a1e03.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/15d08cfd-3c5f-46b8-a97c-2d3beea3f4ab.webp"
+ },
+ {
+  "id": "be7e0cb6-cc1c-4a18-869a-1afa57fcf2d9",
+  "sku": "SH-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9d27154f-82df-4068-98c2-9fd2505297e8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9f39e2c6-eae8-45a1-b315-b1139cf331fa.webp"
+ },
+ {
+  "id": "198d7ed3-4dc4-4183-ac37-4a33c76fcdc7",
+  "sku": "SH-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ad0d9c19-2e4a-4c2f-ab9c-634a200a9188.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/dd28b244-8eb3-431c-a12c-531aa03260de.webp"
+ },
+ {
+  "id": "dc85dbfc-4955-4084-a35c-8f598bbe8d21",
+  "sku": "SH-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/207908b5-cbe1-48ed-b842-036bd5b72800.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d8562e0e-3594-4607-a50a-e27add16f094.webp"
+ },
+ {
+  "id": "d860e1f2-fc5a-4371-9c51-7eb34e32faa8",
+  "sku": "SH-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/e7a44ffc-c146-4758-8775-00b697071944.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/11bb23d8-28ff-4286-a83d-dc0a413685df.webp"
+ },
+ {
+  "id": "2ee36227-09c9-40b0-965e-94e869e98ff3",
+  "sku": "SH-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cdc9df48-565c-42c0-a890-3e4526bad494.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/be98eafd-84c6-43d5-838b-d6fbbec06ca9.webp"
+ },
+ {
+  "id": "4625256e-a1e3-4eb3-b05d-27c1ebff0c4f",
+  "sku": "SH-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d0c1dba2-7ef1-4820-a688-f3b6f8517d8b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f428e5c6-7e6b-49a9-b562-9af2e8f7cde1.webp"
+ },
+ {
+  "id": "b80c171d-f3b1-4cf0-99e8-b0134ac4174b",
+  "sku": "SL-001",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2c51a022-d574-4664-8f56-7baa327c637a.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4b69ad3b-c17f-442a-8fcd-c27acaf4d1ad.webp"
+ },
+ {
+  "id": "1b032075-9d96-451b-8837-2b41d1002456",
+  "sku": "SL-002",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c08fd98f-19fe-4dd4-8b1b-1dd1cce28229.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7c5f7953-fa27-482c-9bf3-1c1721450f43.webp"
+ },
+ {
+  "id": "791306fc-185b-417c-a2e1-f3583c6549de",
+  "sku": "SL-003",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/30dbc029-0a72-4e99-8a28-42bab9ce483f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/75b4d2e3-45f4-47b9-87d5-72013c06ff7e.webp"
+ },
+ {
+  "id": "dd0e1b62-855d-4f77-aa15-9323d1b1d6cb",
+  "sku": "SL-004",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/721858c6-1c1c-448b-b7a6-3d52dce691a0.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8ac479f9-92fc-48f5-8c14-7aebef00b4a8.webp"
+ },
+ {
+  "id": "b38c3819-0d9d-46fb-915e-af1ad2b139d5",
+  "sku": "SL-005",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/dde513b4-3098-4a93-ab82-0de2c86dc6b7.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/09223af4-1997-48d1-a9d2-43aca7e7bc13.webp"
+ },
+ {
+  "id": "0d41166e-e49c-4257-b53b-cd22cfbb2081",
+  "sku": "SL-006",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3874220e-255b-4ce5-a6b0-4430f5e3553c.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9e6b3bce-e056-4857-98a4-c4a5946c6a3e.webp"
+ },
+ {
+  "id": "6834445f-2a4d-4798-9277-0b27ea275e02",
+  "sku": "SL-007",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/bd41b90e-1539-4492-a9fb-3945aeebd642.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9324844d-b63b-4a24-bd66-bc8610dbd829.webp"
+ },
+ {
+  "id": "a4bc659a-3aab-4fe5-bfe1-ba9236e32c9a",
+  "sku": "SL-008",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/800c1708-ba6c-49d5-a45f-bf8bdaacf2be.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/3d613ed3-187c-4c93-bd10-101519161ba6.webp"
+ },
+ {
+  "id": "c2ad4555-9ad5-4b04-a866-594f5d08624d",
+  "sku": "SL-009",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b3b9a34b-fce9-4fc3-a6ae-fdb6d2a6fb51.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/312e7dfc-07dd-4533-b52b-05637235c061.webp"
+ },
+ {
+  "id": "6a514015-6848-4ab0-bfd4-57ee98f45daa",
+  "sku": "SL-010",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4bdee94e-99fe-4c42-9ba1-90f2bffffad8.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/03f9eb3f-3a22-4aaf-8967-9d38a1cb2179.webp"
+ },
+ {
+  "id": "29ea1d25-922f-421b-964a-477b87427c52",
+  "sku": "SL-011",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a0d9e4b0-df38-42d6-97d8-027acca5b496.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/ade818af-ea55-4835-ba73-13a388e58616.webp"
+ },
+ {
+  "id": "6e181303-2cac-4122-904c-57207b444bcb",
+  "sku": "SL-012",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/35fe9473-b80c-4546-8cba-96ccd5e4137d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/935931df-28f4-468d-9985-06c9ef0969b3.webp"
+ },
+ {
+  "id": "64b9a6ce-a7ae-4316-a46e-af82a435a06f",
+  "sku": "SL-013",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/38a0130c-a1f8-466b-b3e0-f7c7a76a2b3f.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/137f29e0-80d6-473b-9395-4ba4d379c114.webp"
+ },
+ {
+  "id": "4f782a3c-284e-4000-b77e-4e457776a407",
+  "sku": "SL-014",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2730cbd6-0711-41fd-8287-bb732c89a1d4.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/a2d98fa5-68bd-4ca2-aa74-514ae91f3858.webp"
+ },
+ {
+  "id": "9847e79b-57ab-43b8-b167-f77d5ee30735",
+  "sku": "SL-015",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/49706ed6-02b0-4ae5-bb21-5bb4bdbcb01d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/f2ddd521-f7c8-4b0b-91d8-a78e51ff9f47.webp"
+ },
+ {
+  "id": "a1b1c055-2164-42b3-ac57-7191ef5b55ed",
+  "sku": "SL-016",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6dd488c4-704d-4930-a756-ac4b9c237d1e.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5d8c69a9-f236-43da-a726-66133130b6e6.webp"
+ },
+ {
+  "id": "ea4a51a6-fa92-4f1f-bc95-a2c0c791356d",
+  "sku": "SL-017",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/14944f18-7747-4c6a-9a19-999b7251e962.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d154a9d5-d12e-4ca5-abd7-8271308c0069.webp"
+ },
+ {
+  "id": "c6735d17-2b67-4a49-9282-a468401db0b1",
+  "sku": "SL-018",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c79cf57d-ce6f-47be-8677-07151f876012.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d9a2f355-3105-4b0c-9866-77f31aae0705.webp"
+ },
+ {
+  "id": "89cdb08d-c63e-424e-9c95-5e7c9d901d76",
+  "sku": "SL-019",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/2127e5d3-86d9-45ac-ad3e-7fb7b482c2a0.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0c1c146f-0431-4017-bfb9-7f04c9e797e6.webp"
+ },
+ {
+  "id": "db959ad1-af6c-4060-9dc4-925f9f575fc3",
+  "sku": "SL-020",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/506060a2-121d-40dc-87a5-0a2f83e7faf0.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/d3fa55a4-6713-4f98-8645-6f171c2c3a0b.webp"
+ },
+ {
+  "id": "433c7c46-2eb2-499a-90c1-57fb902b357b",
+  "sku": "SL-021",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/5bde1071-3bb5-475c-a579-1d6905834bce.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/96fb02b6-90f4-4253-a6f5-19eff6f352c9.webp"
+ },
+ {
+  "id": "4e750a3d-9cca-4d58-aa4a-23d8e5305caf",
+  "sku": "SL-022",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/14952550-f0d1-487c-a0e2-c972448013f9.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/9414ecf3-43c3-4d8e-affd-88732595983d.webp"
+ },
+ {
+  "id": "9e6c6962-3fe0-436f-a315-f3c893ae1ce0",
+  "sku": "SL-023",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/cfc9ac18-eb0c-4f79-a72d-0a90d4649911.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/482523be-e0ce-4155-a189-0b2bcd80243c.webp"
+ },
+ {
+  "id": "970a3463-981e-4b16-a902-e644cfc8795d",
+  "sku": "SL-024",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/7da25356-18f1-4c26-bea1-27f36f0b9965.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/4748c387-9f3b-487a-8b1e-8bd03641667d.webp"
+ },
+ {
+  "id": "1f26bb56-ac2e-4066-930c-ebd28bfc43ef",
+  "sku": "SL-025",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/8800beb1-f578-4bbb-b73a-9abf996b8304.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/fa5b29e0-29ca-45a9-9102-481accdb472d.webp"
+ },
+ {
+  "id": "44da7851-cee6-4e34-9d49-f164e265a493",
+  "sku": "SL-026",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/64c4ff1c-3334-489e-ba4b-7e8c729b6239.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/b10e8648-97e9-45bf-993b-6f1882a8c88b.webp"
+ },
+ {
+  "id": "7e3ec06e-c0d2-46cf-86e2-18928fc2bb82",
+  "sku": "SL-027",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/260d85c3-1b31-4012-9291-b61df7ef2c61.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/1f6e7cbe-9e9a-4f01-906f-4d8d3f78957d.webp"
+ },
+ {
+  "id": "0fbff191-9389-4a90-96d6-797ac1f7cd32",
+  "sku": "SL-028",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/6b72b94c-0b6f-46cd-a7aa-bfef3bb0d85d.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/c1dbe31c-627c-4d70-b367-735d86b1dcca.webp"
+ },
+ {
+  "id": "829b4d60-6bfd-4b39-9ba1-728150234638",
+  "sku": "SL-029",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/80d3f569-987d-4560-85dc-80a683c26c5b.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/068f5002-d841-4466-99fb-a8aa4a606aab.webp"
+ },
+ {
+  "id": "6846c207-1e61-44aa-b49b-2b5089160136",
+  "sku": "SL-030",
+  "original_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/0b170e19-b9fe-4927-b81e-4892456c55c2.jpg",
+  "dark_url": "https://swoddrotqrdjirminnni.supabase.co/storage/v1/object/public/catalog-images/101903dd-1695-4384-aae0-fe6ded001a51.webp"
+ }
+]
