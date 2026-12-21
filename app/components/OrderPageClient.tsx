@@ -559,12 +559,14 @@ function Lightbox({
         Close
       </button>
       <div className="max-w-lg w-full text-center space-y-3">
-        {item.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={item.imageUrl} alt={item.name} className="w-full max-h-[60vh] object-contain" />
-        ) : (
-          <div className="aspect-square bg-zinc-900 flex items-center justify-center text-gray-600">No photo</div>
-        )}
+        <div className="bg-zinc-900 border border-zinc-800 rounded-lg aspect-[4/3] max-h-[60vh] mx-auto w-full flex items-center justify-center p-3">
+          {item.imageUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={item.imageUrl} alt={item.name} className="w-full h-full object-contain" />
+          ) : (
+            <span className="text-gray-600">No photo</span>
+          )}
+        </div>
         <p className="text-white font-bold">{item.name}</p>
         {item.specs && <p className="text-zinc-200 text-sm font-medium">{item.specs}</p>}
         {showInternalPricing ? (
