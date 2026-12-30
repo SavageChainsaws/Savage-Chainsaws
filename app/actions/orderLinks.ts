@@ -24,7 +24,31 @@ export async function createOrderLinkAction(_prevState: ActionState, formData: F
   // chance rather than fail the admin's click outright.
   for (let attempt = 0; attempt < 3; attempt++) {
     const code = generateLinkCode()
-    const { error } = await supabase.from('order_page_links').insert({ customer_id: customerId, code, label })
+    // Copy the customer's current min margin onto a newly created link so
+    // /order/<slug>-<code> stays in sync with the dashboard control. A
+    // missing column (migration not applied yet) falls through to the
+    // original insert shape.
+    const { data: sheet } = await supabase
+      .from('customer_order_sheets')
+      .select('min_margin_pct')
+      .eq('customer_id', customerId)
+      .maybeSingle()
+    const insertRow: { customer_id: string; code: string; label: string; min_margin_pct?: number | null } = {
+      customer_id: customerId,
+      code,
+      label,
+    }
+    if (sheet && sheet.min_margin_pct != null) insertRow.min_margin_pct = Number(sheet.min_margin_pct)
+    const { error } = await supabase.from('order_page_links').insert(insertRow)
+    if (error && /min_margin_pct/i.test(error.message)) {
+      const retry = await supabase.from('order_page_links').insert({ customer_id: customerId, code, label })
+      if (!retry.error) {
+        revalidatePath('/')
+        return { success: true, message: 'Link created.' }
+      }
+      if (retry.error.code !== '23505') return { success: false, message: retry.error.message }
+      continue
+    }
     if (!error) {
       revalidatePath('/')
       return { success: true, message: 'Link created.' }

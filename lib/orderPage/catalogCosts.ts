@@ -3,8 +3,15 @@ import type { createAdminClient } from '@/lib/supabase/admin'
 type AdminClient = NonNullable<ReturnType<typeof createAdminClient>>
 
 type CostJoinRow = {
-  cost: number
+  cost?: number | string | null
+  dealer_cost?: number | string | null
   catalog_items: { sku: string } | { sku: string }[] | null
+}
+
+function toCost(value: number | string | null | undefined): number | null {
+  if (value == null || value === '') return null
+  const n = Number(value)
+  return Number.isFinite(n) ? n : null
 }
 
 // Admin-only. Callers MUST already have verified getSessionInfo().isAdmin
@@ -23,17 +30,21 @@ export async function loadCatalogCostsBySku(admin: AdminClient, skus: string[]):
   const uniqueSkus = Array.from(new Set(skus.filter(Boolean)))
   if (uniqueSkus.length === 0) return costs
 
-  const { data, error } = await admin
+  const primary = await admin
     .from('catalog_item_costs')
-    .select('cost, catalog_items!inner(sku)')
+    .select('cost, dealer_cost, catalog_items!inner(sku)')
     .in('catalog_items.sku', uniqueSkus)
 
-  if (!error) {
-    for (const row of (data || []) as CostJoinRow[]) {
+  const costResult = primary.error
+    ? await admin.from('catalog_item_costs').select('cost, catalog_items!inner(sku)').in('catalog_items.sku', uniqueSkus)
+    : primary
+
+  if (!costResult.error) {
+    for (const row of (costResult.data || []) as CostJoinRow[]) {
       const item = Array.isArray(row.catalog_items) ? row.catalog_items[0] : row.catalog_items
-      if (!item?.sku || row.cost == null) continue
-      const cost = Number(row.cost)
-      if (Number.isFinite(cost)) costs[item.sku] = cost
+      if (!item?.sku) continue
+      const cost = toCost(row.dealer_cost) ?? toCost(row.cost)
+      if (cost != null) costs[item.sku] = cost
     }
   }
 

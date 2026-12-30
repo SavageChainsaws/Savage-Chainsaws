@@ -4,7 +4,7 @@ import { headers } from 'next/headers'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { getSessionInfo } from '@/lib/supabase/server'
 import { getDefaultTaxRatePercent, roundToCents } from '@/lib/billing'
-import { loadCustomerCatalogMap } from '@/lib/orderPage/catalogForCustomer'
+import { loadPricedCustomerCatalogMap } from '@/lib/orderPage/customerMarginPricing'
 import { isUpgradeSku, resolveUpgradeRequestLine } from '@/lib/orderPage/chainsawUpgrades'
 import { isQuoteOnRequestPrice } from '@/lib/orderPage/pricing'
 import { checkAnomalies, loadAnomalySettings, type CurrentLine } from '@/lib/orderPage/anomaly'
@@ -133,7 +133,7 @@ export async function submitOrderRequestAction(input: SubmitOrderInput): Promise
   const { data: customerRow } = await admin.from('customers').select('name').eq('id', customerId).maybeSingle()
   const customerName = customerRow?.name || 'Customer'
 
-  const catalogMap = await loadCustomerCatalogMap(admin, customerId)
+  const catalogMap = await loadPricedCustomerCatalogMap(admin, customerId, { linkId })
 
   // Merge duplicate skus in the payload (sum qty) before resolving - the
   // UI never produces these (qty state is keyed by sku), but a tampered

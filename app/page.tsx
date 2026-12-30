@@ -39,6 +39,7 @@ import ShopSettingsForm from './components/ShopSettingsForm'
 import OwnerSignatureSetting from './components/OwnerSignatureSetting'
 import EditCustomerButton from './components/EditCustomerButton'
 import OrderLinksPanel from './components/OrderLinksPanel'
+import CustomerMinMarginControl from './components/CustomerMinMarginControl'
 import TitleCaseInput from './components/TitleCaseInput'
 import { UnitStatusProvider, StatusSelect, DiagnosisNotesField } from './components/UnitStatusFields'
 import { UnitIdentityProvider, UnitDescriptionField, UnitIdentityBox, WarrantyBox } from './components/UnitIdentityFields'
@@ -257,6 +258,15 @@ export default async function Home({
   const { data: orderLinks } = currentCustomer
     ? await supabase.from('order_page_links').select('id, label, code, created_at, last_used_at, revoked_at').eq('customer_id', currentCustomer.id).order('created_at')
     : { data: null }
+  // Best-effort until the min-margin migration is applied: a missing
+  // table just hides nothing and leaves the control on default pricing.
+  const { data: orderSheet } = currentCustomer
+    ? await supabase.from('customer_order_sheets').select('min_margin_pct').eq('customer_id', currentCustomer.id).maybeSingle()
+    : { data: null }
+  const currentMinMarginPct =
+    orderSheet?.min_margin_pct == null || orderSheet.min_margin_pct === ''
+      ? null
+      : Number(orderSheet.min_margin_pct)
   const now = new Date()
   const isSnoozed = (u: any) => u.snoozed_until && new Date(u.snoozed_until) > now
 
@@ -685,6 +695,14 @@ export default async function Home({
               />
             </div>
           </div>
+        )}
+
+        {currentCustomer && (
+          <CustomerMinMarginControl
+            key={currentCustomer.id}
+            customerId={currentCustomer.id}
+            currentMarginPct={Number.isFinite(currentMinMarginPct) ? currentMinMarginPct : null}
+          />
         )}
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-2 mb-4 md:mb-6">

@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
 import { getSessionInfo } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { loadCustomerCatalog } from '@/lib/orderPage/catalogForCustomer'
+import { loadPricedCustomerCatalog } from '@/lib/orderPage/customerMarginPricing'
 import { loadCatalogCostsBySku, loadCustomersWithCatalogs } from '@/lib/orderPage/catalogCosts'
 import { toOrderPageCategories } from '@/lib/orderPage/toOrderPageCategories'
 import type { AdminOrderView } from '@/lib/orderPage/orderPageTypes'
@@ -41,7 +41,7 @@ export default async function OrderPage({
     const requestedId = params.customer && customers.some((c) => c.id === params.customer) ? params.customer : null
     const selected = customers.find((c) => c.id === requestedId) ?? customers[0] ?? null
 
-    const categories = selected ? await loadCustomerCatalog(admin, selected.id) : []
+    const categories = selected ? await loadPricedCustomerCatalog(admin, selected.id) : []
     const pageCategories = toOrderPageCategories(categories)
     const skus = pageCategories.flatMap((c) => c.items.map((i) => i.sku))
     const costsBySku = await loadCatalogCostsBySku(admin, skus)
@@ -79,7 +79,7 @@ export default async function OrderPage({
     access = { kind: 'portal' }
   }
 
-  const categories = await loadCustomerCatalog(admin, customerId)
+  const categories = await loadPricedCustomerCatalog(admin, customerId)
   return (
     <OrderPageClient
       customerName={customerName}
