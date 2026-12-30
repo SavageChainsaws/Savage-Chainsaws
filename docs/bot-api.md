@@ -886,6 +886,9 @@ curl -X POST https://app.savagechainsaws.com/api/bot/app/catalog-items \
   `docs/HANDOFF.md` - supplier/foreign URLs are never exposed to a
   customer; re-hosting happens separately).
 - `sort_order` - optional integer.
+- `retail_price` - optional full-retail / list price for the public
+  `/catalog` page. Non-negative, at most 2 decimal places. Independent of
+  any customer's assigned `price`. `0` means quote-on-request.
 - `assign` - optional array, each entry `{ customer_id, price, active? }`.
   Upserts that item's `customer_catalog_items` row for that customer in
   the *same* call - the usual path when loading a brand-new item. An
@@ -915,7 +918,9 @@ Read-only master list, so Stem can verify what's loaded. `category`
 filters by slug, `active` is `true`/`false`, `search` is a case-insensitive
 substring match on `name`. Response: `{ "items": [{ "sku", "name",
 "category", "subcategory", "specs", "notes", "active", "image_url",
-"sort_order", "created_at", "updated_at" }] }`.
+"sort_order", "retail_price", "created_at", "updated_at" }] }`.
+`retail_price` is `null` until the public-catalog migration is applied
+and the column is backfilled.
 
 ### `POST /api/bot/app/customer-catalog-items`
 

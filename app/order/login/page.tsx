@@ -48,6 +48,12 @@ export default function OrderLoginPage() {
         <p className="text-center text-xs text-gray-500">
           Have an order link instead? Use the link Savage Chainsaws texted or emailed you.
         </p>
+        <p className="text-center text-xs text-gray-500">
+          Shopping at standard retail?{' '}
+          <a href="/catalog" className="text-orange-400 hover:text-orange-300 underline">
+            Browse the public retail catalog
+          </a>
+        </p>
       </div>
     </main>
   )

@@ -70,7 +70,7 @@ export default async function OrderRequestDetailPage({ params }: { params: Promi
 
       <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 mb-4 space-y-1">
         <p className="text-sm">
-          <span className="text-gray-500">Customer:</span> {customer?.name || 'Unknown'}
+          <span className="text-gray-500">Customer:</span> {customer?.name || (order.submitted_via === 'catalog' ? order.submitter_name || 'Public catalog' : 'Unknown')}
         </p>
         <p className="text-sm">
           <span className="text-gray-500">Submitted by:</span> {submittedBy}
