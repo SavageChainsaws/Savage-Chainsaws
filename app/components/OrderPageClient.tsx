@@ -29,7 +29,7 @@ export type OrderAccessContext = OrderAccessInput | { kind: 'admin' }
 type PricingMode = 'cost-retail' | 'retail-only'
 
 const CATALOG_GRID_CLASS =
-  'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-2.5'
+  'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2.5'
 
 const CATEGORY_TAB_CLASS =
   'shrink-0 px-3 py-1.5 rounded-full text-sm font-bold border-2 transition'
