@@ -392,6 +392,14 @@ function AdminPricingChrome({
             {retailOnly
               ? 'Costs, dealer pricing, and margins are hidden.'
               : 'Flip to Retail-only before handing over your screen.'}
+            {!retailOnly && (
+              <>
+                {' '}
+                <Link href="/cost-match" className="underline text-amber-200 hover:text-white">
+                  Match missing costs
+                </Link>
+              </>
+            )}
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">

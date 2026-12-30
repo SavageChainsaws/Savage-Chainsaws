@@ -20,8 +20,8 @@ describe('pricingDisplay', () => {
   })
 
   it('labels missing cost without inventing a number', () => {
-    expect(formatCostPrice(null)).toBe('Cost not on file')
-    expect(formatCostPrice(undefined)).toBe('Cost not on file')
+    expect(formatCostPrice(null)).toBe('not on file')
+    expect(formatCostPrice(undefined)).toBe('not on file')
     expect(formatCostPrice(8.5)).toBe('$8.50')
   })
 

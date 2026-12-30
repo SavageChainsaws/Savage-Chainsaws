@@ -8,7 +8,7 @@ export function formatRetailPrice(price: number | null | undefined): string {
 }
 
 export function formatCostPrice(cost: number | null | undefined): string {
-  if (cost == null || !Number.isFinite(cost)) return 'Cost not on file'
+  if (cost == null || !Number.isFinite(cost)) return 'not on file'
   return `$${Number(cost).toFixed(2)}`
 }
 
